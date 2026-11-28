@@ -8,7 +8,9 @@ def kbar(slug):
 def _kbar_unused(slug):
     it = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==slug else ""}>{t}</a>' for h,t in KBAR)
     return f'''<nav class="kbar" aria-label="Laurus Kariyer"><div class="wrap kbar-in"><span class="kbar-id"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span>Laurus <b>Kariyer</b></span></span><div class="kbar-l">{it}</div></div></nav>'''
-WA_CV = "https://wa.me/905434309702?text=" + "Merhaba%2C%20CV%27mi%20%C3%BCcretsiz%20taratmak%20istiyorum."
+from urllib.parse import quote as _q
+CV_MSG = "Merhaba, sitenizin CV bölümünden yazıyorum. CV hazırlatmak istiyorum."
+WA_CV = "https://wa.me/905434309702?text=" + _q(CV_MSG)
 
 def cv_scanner():
     rows = [("İletişim bilgileri","",False),("Deneyim tarihleri","",False),("Yetenekler","tablo içinde",True),("Unvan","ikonla birleşmiş",True),("Eğitim","iki kolonlu düzen",True)]
@@ -62,7 +64,7 @@ def page_cv():
     for n,p,u,f,l,h,key in plans:
         tag = '<span class="tag">En çok seçilen</span>' if h else ''
         bc = 'btn-gold' if h else 'btn-ink'
-        msg = "Merhaba%2C%20" + key.replace(" ","%20").replace("+","%2B").replace("'","%27") + "%20ile%20ilgileniyorum."
+        msg = _q(f"Merhaba, sitenizin CV bölümünden yazıyorum. {n} ({p}) paketiyle ilgileniyorum." if not p.startswith("Görüşmede") else "Merhaba, sitenizin CV bölümünden yazıyorum. Birebir kariyer danışmanlığı hakkında bilgi almak istiyorum.")
         lab = "İletişime geç" if p.startswith("Görüşmede") else "Bu paketi seç"
         pcls = " ask" if p.startswith("Görüşmede") else ""
         ph += f'<div class="kplan {h}" data-rv>{tag}<h3>{n}</h3><p class="for">{f}</p><div class="price{pcls}">{p} <small>{u}</small></div>{checks(l)}<a class="btn {bc} js-wa" href="https://wa.me/905434309702?text={msg}">{lab}</a></div>'

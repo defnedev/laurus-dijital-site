@@ -278,7 +278,7 @@ def layout(slug, title, desc, body, active=""):
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{sch}</script>
 </head>
-<body class="pg-{slug.replace('.html','')}">
+<body class="pg-{slug.replace('.html','')}"{' data-wa="cv"' if active=='cv' else ''}>
 <script>try{{if("scrollRestoration" in history)history.scrollRestoration="manual";var _n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(_n&&_n.type==="reload"){{if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);addEventListener("load",function(){{window.scrollTo(0,0)}})}}}}catch(e){{}}document.documentElement.classList.add("js");try{{var _r=document.documentElement,_rm=matchMedia("(prefers-reduced-motion: reduce)").matches,_lv=sessionStorage.getItem("lnav"),_q=sessionStorage.getItem("noin");sessionStorage.removeItem("lnav");var _bf=_n&&_n.type==="back_forward";if(_lv&&!_rm){{_r.classList.add("pt-in");window.__pt=_lv}}else if(!_rm&&!_q&&!_bf){{_r.classList.add("intro")}}}}catch(e){{}}</script>
 <div id="intro"><div class="cur c1" aria-hidden="true"></div><div class="cur c2" aria-hidden="true"></div>
 <div class="in-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="in-l" d="M13.8 8v21.2H29"/><path class="in-leaf" d="M20.5 21.5c.2-6.4 3.6-11 9.5-13 .4 6.3-3.1 11.2-9.5 13z"/></svg><span>Laurus</span></div>

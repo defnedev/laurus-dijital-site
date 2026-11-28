@@ -3,8 +3,12 @@ const WA_NUMBER = "905434309702";
 const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
 const DEFAULT_MSG = "Merhaba, Laurus Dijital'in sitesinden yazıyorum. İşletmem için bilgi almak istiyorum.";
 
+const CV_MSG = "Merhaba, sitenizin CV bölümünden yazıyorum. CV hazırlatmak istiyorum.";
+const PAGE_MSG = document.body.dataset.wa === "cv" ? CV_MSG : DEFAULT_MSG;
 document.querySelectorAll(".js-wa").forEach(a => {
-  a.href = wa(a.dataset.msg || DEFAULT_MSG); a.target = "_blank"; a.rel = "noopener";
+  let t = a.dataset.msg;
+  if (!t) { try { t = new URL(a.href).searchParams.get("text"); } catch (e) {} }
+  a.href = wa(t || PAGE_MSG); a.target = "_blank"; a.rel = "noopener";
 });
 
 // mobile menu
