@@ -200,7 +200,7 @@ function init() {
 
     // 4. content strength (25)
     let g = 0;
-    const metrics = (text.match(/(%\s?\d+|\d+\s?%|yüzde\s+\d+|\d[\d.,]*\s?(tl|₺|usd|\$|€|eur|bin|milyon|kişi|müşteri|proje|kişilik|adet|saat|gün|ay)\b)/gi) || []).length;
+    const metrics = (text.match(/(%\s?\d+|\d+\s?%|yüzde\s+\d+|\d[\d.,]*\s?(tl|₺|usd|\$|€|eur|bin|milyon|kişi|müşteri|proje|kişilik|adet|saat|gün|ay|people|persons?|attendees|members|clients?|customers?|projects?|units|hours|days|weeks|months|thousand|million)\b)/gi) || []).length;
     const verbs = VERBS.filter((v) => low.includes(v)).length;
     const bullets = doc.lines.filter((l) => /^[•●▪■◦\-–*·]/.test(l.trim())).length;
     const dates = (text.match(/\b(19|20)\d{2}\b/g) || []).length;
