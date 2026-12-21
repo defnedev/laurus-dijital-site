@@ -297,18 +297,70 @@ def page_cv_cover():
         secs, faq, ["cv-hazirlama.html","maas-beklentisi.html","cv-ornekleri.html","ats-uyumlu-cv.html"])
 
 def page_cv_salary():
-    secs = [("arastir","Önce piyasayı araştır", _ul(["Aynı pozisyon için yayımlanan ilanlarda maaş aralığı yazıyorsa not al.","Maaş karşılaştırma sitelerine ve sektör raporlarına bak; şehir, deneyim yılı ve şirket büyüklüğüne göre süz.","Aynı işi yapan tanıdıklarına aralık sor; tek rakam değil, aralık iste."])),
-            ("cvde","CV'de ücret beklentisi yazılır mı?", "<p>İlan özellikle istemiyorsa CV'ye ücret beklentisi yazılmaz. CV yeteneklerini anlatır; rakam erken yazılırsa ya eleme sebebi olur ya da pazarlık payını daraltır. İlan “ücret beklentinizi belirtin” diyorsa rakamı CV'ye değil, ön yazıya ya da başvuru formundaki ilgili alana yaz ve net mi brüt mü olduğunu belirt.</p>"),
-            ("kutu","Formdaki maaş kutusuna ne yazılır?", "<p>Kutu tek rakam istiyorsa araştırdığın aralığın üst yarısından bir rakam yaz. Aralık yazılabiliyorsa alt sınırın, kabul edebileceğin en düşük rakamdan biraz yukarıda olsun. Rakamın <b>net mi brüt mü</b> olduğunu mutlaka belirt; açıklama alanı varsa “net, yan haklar hariç” gibi kısa bir not ekle.</p><p>Kutuyu boş bırakmak ya da “1” yazmak bazı sistemlerde başvurunu filtreye takar.</p>"),
-            ("mulakat","Mülakatta nasıl söylenir?", _ex("Örnek cevap","Araştırmalarım ve deneyimim doğrultusunda net 55–65 bin TL aralığını düşünüyorum. Yan haklar ve sorumluluklar netleştiğinde bu konuyu birlikte değerlendirmekten memnuniyet duyarım.") + "<p>Örnekteki rakamlar yalnızca cümle yapısını göstermek içindir; kendi araştırmanla değiştir.</p>"),
-            ("yan-haklar","Yan hakları da hesaba kat", _ul(["Yemek, yol ve özel sağlık sigortası","Prim ve ikramiye düzeni","Uzaktan ya da hibrit çalışma","Yıllık izin ve eğitim bütçesi"]) + "<p>Toplam paketi karşılaştır; bazen daha düşük maaş, yan haklarla daha yüksek bir toplam eder.</p>")]
-    faq = [("Maaş beklentisi net mi brüt mü yazılır?","Hangisini yazdığını açıkça belirt. Türkiye'de adaylar genelde net konuşur; şirket brüt düşünebilir, karışıklık pazarlıkta sorun çıkarır."),
-           ("Maaş beklentisini düşük yazarsam işe alınma şansım artar mı?","Her zaman değil. Çok düşük rakam deneyimsizlik gibi okunabilir; araştırmaya dayalı makul bir aralık daha güven verir.")]
-    return cvg_page("maas-beklentisi.html","Maaş beklentisi","Maaş beklentisi|ne yazılmalı?",
-        "Başvuru formundaki kutuya ve mülakatta ne yazılır, nasıl söylenir? Araştırma yöntemi, net ve brüt farkı, örnek cevap ve yan haklar.","5 dakika",
-        "Maaş Beklentisi Ne Yazılmalı? Formda ve Mülakatta Doğru Cevap | Laurus",
-        "Maaş beklentisi ne yazılır, CV'de ücret beklentisi belirtilir mi? Formdaki maaş kutusu, mülakatta maaş sorusuna örnek cevap, net ve brüt farkı ve yan haklar.",
-        secs, faq, ["cv-hazirlama.html","on-yazi-ornegi.html","cv-ornekleri.html","ats-uyumlu-cv.html"])
+    durum = _tbl(["Durum", "Ne yazılır / ne denir?"], [
+        ("İlan maaş beklentisi istemiyor", "CV'ye ve maile rakam yazma. Konu mülakatta açılır."),
+        ("İlan “ücret beklentinizi belirtiniz” diyor", "Rakamı CV'ye değil, ön yazıya ya da mailin son paragrafına yaz: aralık ver, net mi brüt mü olduğunu belirt."),
+        ("Form serbest metin kabul ediyor", "“Net 55.000–65.000 TL, yan haklara göre görüşülebilir” gibi aralık + kısa not."),
+        ("Form yalnız tek rakam kabul ediyor", "Araştırdığın aralığın orta-üst noktası. Açıklama kutusu varsa net/brüt notunu ekle."),
+        ("İlan maaş aralığı vermiş", "Aralığın içinde, deneyimine göre orta ya da üst kısmı söyle; aralığın altına inme."),
+        ("İK telefonda ilk görüşmede soruyor", "Önce pozisyonun bandını sor; ısrar ederse araştırmana dayalı aralığı söyle."),
+        ("Teklif aşaması", "Artık tek rakam konuşulur; toplam paketi (prim, yan haklar, çalışma düzeni) birlikte değerlendir."),
+    ])
+    netbrut = _tbl(["Kavram", "Ne demek?", "Dikkat"], [
+        ("Brüt maaş", "Şirketin bordroda gösterdiği, kesintiler düşülmeden önceki tutar.", "Kurumsal şirketler bütçeyi çoğu zaman brüt düşünür."),
+        ("Net maaş", "SGK primi, işsizlik sigortası, gelir vergisi ve damga vergisi düşüldükten sonra hesabına yatan tutar.", "Adaylar genelde net konuşur; hangisini söylediğini mutlaka belirt."),
+        ("Yıl içi değişim", "Gelir vergisi dilimli olduğu için kümülatif matrah arttıkça ilerleyen aylarda net maaş düşebilir.", "Teklifte “net tutar yıl boyunca sabit mi?” diye sor."),
+        ("Toplam paket", "Maaş + prim + yemek, yol, sağlık sigortası gibi yan haklar.", "Düşük maaş, güçlü yan haklarla daha yüksek bir toplam edebilir."),
+    ])
+    seviye = _tbl(["Seviye", "Örnek cevap yapısı"], [
+        ("Yeni mezun", "“Önceliğim öğrenebileceğim bir ekip; piyasa araştırmama göre net X–Y aralığı benim için uygun.”"),
+        ("2–5 yıl deneyim", "“Benzer pozisyonlardaki ilanlara ve deneyimime göre net X–Y aralığını düşünüyorum; yan haklara göre esneyebilirim.”"),
+        ("Uzman / kıdemli", "“Sorumluluk kapsamı ve yönettiğim işler düşünüldüğünde beklentim brüt X civarında; toplam paketi birlikte değerlendirmeye açığım.”"),
+        ("Yönetici", "“Ekip büyüklüğü ve hedeflere bağlı olarak beklentim brüt X–Y aralığında; prim yapısını da konuşmak isterim.”"),
+    ])
+    cumleler = [
+        ("Erken aşamada erteleme", "Pozisyonun sorumluluklarını ve yan hakları biraz daha dinledikten sonra daha sağlıklı bir rakam söyleyebilirim. Bu konuya görüşmenin sonunda dönebilir miyiz?"),
+        ("Bandı sorma", "Bu pozisyon için belirlediğiniz bir ücret aralığı varsa öğrenebilir miyim? Böylece beklentimin ona uyup uymadığını açıkça konuşabiliriz."),
+        ("Aralık verme", "Araştırmam ve deneyimim doğrultusunda net X ile Y arasını düşünüyorum. Yan haklar ve çalışma düzeni netleştiğinde birlikte değerlendirmekten memnuniyet duyarım."),
+        ("Mevcut maaş sorulunca", "Şu anki toplam paketim yan haklarla birlikte X civarında. Bu pozisyonun sorumlulukları daha geniş olduğu için beklentim Y aralığında."),
+        ("Teklif beklentinin altında gelince", "Teklif için teşekkür ederim, pozisyon beni gerçekten heyecanlandırıyor. Beklentim Y idi; aradaki farkı maaşta ya da prim ve yan haklarda kapatabileceğimiz bir yol var mı?"),
+    ]
+    secs = [
+        ("kisa", "Maaş beklentisi ne yazılmalı?",
+         _qa("İlan istemiyorsa CV'ye maaş beklentisi yazılmaz. İlan ya da form soruyorsa piyasa araştırmasına dayalı bir aralık yaz ve net mi brüt mü olduğunu belirt. Form tek rakam istiyorsa aralığın orta-üst noktasını gir. Mülakatta önce pozisyonun ücret bandını sor, sonra aralığını gerekçesiyle söyle.")
+         + "<p>Maaş beklentisi sorusu tuzak değildir; işveren bütçesiyle uyumlu olup olmadığını ve piyasayı bilip bilmediğini anlamak ister. Hazırlıksız söylenen tek bir rakam ise ya eleme sebebi olur ya da yıllarca seni takip eden bir pazarlık payını daraltır. Bu rehberde hangi durumda ne yazacağını, rakamı nasıl bulacağını ve mülakatta kullanabileceğin hazır cümleleri bulacaksın.</p>"),
+        ("durum", "Hangi durumda ne yazılır?", durum
+         + "<p>Tablodaki rakamlar yalnızca biçimi göstermek içindir; kendi araştırmanla değiştir.</p>"),
+        ("arastir", "Doğru rakamı nasıl bulursun?",
+         _ol(["<b>Alt sınırını hesapla:</b> kira, faturalar, ulaşım, borç ödemeleri ve birikim hedefini topla. Bu tutar, kabul edebileceğin en düşük net maaştır; aralığın alt ucu bunun biraz üstünde olmalı.",
+              "<b>Piyasayı tara:</b> aynı unvan için maaş aralığı yazan ilanları, maaş karşılaştırma sitelerini ve sektör raporlarını not al. Şehir, deneyim yılı ve şirket büyüklüğüne göre süz; İstanbul'daki büyük bir şirketle küçük bir işletme aynı bütçeyle çalışmaz.",
+              "<b>İnsanlara sor:</b> aynı işi yapan tanıdıklarına tek rakam değil aralık sor; çoğu kişi aralık söylemekte daha rahattır.",
+              "<b>Kendini konumla:</b> ilandaki şartların hepsini karşılıyorsan ve fazladan bir becerin (yabancı dil, sertifika, ekip yönetimi) varsa aralığın üst yarısını hedefle.",
+              "<b>Aralığı kur:</b> alt ucu gerçekten kabul edebileceğin rakam olsun; üst ucu alt ucun yüzde 15–20 kadar üzerinde tut. Çok geniş bir aralık, ne istediğini bilmiyormuşsun gibi görünür."])),
+        ("cvde", "CV'de ücret beklentisi yazılır mı?",
+         "<p>İlan özellikle istemiyorsa yazılmaz. CV yeteneklerini anlatır; rakam erken yazılırsa ya eleme sebebi olur ya da pazarlık payını daraltır. İlan “ücret beklentinizi belirtin” diyorsa rakamı CV'ye değil, ön yazıya ya da başvuru formundaki ilgili alana yaz. Ön yazıda nasıl ifade edeceğini görmek için <a href=\"on-yazi-ornegi.html\">ön yazı örneklerine</a> bak; e-postayla başvuruyorsan rakamı mailin son paragrafına ekleyebilirsin, mail kalıpları <a href=\"is-basvuru-maili-ornegi.html\">iş başvuru maili örneklerinde</a>.</p>"),
+        ("kutu", "Form yalnız rakam kabul ediyorsa ne yazılır?",
+         "<p>Bazı başvuru sistemleri maaş kutusuna yalnızca sayı kabul eder. Bu durumda araştırdığın aralığın orta-üst noktasını yaz; gerçekte kabul etmeyeceğin bir rakamı “başvuru geçsin” diye girme, ilerleyen görüşmelerde sana geri döner. Kutuyu “0” ya da “1” diye doldurmak da bazı sistemlerde başvurunu otomatik filtreye takar.</p><p>Formda açıklama alanı varsa “net, yan haklar hariç, görüşülebilir” gibi kısa bir not ekle. Açıklama alanı yoksa net mi brüt mü sorusunu ilk görüşmede netleştir.</p>"),
+        ("net-brut", "Net mi brüt mü yazılır?", netbrut),
+        ("seviye", "Deneyim seviyene göre nasıl cevap verilir?", seviye),
+        ("mulakat", "Mülakatta maaş sorulunca ne denir? 5 hazır cümle",
+         "<p>Maaş sorusu genelde görüşmenin sonunda gelir; ama bazı şirketler ilk telefon görüşmesinde sorar. Aşağıdaki cümleleri kendi rakamlarınla doldur ve sesli olarak birkaç kez prova et. Görüşmenin başındaki <a href=\"mulakatta-kendini-tanitma.html\">kendini tanıtma cevabın</a> ne kadar netse, maaş konuşmasında elin o kadar güçlü olur.</p>" + _cps(cumleler)),
+        ("yan-haklar", "Yan haklar maaş beklentisini nasıl etkiler?",
+         _ul(["Yemek, yol ve özel sağlık sigortası", "Prim ve ikramiye düzeni (kaç maaş, hangi şarta bağlı)", "Uzaktan ya da hibrit çalışma; ulaşıma harcamadığın süre ve para", "Yıllık izin, eğitim bütçesi ve sertifika desteği"])
+         + "<p>Teklifleri karşılaştırırken yalnızca maaşa değil toplam pakete bak. Haftada üç gün evden çalışmak, aylık ulaşım masrafını ve yolda geçen saatleri düşürür; bu da daha düşük görünen bir teklifi daha avantajlı hale getirebilir.</p>"),
+        ("hatalar", "Hangi hatalar pazarlık payını daraltır?",
+         _ul(["Net mi brüt mü olduğunu söylemeden rakam vermek.", "Kabul etmeyeceğin kadar düşük bir rakam yazıp sonra yükseltmeye çalışmak.", "Mevcut maaşını olduğundan yüksek söylemek; İK piyasayı iyi bilir ve güven sarsılır.", "Görüşmenin ilk dakikasında konuyu kendin açmak.", "Teklifi aynı gün, toplam paketi görmeden kabul etmek."])
+         + "<p>Rakamını gerekçesiyle birlikte hazırlamak istersen <a href=\"cv-hazirlama.html\">CV ve başvuru kitini birlikte hazırlıyoruz</a>; Başvuru Kiti'nde maaş rakamı ve gerekçesi de yer alıyor, ayrıntılar <a href=\"cv-hazirlama-fiyatlari.html\">CV hazırlama fiyatları</a> sayfasında. Başvurmadan önce CV'nin okunup okunmadığını <a href=\"cv-analiz.html\">ücretsiz CV analiziyle</a> kontrol edebilirsin.</p>"),
+    ]
+    faq = [("Maaş beklentisi net mi brüt mü yazılır?", "Hangisini yazdığını açıkça belirt. Türkiye'de adaylar genelde net konuşur; şirket brüt düşünebilir, karışıklık pazarlıkta sorun çıkarır."),
+           ("CV'de ücret beklentisi yazılır mı?", "İlan özellikle istemiyorsa hayır. İstiyorsa rakamı ön yazıya ya da başvuru formundaki alana, net mi brüt mü olduğunu belirterek yaz."),
+           ("Maaş beklentisi tek rakam mı, aralık mı olmalı?", "Mümkünse aralık. Alt ucu gerçekten kabul edebileceğin rakam olsun. Form tek rakam istiyorsa aralığın orta-üst noktasını gir."),
+           ("Maaş beklentisini düşük yazarsam işe alınma şansım artar mı?", "Her zaman değil. Çok düşük rakam deneyimsizlik gibi okunabilir; araştırmaya dayalı makul bir aralık daha güven verir.")]
+    return cvg_page("maas-beklentisi.html", "Maaş beklentisi", "Maaş beklentisi|ne yazılmalı?",
+        "Maaş beklentisi formda, CV'de ve mülakatta nasıl yazılır? Durum tablosu, net ve brüt farkı, deneyime göre cevaplar ve kopyalanabilir 5 hazır cümle.", "8 dakika",
+        "Maaş Beklentisi Ne Yazılmalı? Form, CV ve Mülakat Cevabı",
+        "Maaş beklentisi ne yazılır, CV'ye yazılır mı? Durum tablosu, form kutusu, net-brüt farkı ve mülakatta kullanılacak 5 hazır cümle.",
+        secs, faq, ["on-yazi-ornegi.html", "mulakatta-kendini-tanitma.html", "is-basvuru-maili-ornegi.html", "cv-hazirlama.html"], upd="12 Aralık 2026")
 
 CV_PAGES = {
   "cv-hazirlama.html": page_cv,
@@ -350,22 +402,83 @@ def page_cv_prices():
         secs, faq, ["cv-hazirlama.html","ats-uyumlu-cv.html","cv-ornekleri.html","on-yazi-ornegi.html"])
 
 def page_cv_about():
-    secs = [("nedir","CV'de hakkımda kısmına ne yazılır?", "<p>CV'de hakkımda kısmına üç şey yazılır: kim olduğun, rakamla desteklenmiş en güçlü sonucun ve ne aradığın. Hakkımda (profil özeti), CV'nin en üstünde duran 2–4 cümlelik tanıtımdır. İşe alımcı çoğu zaman önce burayı okur; yazılımlar da pozisyonla eşleşen kelimeleri burada arar. İyi bir özet, özgeçmişin geri kalanının okunmasını sağlar.</p>"),
-            ("formul","3 cümlelik formül", _ol(["<b>Kimsin:</b> unvanın ve deneyim yılın.","<b>Ne yaptın:</b> rakamla desteklenmiş en güçlü sonucun.","<b>Ne arıyorsun:</b> hedeflediğin rol ve katacağın değer."]) + _ex("Formülün uygulanmış hali","7 yıllık deneyime sahip dijital pazarlama uzmanıyım. Son görevimde reklam bütçesini değiştirmeden dönüşüm oranını yüzde 32 artırdım. Performans pazarlama ekibini büyütebileceğim bir yönetici rolü arıyorum.")),
-            ("yeni-mezun","Yeni mezun ve öğrenci için hakkımda örnekleri", _exs([("İşletme yeni mezunu","İşletme bölümünden 2026'da mezun oldum. Stajımda haftalık satış raporlarını hazırladım, kariyer kulübünde 300 kişilik bir etkinliğin organizasyonunda görev aldım. Pazarlama alanında öğrenerek büyüyebileceğim bir başlangıç pozisyonu arıyorum."),("Bilgisayar mühendisliği öğrencisi","Bilgisayar mühendisliği 4. sınıf öğrencisiyim. Bitirme projemde mobil bir rezervasyon uygulaması geliştirdim; iki yaz stajında web ön yüz ekibinde çalıştım. Mezuniyet sonrası tam zamanlı yazılım geliştirici olarak çalışmak istiyorum."),("Deneyimi olmayan aday","Lise mezunuyum ve ilk tam zamanlı işimi arıyorum. Yaz dönemlerinde aile işletmemizde kasa ve müşteri karşılama görevlerini yürüttüm. Dakik, öğrenmeye açık ve ekip içinde uyumlu çalışan biriyim.")])),
-            ("deneyimli","Deneyimli adaylar için hakkımda örnekleri", _exs([("Satış","B2B satışta 7 yıllık deneyime sahibim. 40 kurumsal müşteriden oluşan portföyde yıllık satışı yüzde 18 artırdım. Bölge satış yöneticiliği sorumluluğu almak istiyorum."),("Muhasebe","Genel muhasebe ve vergi süreçlerinde 6 yıllık deneyimim var. Ay sonu kapanış süresini 8 iş gününden 5 iş gününe indirdim. Kurumsal bir finans ekibinde kıdemli uzman olarak çalışmayı hedefliyorum."),("Müşteri hizmetleri","Çağrı merkezi ve canlı destek kanallarında 4 yıl çalıştım. Günde ortalama 70 görüşme yürütürken memnuniyet puanımı yüzde 92'nin üzerinde tuttum. Ekip liderliğine geçmek istiyorum."),("Proje yönetimi","Yazılım projelerinde 9 yıllık deneyime sahip proje yöneticisiyim. 12 kişilik ekiplerle 15'ten fazla projeyi zamanında teslim ettim. Çevik yöntemlerle çalışan, ürün odaklı bir ekip arıyorum.")])),
-            ("kariyer-degisikligi","Kariyer değiştirenler için örnekler", _exs([("Öğretmenlikten insan kaynaklarına","8 yıl İngilizce öğretmenliği yaptım; eğitim tasarımı, sunum ve birebir geri bildirim konularında deneyimliyim. İnsan kaynakları sertifika programını tamamladım. Eğitim ve gelişim alanında uzman yardımcısı olarak çalışmak istiyorum."),("Bankacılıktan veri analizine","Bireysel bankacılıkta 5 yıl çalıştım, müşteri verisiyle günlük raporlama yaptım. Son bir yılda SQL ve veri görselleştirme eğitimlerini tamamlayıp üç portföy projesi hazırladım. Veri analisti olarak kariyerime devam etmeyi hedefliyorum.")]) + "<p>Kariyer değiştirirken eski işindeki <b>aktarılabilir becerileri</b> ve yeni alan için attığın somut adımı (eğitim, sertifika, proje) aynı paragrafta göster.</p>"),
-            ("ingilizce","İngilizce “summary” örneği", _ex("Professional summary","Sales professional with 7 years of B2B experience. Grew a 40-account corporate portfolio by 18% year over year. Seeking a regional sales manager role where I can lead a team and expand key accounts.") + '<p>Daha fazlası için <a href="ingilizce-cv.html">İngilizce CV</a> rehberine bak.</p>'),
-            ("klise","Kaçınılacak klişeler", _ul(["“Dinamik, yenilikçi, sonuç odaklı” gibi kanıtsız sıfat dizileri.","“Kendimi geliştirebileceğim bir kurum arıyorum”: ne katacağını söylemiyor.","Beş cümleyi aşan, paragraf paragraf hayat hikâyesi.","Her ilana aynı özet: ilandaki unvanı ve iki anahtar beceriyi özete taşı."]))]
-    faq = [("CV'de hakkımda kısmı kaç cümle olmalı?","2–4 cümle, en fazla 60–70 kelime. Daha uzunu okunmaz."),
-           ("Hakkımda yazısı ile kariyer hedefi aynı şey mi?","Değil. Kariyer hedefi yalnızca ne istediğini söyler; hakkımda yazısı kim olduğunu, neyi başardığını ve ne aradığını birlikte anlatır."),
-           ("Deneyimim yoksa hakkımda kısmına ne yazarım?","Eğitimini, stajını, projelerini ve gönüllü işlerini yaz. Hangi alanda başlamak istediğini net söyle."),
-           ("Hakkımda yazısında “ben” diye mi yazılır?","Türkçede birinci tekil şahıs doğaldır (“çalıştım”, “yönettim”). “Ben” zamirini tekrar etmeye gerek yok.")]
-    return cvg_page("cv-hakkimda-yazisi.html","CV hakkımda yazısı","CV hakkımda yazısı|örnekleri",
-        "CV'de hakkımda kısmına ne yazılır? 3 cümlelik formül ve yeni mezun, deneyimli ve kariyer değiştirenler için kopyalayıp uyarlayabileceğin 10 örnek.","6 dakika",
-        "CV Hakkımda Kısmına Ne Yazılır? 10 Hakkımda Yazısı Örneği",
-        "CV'de hakkımda kısmına ne yazılır? Yeni mezun, deneyimli ve kariyer değiştirenler için kopyalanabilir 10 hakkımda yazısı örneği ve yazım formülü.",
-        secs, faq, ["cv-hazirlama.html","cv-ornekleri.html","yeni-mezun-cv.html","ingilizce-cv.html"])
+    ogrenci = [
+        ("Lise mezunu, ilk iş", "Lise mezunuyum ve ilk tam zamanlı işimi arıyorum. İki yaz boyunca bir kırtasiyede kasa ve raf düzeninden sorumluydum; okul açılışı yoğunluğunda günde 150'yi aşkın müşteriye hizmet verdik. Dakik, düzenli ve müşteriyle rahat iletişim kuran biriyim."),
+        ("Üniversite öğrencisi, staj arayan", "Bilgisayar mühendisliği 3. sınıf öğrencisiyim. Bitirme öncesi projemde mobil bir rezervasyon uygulamasının ön yüzünü geliştirdim; kodu herkese açık hesabımda. Yaz döneminde 30 iş günlük zorunlu stajımı bir yazılım ekibinde yapmak istiyorum."),
+        ("İşletme yeni mezunu", "İşletme bölümünden bu yıl mezun oldum. Stajımda haftalık satış raporlarını hazırladım, kariyer kulübünde 300 kişilik bir etkinliğin organizasyonunda görev aldım. Pazarlama ya da satış operasyonu alanında başlangıç pozisyonu arıyorum."),
+        ("Mühendislik yeni mezunu", "Endüstri mühendisliği yeni mezunuyum. Üretim stajımda ERP üzerinden malzeme ve stok takibine çalıştım, bitirme projemde bir depo yerleşimini yeniden planlayarak toplama süresini yüzde 15 kısaltan bir öneri hazırladım. Üretim planlama alanında çalışmak istiyorum."),
+    ]
+    meslek = [
+        ("Satış temsilcisi", "B2B satışta 7 yıllık deneyimim var. 40 kurumsal müşteriden oluşan portföyde yıllık satışı yüzde 18 artırdım ve teklif süresini 3 günden 1 güne indirdim. Bölge satış sorumluluğu alabileceğim bir rol arıyorum."),
+        ("Muhasebe uzmanı", "Genel muhasebe ve vergi süreçlerinde 6 yıllık deneyimim var. Ay sonu kapanış süresini 8 iş gününden 5 iş gününe indirdim, iki bağımsız denetim dönemini sorunsuz tamamladım. Kurumsal bir finans ekibinde kıdemli uzman olarak çalışmayı hedefliyorum."),
+        ("Ön muhasebe elemanı", "3 yıldır ön muhasebede çalışıyorum. Fatura, cari hesap takibi ve banka mutabakatlarını günlük olarak yürütüyor, Logo ve Excel'i aktif kullanıyorum. Daha geniş sorumluluk alabileceğim bir muhasebe ekibine katılmak istiyorum."),
+        ("Üretim mühendisi", "Otomotiv yan sanayinde 5 yıllık deneyime sahip makine mühendisiyim. Pres hattında kalıp değişim süresini 48 dakikadan 19 dakikaya indiren çalışmayı yürüttüm. Yalın üretim projelerinde sorumluluk alacağım bir rol arıyorum."),
+        ("Öğretmen", "8 yıllık deneyime sahip İngilizce öğretmeniyim. Ortaokulda iletişim odaklı ders planları hazırlıyor, kurduğum konuşma kulübüyle öğrenci katılımını bir dönemde iki katına çıkardım. Özel okul ya da kurs kademesinde çalışmak istiyorum."),
+        ("Hemşire", "Dahiliye servisinde 4 yıl çalışmış hemşireyim. Vardiya başına ortalama 10 hastanın bakımını, ilaç uygulamalarını ve kayıtlarını yürütüyorum; yeni başlayan hemşirelerin servis uyumuna destek veriyorum. Yoğun bakım alanında kendimi geliştirmek istiyorum."),
+        ("Yazılım geliştirici", "4 yıldır web uygulamaları geliştiriyorum; ağırlıklı olarak React ve Node.js ile çalışıyorum. Son projemde sayfa açılış süresini yarıya indiren yeniden yapılandırmayı yürüttüm. Ürün odaklı bir ekipte kıdemli geliştirici olarak çalışmak istiyorum."),
+        ("Müşteri temsilcisi", "Çağrı merkezi ve canlı destek kanallarında 4 yıl çalıştım. Günde ortalama 70 görüşme yürütürken memnuniyet puanımı yüzde 92'nin üzerinde tuttum. Ekip liderliğine ya da kalite birimine geçmek istiyorum."),
+        ("İnsan kaynakları uzmanı", "6 yıldır işe alım ve çalışan deneyimi alanında çalışıyorum. Yılda ortalama 60 pozisyonun işe alım sürecini yürüttüm, oryantasyon programını yeniden kurarak ilk üç aydaki ayrılmaları azalttım. İK iş ortağı rolüne geçmek istiyorum."),
+        ("Otel ön büro", "Dört ve beş yıldızlı otellerde 3 sezon ön büroda çalıştım. Giriş-çıkış işlemlerini, rezervasyon değişikliklerini ve misafir şikâyetlerini İngilizce ve Almanca yürütüyorum. Ön büro şefliği yolunda ilerlemek istiyorum."),
+        ("Lojistik ve sevkiyat", "Depo ve sevkiyat operasyonunda 5 yıllık deneyimim var. Günlük 40 araçlık dağıtım planını hazırlıyor, rota değişikliklerini müşteri hizmetleriyle koordine ediyorum. Planlama biriminde sorumluluk almak istiyorum."),
+        ("Bakım teknisyeni", "Elektrik-elektronik bakım alanında 7 yıllık deneyime sahip teknisyenim. Üretim hattındaki arızalara ilk müdahaleyi yapıyor, planlı bakım takvimini uyguluyorum; hattın plansız duruşunu bir yılda belirgin biçimde azalttık. Bakım ekip liderliği hedefliyorum."),
+        ("Grafik tasarımcı", "5 yıldır marka kimliği, ambalaj ve sosyal medya tasarımı yapıyorum. Bir yerel gıda markasının yeniden tasarlanan ambalajı, raf görünürlüğünü artırdığı için yeni ürün serisine de uygulandı. Ajans ya da kurum içi tasarım ekibinde çalışmak istiyorum."),
+        ("Mağaza sorumlusu", "Hazır giyim perakendesinde 6 yıllık deneyimim var; son 3 yıldır 12 kişilik bir mağaza ekibini yönetiyorum. Vardiya planı, stok sayımı ve vitrin düzeninden sorumluyum; mağazamız bölgede satış hedefini üst üste iki yıl geçti. Bölge yöneticiliğine hazırlanıyorum."),
+    ]
+    degisen = [
+        ("Öğretmenlikten insan kaynaklarına", "8 yıl İngilizce öğretmenliği yaptım; eğitim tasarımı, sunum ve birebir geri bildirim konularında deneyimliyim. İnsan kaynakları sertifika programını tamamladım. Eğitim ve gelişim alanında uzman yardımcısı olarak çalışmak istiyorum."),
+        ("Bankacılıktan veri analizine", "Bireysel bankacılıkta 5 yıl çalıştım, müşteri verisiyle günlük raporlama yaptım. Son bir yılda SQL ve veri görselleştirme eğitimlerini tamamlayıp üç portföy projesi hazırladım. Veri analisti olarak çalışmayı hedefliyorum."),
+    ]
+    kanit = _tbl(["Meslek", "Hakkımda kısmında öne çıkar", "Örnek kanıt"], [
+        ("Satış", "Hedef, portföy, büyüme", "Yıllık satış artışı, yeni müşteri sayısı"),
+        ("Muhasebe", "Doğruluk, süre, mevzuat", "Kapanış süresi, kullandığın program"),
+        ("Mühendislik", "Proje, verim, maliyet", "Çevrim süresi, fire oranı"),
+        ("Öğretmenlik", "Kademe, branş, öğrenci sonucu", "Katılım, sınav başarısı"),
+        ("Sağlık", "Birim, hasta güvenliği, sertifika", "Servis türü, vardiya yükü"),
+        ("Yazılım", "Teknoloji, ürün, etki", "Hız, hata oranı, kullanıcı sayısı"),
+        ("Müşteri hizmetleri", "Hacim, memnuniyet, çözüm", "Günlük görüşme, memnuniyet puanı"),
+        ("Perakende", "Ekip, stok, satış hedefi", "Ekip büyüklüğü, hedef gerçekleşmesi"),
+    ])
+    secs = [
+        ("nedir", "CV'de hakkımda kısmına ne yazılır?",
+         _qa("CV'de hakkımda kısmına 2–4 cümle, yaklaşık 40–70 kelime yazılır. İlk cümlede kim olduğunu ve kaç yıllık deneyimin olduğunu, ikincisinde rakamla desteklenmiş en güçlü sonucunu, üçüncüsünde hangi rolü aradığını söyle. Deneyimin yoksa staj, proje ve eğitimini kanıt olarak kullan.")
+         + "<p>Hakkımda bölümü CV'nin en üstünde, iletişim bilgilerinin hemen altında durur. İşe alımcı çoğu zaman önce burayı okur; başvuru yazılımları da pozisyonla eşleşen kelimeleri ilk olarak burada arar. İyi yazılmış bir özet, CV'nin geri kalanının okunmasını sağlar.</p>"),
+        ("ayni-mi", "Hakkımda, profil ve özet bilgi aynı şey mi?",
+         _tbl(["Başlık adı", "Ne zaman kullanılır?"], [("Hakkımda", "Türkçe CV'lerde en yaygın başlık; her seviyeye uyar."), ("Profil / Profesyonel özet", "Kurumsal başvurularda ve deneyimli adaylarda daha resmî durur."), ("Özet bilgi", "Kamu ve klasik formatlı CV'lerde görülür; içerik aynıdır."), ("Kariyer hedefi", "Yalnızca ne istediğini söyler; tek başına zayıf kalır, özetin son cümlesine eklenmesi daha iyidir."), ("Summary", "İngilizce CV'deki karşılığıdır.")])
+         + "<p>Hangisini seçtiğin fark etmez; önemli olan içeriğin kim olduğunu, neyi başardığını ve ne aradığını birlikte anlatmasıdır.</p>"),
+        ("uzunluk", "Hakkımda kısmı kaç cümle olmalı?",
+         _tbl(["Seviye", "Cümle", "Kelime"], [("Öğrenci, ilk iş", "2–3", "35–55"), ("Yeni mezun", "3", "40–60"), ("Deneyimli", "3–4", "50–70"), ("Yönetici", "3–4", "60–80")])
+         + "<p>Beş cümleyi aşan özet paragraf yığını gibi görünür ve okunmadan geçilir. Türkçede birinci tekil şahıs doğaldır (“çalıştım”, “yönettim”); “ben” zamirini tekrar etmene gerek yok.</p>"),
+        ("formul", "3 cümlelik formül nasıl işler?",
+         _ol(["<b>Kimsin:</b> unvanın ve deneyim yılın.", "<b>Ne yaptın:</b> rakamla desteklenmiş en güçlü sonucun.", "<b>Ne arıyorsun:</b> hedeflediğin rol."])
+         + _ex("Formülün uygulanmış hali", "7 yıllık deneyime sahip dijital pazarlama uzmanıyım. Son görevimde reklam bütçesini değiştirmeden dönüşüm oranını yüzde 32 artırdım. Performans pazarlama ekibini büyütebileceğim bir yönetici rolü arıyorum.")),
+        ("ogrenci", "Öğrenci ve yeni mezun için hakkımda örnekleri",
+         "<p>Aşağıdaki 20 örneği kopyalayıp kendi bilgilerinle değiştir. Rakamlar yalnızca cümle yapısını göstermek içindir; kendi gerçek sonuçlarını yaz.</p>" + _cps(ogrenci, 1)
+         + "<p>Deneyimin azsa CV'nin geri kalanını nasıl dolduracağını <a href=\"yeni-mezun-cv.html\">yeni mezun CV örneği</a> rehberinde adım adım anlattık.</p>"),
+        ("meslek", "Mesleğe göre hakkımda örnekleri",
+         "<p>Her meslekte işe alımcının aradığı kanıt farklıdır. Önce kendi alanında hangi rakamı öne çıkaracağına bak, sonra örneği uyarla.</p>" + kanit + _cps(meslek, 5)),
+        ("kariyer-degisikligi", "Kariyer değiştirenler hakkımda kısmına ne yazmalı?",
+         _cps(degisen, 19) + "<p>Eski işindeki <b>aktarılabilir becerileri</b> ve yeni alan için attığın somut adımı (eğitim, sertifika, proje) aynı paragrafta göster.</p>"),
+        ("duzeltme", "Kötü yazılmış bir hakkımda nasıl düzeltilir?",
+         _tbl(["Önce", "Sonra", "Ne değişti?"], [
+             ("Dinamik, yenilikçi ve sonuç odaklı bir bireyim.", "4 yıldır e-ticaret operasyonunda çalışıyorum; iade sürecini 5 günden 2 güne indirdim.", "Sıfatın yerine kanıt geldi."),
+             ("Kendimi geliştirebileceğim bir kurum arıyorum.", "Tedarik zinciri planlama alanında uzman yardımcısı olarak çalışmak istiyorum.", "Ne istediğin netleşti."),
+             ("Bilgisayar programlarını iyi derecede kullanırım.", "Excel'de pivot tablo ve makrolarla haftalık stok raporu hazırlıyorum.", "Belirsiz beceri, ilandaki kelimeyle eşleşti.")])
+         + "<p>Hakkımda kısmının ve CV'nin geri kalanının başvuru yazılımlarında nasıl okunduğunu <a href=\"cv-analiz.html\">ücretsiz CV analizi</a> aracında birkaç saniyede görebilirsin.</p>"),
+        ("klise", "Hangi klişelerden kaçınmalı?",
+         _ul(["“Dinamik, yenilikçi, sonuç odaklı” gibi kanıtsız sıfat dizileri.", "“Kendimi geliştirebileceğim bir kurum arıyorum”: ne katacağını söylemiyor.", "Beş cümleyi aşan hayat hikâyesi.", "Her ilana aynı özet: ilandaki unvanı ve iki anahtar beceriyi özete taşı."])
+         + "<p>Aynı metni biraz uzatıp kişiselleştirerek <a href=\"linkedin-profili.html\">LinkedIn Hakkında bölümüne</a> de uyarlayabilirsin; mülakatta “kendinizden bahseder misiniz” sorusunda da <a href=\"mulakatta-kendini-tanitma.html\">bu özeti sesli anlatman</a> yeterli bir başlangıçtır.</p>"
+         + "<p>Özetini ve CV'nin tamamını ilana göre yazdırmak istersen <a href=\"cv-hazirlama.html\">CV'ni birlikte hazırlayalım</a>; neyin kaç lira olduğunu <a href=\"cv-hazirlama-fiyatlari.html\">fiyatlar sayfasında</a> açıkça yazdık.</p>"),
+    ]
+    faq = [("CV'de hakkımda kısmı kaç cümle olmalı?", "2–4 cümle, yaklaşık 40–70 kelime. Daha uzunu okunmaz."),
+           ("Hakkımda yazısı ile kariyer hedefi aynı şey mi?", "Değil. Kariyer hedefi yalnızca ne istediğini söyler; hakkımda yazısı kim olduğunu, neyi başardığını ve ne aradığını birlikte anlatır."),
+           ("Deneyimim yoksa hakkımda kısmına ne yazarım?", "Eğitimini, stajını, projelerini ve gönüllü işlerini yaz. Hangi alanda başlamak istediğini net söyle."),
+           ("CV'de profil kısmına ne yazılır?", "Profil kısmı hakkımda bölümüyle aynıdır: kim olduğun, en güçlü sonucun ve hedeflediğin rol, 2–4 cümlede."),
+           ("Hakkımda yazısında “ben” diye mi yazılır?", "Türkçede birinci tekil şahıs doğaldır (“çalıştım”, “yönettim”). “Ben” zamirini tekrar etmeye gerek yok.")]
+    return cvg_page("cv-hakkimda-yazisi.html", "CV hakkımda yazısı", "CV hakkımda kısmına|ne yazılır?",
+        "CV'de hakkımda kısmına ne yazılır, kaç cümle olmalı? 3 cümlelik formül ve öğrenciden yöneticiye, mesleğe göre kopyalayıp uyarlayabileceğin 20 örnek.", "8 dakika",
+        "CV Hakkımda Kısmına Ne Yazılır? 20 Örnek (Öğrenci ve Meslek)",
+        "CV'de hakkımda kısmına ne yazılır, kaç cümle olmalı? Öğrenci, yeni mezun ve 14 meslek için kopyalanabilir 20 hakkımda yazısı örneği ve formül.",
+        secs, faq, ["yeni-mezun-cv.html", "linkedin-profili.html", "is-basvuru-maili-ornegi.html", "cv-hazirlama.html"], upd="12 Aralık 2026")
 
 def page_cv_grad():
     sample = '<div class="gex"><b>Örnek yeni mezun CV</b><p><b>Deniz Kaya</b> · İstanbul · 05xx xxx xx xx · <!--email_off-->deniz.kaya@ornek.com<!--/email_off--></p><p><b>Profil:</b> İşletme bölümü 2026 mezunuyum. Stajımda haftalık satış raporlarını hazırladım, kariyer kulübünde etkinlik organizasyonu yürüttüm. Pazarlama alanında başlangıç pozisyonu arıyorum.</p><p><b>Eğitim:</b> İşletme, Lisans · 2022–2026 · Ortalama 3,2/4</p><p><b>Staj:</b> Satış Stajyeri, Örnek Dağıtım A.Ş. · Tem–Ağu 2025<br>• Haftalık satış raporlarını hazırlayıp ekip toplantısında sundum.<br>• 120 müşterilik listeyi güncelleyip CRM\'e aktardım.</p><p><b>Proje ve kulüp:</b> Kariyer Kulübü, Etkinlik Ekibi · 2024–2026<br>• 300 kişilik kariyer gününün organizasyonunda görev aldım.<br>• Kulübün Instagram hesabını 1.200\'den 3.400 takipçiye çıkardım.</p><p><b>Yetenekler:</b> Excel (ileri), sunum hazırlama, İngilizce B2, sosyal medya yönetimi</p></div>'
@@ -414,48 +527,158 @@ for _s,(_f,_n,_pt) in _NEW.items():
 
 # ---------- v31: SEO guides (başvuru maili, LinkedIn profili, CV nasıl hazırlanır) ----------
 def page_cv_mail():
-    secs = [("konu","Konu satırına ne yazılır?", "<p>İşe alımcı gelen kutusunda önce konu satırını görür. Konu; pozisyonu, adını ve varsa ilan numarasını içermeli. İlanda konu biçimi belirtilmişse aynen onu kullan.</p>" + _ul(["<b>İlanlı başvuru:</b> Satış Uzmanı Başvurusu – Ayşe Yılmaz","<b>İlan numarası varsa:</b> Muhasebe Uzmanı (İlan No: 2451) – Mehmet Demir","<b>Genel başvuru:</b> Genel Başvuru – Grafik Tasarımcı – Elif Kara","<b>Referansla başvuru:</b> Ali Öztürk'ün yönlendirmesiyle – İK Uzmanı Başvurusu"])),
-            ("yapi","İş başvuru maili nasıl yazılır? 5 parça", _ol(["<b>Hitap:</b> isim biliyorsan “Sayın Ayşe Hanım”, bilmiyorsan “Merhaba” ya da “Sayın İnsan Kaynakları Ekibi”.","<b>Neden yazdığın:</b> hangi pozisyona, ilanı nerede gördüğün.","<b>Seni anlatan iki cümle:</b> deneyim yılın ve ilanla en çok örtüşen sonucun.","<b>Ekler ve uygunluk:</b> CV'nin ekte olduğu, görüşmeye ne zaman uygun olduğun.","<b>Kapanış ve imza:</b> ad soyad, telefon, LinkedIn adresi."]) + "<p>Toplam uzunluk 5–8 satır olsun. Mail, CV'nin tekrarı değil; CV'yi açtıran kısa bir davettir.</p>"),
-            ("ornekler","Kopyalayıp uyarlayabileceğin başvuru maili örnekleri", _exs([
-                ("İlana başvuru","Merhaba,<br><br>Kariyer sitenizde yayımlanan Satış Uzmanı ilanına başvurmak istiyorum. B2B satışta 5 yıllık deneyimim var; son görevimde 40 kurumsal müşteriden oluşan portföyde yıllık satışı yüzde 18 artırdım.<br><br>CV'm ekte. Uygun gördüğünüz bir zamanda görüşmekten memnuniyet duyarım.<br><br>Saygılarımla,<br>Ad Soyad · 05xx xxx xx xx"),
-                ("Yeni mezun","Merhaba,<br><br>Pazarlama Uzman Yardımcısı ilanınıza başvuruyorum. Bu yıl işletme bölümünden mezun oldum; stajımda haftalık satış raporlarını hazırladım, üniversite kariyer kulübünün sosyal medya hesabını bir yıl yönettim.<br><br>CV'm ve ön yazım ekte. Görüşme için hafta içi her gün uygunum.<br><br>Saygılarımla,<br>Ad Soyad · 05xx xxx xx xx"),
-                ("Staj başvurusu","Merhaba,<br><br>Bilgisayar mühendisliği 3. sınıf öğrencisiyim ve yaz dönemi yazılım stajı için başvurmak istiyorum. Okul projelerimde web ön yüz geliştirme üzerine çalıştım; örnek projelerimin bağlantısı CV'mde yer alıyor.<br><br>Zorunlu staj sürem 30 iş günü, sigortam üniversite tarafından karşılanıyor. CV'm ekte.<br><br>Saygılarımla,<br>Ad Soyad · 05xx xxx xx xx"),
-                ("Genel (ilansız) başvuru","Merhaba,<br><br>Şirketinizin çalışmalarını bir süredir takip ediyorum. Açık bir ilanınız olmasa da grafik tasarım ekibinizde değerlendirilmek üzere CV'mi paylaşmak istedim. 4 yıldır marka kimliği ve sosyal medya tasarımı üzerine çalışıyorum; portfolyom CV'mde bağlantılı.<br><br>Uygun bir pozisyon açıldığında görüşmekten mutluluk duyarım.<br><br>Saygılarımla,<br>Ad Soyad · 05xx xxx xx xx"),
-                ("Referansla başvuru","Sayın Ayşe Hanım,<br><br>Ekibinizden Ali Öztürk, açılan İK Uzmanı pozisyonu için sizinle iletişime geçmemi önerdi. İşe alım ve çalışan deneyimi alanında 6 yıldır çalışıyorum; son görevimde yılda ortalama 60 pozisyonun işe alım sürecini yürüttüm.<br><br>CV'm ekte. Uygun olduğunuz bir zamanda kısa bir görüşme yapmayı çok isterim.<br><br>Saygılarımla,<br>Ad Soyad · 05xx xxx xx xx"),
-                ("İngilizce başvuru maili","Dear Hiring Team,<br><br>I am writing to apply for the Customer Success Specialist position listed on your careers page. I have four years of experience in customer support and kept my satisfaction score above 92% while handling around 70 conversations a day.<br><br>My résumé is attached. I would welcome the opportunity to discuss the role.<br><br>Kind regards,<br>Name Surname · +90 5xx xxx xx xx")]) + "<p>Örneklerdeki rakamlar yalnızca cümle yapısını göstermek içindir; kendi gerçek sonuçlarınla değiştir.</p>"),
-            ("ek","CV maile nasıl eklenir?", _ul(["CV'yi <b>PDF</b> olarak ekle; Word dosyası karşı tarafta kayabilir. İlan Word istiyorsa ilana uy.","Dosya adı düzgün olsun: <b>Ad-Soyad-CV.pdf</b>. “cv son son2.pdf” gibi adlar özensiz görünür.","Ön yazı istenmişse ayrı bir PDF olarak ekle ya da metni mailin gövdesine yaz; ikisini birden yapma.","Dosya boyutunu 2 MB'ın altında tut; fotoğraflı, tasarımı ağır CV'ler bazı sistemlere takılır.","Göndermeden önce maili kendine yolla; ek açılıyor mu, telefonunda nasıl görünüyor bak."]) + '<p>CV\'nin yazılımlar tarafından okunup okunmadığını göndermeden önce <a href="cv-analiz.html">ücretsiz CV analizi</a> ile kontrol edebilirsin. Ön yazı metni için <a href="on-yazi-ornegi.html">ön yazı örnekleri</a> sayfasına bak.</p>'),
-            ("hatalar","Sık yapılan hatalar", _ul(["Konu satırını boş bırakmak ya da yalnızca “CV” yazmak.","Gövdeye hiçbir şey yazmadan yalnızca dosya eklemek.","Aynı maili onlarca şirkete toplu göndermek; alıcı listesi görünürse başvuru ciddiye alınmaz.","Şirket ya da pozisyon adını önceki başvurudan kopyalayıp değiştirmeyi unutmak.","Ciddi olmayan bir e-posta adresi kullanmak; ad ve soyadından oluşan sade bir adres aç.","Mesai dışında, gece yarısı göndermek; hafta içi sabah saatleri daha çok okunur."])),
-            ("takip","Cevap gelmezse takip maili", "<p>Başvurudan sonra 7–10 gün bekle. Hâlâ dönüş yoksa aynı mail zincirine kısa bir takip yaz; ikinci takipten sonra bırak.</p>" + _ex("Takip maili örneği","Merhaba,<br><br>10 Kasım'da Satış Uzmanı pozisyonu için başvurmuştum. Sürecin durumu hakkında bilgi alabilir miyim? Ek bilgi ya da belge gerekirse hemen iletebilirim.<br><br>Saygılarımla,<br>Ad Soyad"))]
-    faq = [("İş başvuru maili kaç satır olmalı?","5–8 satır yeterli. Kim olduğunu, hangi pozisyona başvurduğunu ve CV'nin ekte olduğunu söylemesi yeter; ayrıntı CV'de."),
-           ("Mailin gövdesine mi yazmalıyım, ön yazıyı mı eklemeliyim?","İlan ön yazı istiyorsa ekle ve gövdeye iki üç satırlık kısa bir not yaz. İstemiyorsa gövdedeki kısa metin ön yazı görevini görür."),
-           ("CV PDF mi Word mü gönderilir?","İlan aksini söylemiyorsa PDF. Düzen her cihazda aynı kalır. İçindeki metnin seçilebilir olduğundan emin ol; taranmış resim PDF'leri yazılımlar okuyamaz."),
-           ("Başvuru mailine ne zaman cevap gelir?","Şirkete göre değişir; çoğu ilan kapanış tarihinden sonra değerlendirilir. 7–10 gün sonra tek bir takip maili atmak uygundur."),
-           ("WhatsApp'tan CV gönderilir mi?","İlan özellikle WhatsApp numarası veriyorsa evet. Kısa bir tanıtım mesajı yaz, CV'yi PDF olarak gönder; resim olarak gönderme.")]
-    return cvg_page("is-basvuru-maili-ornegi.html","İş başvuru maili","İş başvuru maili|örnekleri",
-        "İş başvurusu maili nasıl yazılır? Konu satırı, 5 parçalı yapı ve ilana, staja, genel başvuruya uygun kopyalanabilir 6 örnek. CV maile nasıl eklenir, cevap gelmezse ne yapılır?","6 dakika",
-        "İş Başvuru Maili Örneği: 6 Hazır CV Gönderme Maili",
-        "İş başvuru maili nasıl yazılır? Konu satırı, hazır başvuru maili örnekleri (ilan, staj, yeni mezun, İngilizce), CV'yi maile ekleme ve takip maili.",
-        secs, faq, ["on-yazi-ornegi.html","cv-hazirlama.html","cv-nasil-hazirlanir.html","mulakatta-kendini-tanitma.html"], upd="17 Kasım 2026")
+    S = "<br>"
+    ornekler = [
+        ("İlana başvuru (deneyimli)", f"Konu: Satış Uzmanı Başvurusu – [Ad Soyad]{S}{S}Merhaba,{S}{S}Kariyer sitenizde yayımlanan Satış Uzmanı ilanına başvurmak istiyorum. B2B satışta 5 yıldır çalışıyorum; son görevimde 40 kurumsal müşteriden oluşan portföyde yıllık satışı yüzde 18 artırdım.{S}{S}CV'm ekte. Uygun gördüğünüz bir zamanda görüşmekten memnuniyet duyarım.{S}{S}Saygılarımla,{S}[Ad Soyad] · 05xx xxx xx xx"),
+        ("Yeni mezun", f"Konu: Pazarlama Uzman Yardımcısı Başvurusu – [Ad Soyad]{S}{S}Merhaba,{S}{S}Bu yıl işletme bölümünden mezun oldum ve Pazarlama Uzman Yardımcısı ilanınıza başvuruyorum. Stajımda haftalık satış raporlarını hazırladım, üniversite kariyer kulübünün sosyal medya hesabını bir yıl yönettim.{S}{S}CV'm ve ön yazım ekte. Görüşme için hafta içi her gün uygunum.{S}{S}Saygılarımla,{S}[Ad Soyad] · 05xx xxx xx xx"),
+        ("Staj başvurusu", f"Konu: Yaz Dönemi Yazılım Stajı Başvurusu – [Ad Soyad]{S}{S}Merhaba,{S}{S}Bilgisayar mühendisliği 3. sınıf öğrencisiyim ve yaz dönemi yazılım stajı için başvurmak istiyorum. Okul projelerimde web ön yüz geliştirme üzerine çalıştım; projelerimin bağlantısı CV'mde.{S}{S}Zorunlu staj sürem 30 iş günü, sigortam üniversite tarafından karşılanıyor. CV'm ekte.{S}{S}Saygılarımla,{S}[Ad Soyad] · 05xx xxx xx xx"),
+        ("Açık ilan olmadan genel başvuru", f"Konu: Genel Başvuru – Grafik Tasarımcı – [Ad Soyad]{S}{S}Merhaba,{S}{S}Şirketinizin işlerini bir süredir takip ediyorum. Şu an açık bir ilanınız olmasa da tasarım ekibinizde değerlendirilmek üzere CV'mi paylaşmak istedim. 4 yıldır marka kimliği ve sosyal medya tasarımı yapıyorum; portfolyomun bağlantısı CV'mde.{S}{S}Uygun bir pozisyon açıldığında görüşmekten mutluluk duyarım.{S}{S}Saygılarımla,{S}[Ad Soyad] · 05xx xxx xx xx"),
+        ("Referansla başvuru", f"Konu: [Referans Adı] yönlendirmesiyle – İK Uzmanı Başvurusu{S}{S}Sayın [Yetkili Adı] Hanım,{S}{S}Ekibinizden [Referans Adı], açılan İK Uzmanı pozisyonu için sizinle iletişime geçmemi önerdi. 6 yıldır işe alım alanında çalışıyorum; son görevimde yılda ortalama 60 pozisyonun sürecini yürüttüm.{S}{S}CV'm ekte. Uygun olduğunuz bir zamanda kısa bir görüşme yapmayı çok isterim.{S}{S}Saygılarımla,{S}[Ad Soyad] · 05xx xxx xx xx"),
+        ("Mağaza, kafe ya da part-time iş", f"Konu: Part-time Satış Danışmanı Başvurusu – [Ad Soyad]{S}{S}Merhaba,{S}{S}Mağazanızın kapısındaki ilanı gördüm. Hafta sonları ve hafta içi akşamları çalışabilirim. Geçen yaz bir giyim mağazasında kasa ve reyon düzeninde çalıştım.{S}{S}CV'm ekte; isterseniz mağazaya gelip tanışabilirim.{S}{S}İyi çalışmalar,{S}[Ad Soyad] · 05xx xxx xx xx"),
+        ("İnsan kaynaklarına doğrudan mail", f"Konu: Muhasebe Pozisyonları İçin Başvuru – [Ad Soyad]{S}{S}Sayın İnsan Kaynakları Ekibi,{S}{S}Muhasebe ekibinizde açılacak pozisyonlarda değerlendirilmek istiyorum. 6 yıldır genel muhasebe ve beyanname süreçlerinde çalışıyorum; ay sonu kapanış süresini 8 iş gününden 5 iş gününe indiren ekipteydim.{S}{S}CV'mi aday havuzunuza eklemenizi rica ederim.{S}{S}Saygılarımla,{S}[Ad Soyad] · 05xx xxx xx xx"),
+        ("LinkedIn'de görülen ilan", f"Konu: Veri Analisti İlanı (LinkedIn) – [Ad Soyad]{S}{S}Merhaba [Yetkili Adı] Bey,{S}{S}LinkedIn'de paylaştığınız Veri Analisti ilanını gördüm ve e-postayla başvurmak istedim. 3 yıldır satış verisiyle raporlama yapıyorum; haftalık raporları otomatik hale getirerek ekibe haftada yaklaşık 6 saat kazandırdım.{S}{S}CV'm ekte, profilimin bağlantısı imzamda.{S}{S}Saygılarımla,{S}[Ad Soyad] · 05xx xxx xx xx · linkedin.com/in/adsoyad"),
+        ("İngilizce başvuru maili", f"Subject: Customer Success Specialist Application – [Name Surname]{S}{S}Dear Hiring Team,{S}{S}I am writing to apply for the Customer Success Specialist position listed on your careers page. I have four years of experience in customer support and kept my satisfaction score above 92% while handling around 70 conversations a day.{S}{S}My résumé is attached. I would welcome the chance to discuss the role.{S}{S}Kind regards,{S}[Name Surname] · +90 5xx xxx xx xx"),
+        ("Takip maili (cevap gelmediyse)", f"Konu: Re: Satış Uzmanı Başvurusu – [Ad Soyad]{S}{S}Merhaba,{S}{S}[Tarih] tarihinde Satış Uzmanı pozisyonu için başvurmuştum. Sürecin durumu hakkında bilgi alabilir miyim? Ek bilgi ya da belge gerekirse hemen iletebilirim.{S}{S}Saygılarımla,{S}[Ad Soyad]"),
+        ("Mülakat sonrası teşekkür", f"Konu: Bugünkü görüşme için teşekkürler – [Ad Soyad]{S}{S}Merhaba [Yetkili Adı] Hanım,{S}{S}Bugün zaman ayırdığınız için teşekkür ederim. Görüşmede konuştuğumuz bayi raporlama sürecini sadeleştirme işi, en çok katkı verebileceğimi düşündüğüm alan.{S}{S}Ek bir bilgi gerekirse memnuniyetle iletirim.{S}{S}Saygılarımla,{S}[Ad Soyad]"),
+        ("Olumsuz dönüş sonrası", f"Konu: Re: Başvurunuz Hakkında{S}{S}Merhaba,{S}{S}Bilgilendirmeniz için teşekkür ederim. Süreçte ekibinizi tanımak benim için değerliydi. İleride benzer bir pozisyon açılırsa yeniden değerlendirilmekten memnuniyet duyarım.{S}{S}İyi çalışmalar dilerim,{S}[Ad Soyad]"),
+    ]
+    konu = _tbl(["Doğru", "Yanlış", "Neden"], [
+        ("Satış Uzmanı Başvurusu – [Ad Soyad]", "CV", "Hangi pozisyon olduğu ve kimden geldiği anlaşılmaz."),
+        ("Muhasebe Uzmanı (İlan No: 2451) – [Ad Soyad]", "İş başvurusu", "Aynı gün onlarca “iş başvurusu” gelir; ilan numarası maili doğru klasöre götürür."),
+        ("Genel Başvuru – Grafik Tasarımcı – [Ad Soyad]", "Merhaba", "Konu satırı selamlaşma yeri değildir; arandığında bulunmaz."),
+        ("[Referans Adı] yönlendirmesiyle – İK Uzmanı Başvurusu", "Acil iş arıyorum", "Ricayı değil, katkıyı göster; referans varsa en başa yaz."),
+        ("Yaz Dönemi Yazılım Stajı Başvurusu – [Ad Soyad]", "staj", "Küçük harf, tek kelime ve dönem bilgisi yok."),
+        ("Re: Satış Uzmanı Başvurusu – [Ad Soyad]", "Neden dönüş yapmadınız?", "Takip maili aynı zincirde, kısa ve nazik olur."),
+    ])
+    hitap = _tbl(["Durum", "Hitap", "Kapanış"], [
+        ("Yetkilinin adını biliyorsun", "Sayın [Ad] Hanım, / Sayın [Ad] Bey,", "Saygılarımla,"),
+        ("Yalnızca unvanı biliyorsun", "Sayın İnsan Kaynakları Müdürü,", "Saygılarımla,"),
+        ("Kimin okuyacağını bilmiyorsun", "Merhaba, / Sayın İnsan Kaynakları Ekibi,", "Saygılarımla, / İyi çalışmalar,"),
+        ("Küçük işletme, mağaza, kafe", "Merhaba,", "İyi çalışmalar,"),
+        ("İngilizce mail", "Dear Hiring Team, / Dear Ms. [Surname],", "Kind regards,"),
+    ])
+    takip = _tbl(["Ne zaman", "Ne yap"], [
+        ("Gönderdiğin gün", "Maili kendine de yolla; ekin açıldığını ve telefonda nasıl göründüğünü kontrol et."),
+        ("7–10 gün sonra", "Aynı mail zincirine 2–3 satırlık bir takip yaz (örnek 10)."),
+        ("Takipten 7 gün sonra", "Hâlâ dönüş yoksa ikinci ve son kez kısa bir not bırak."),
+        ("Mülakattan sonra aynı gün", "Kısa bir teşekkür maili gönder (örnek 11)."),
+        ("Olumsuz cevap geldiğinde", "Kısa ve nazik bir cevapla kapıyı açık bırak (örnek 12)."),
+    ])
+    secs = [
+        ("nasil", "İş başvuru maili nasıl yazılır?",
+         _qa("İş başvuru mailinin konu satırına pozisyonu ve adını yaz. Gövdede 3–5 cümleyle hangi ilana başvurduğunu, deneyimini ve ilanla en çok örtüşen bir sonucunu anlat; CV'nin ekte olduğunu belirt. Ad, telefon ve LinkedIn adresinden oluşan bir imzayla bitir. Toplam 5–8 satır yeter.")
+         + _ol(["<b>Konu satırı:</b> pozisyon + ad soyad, varsa ilan numarası.", "<b>Hitap:</b> isim biliyorsan isimle, bilmiyorsan “Merhaba”.", "<b>Neden yazdığın:</b> hangi pozisyona, ilanı nerede gördüğün.", "<b>Seni anlatan iki cümle:</b> deneyim yılın ve rakamla desteklenmiş bir sonucun.", "<b>Ek ve kapanış:</b> CV'nin ekte olduğu, ne zaman görüşebileceğin ve imza."])
+         + "<p>Mail, CV'nin tekrarı değildir; CV'yi açtıracak kısa bir giriştir. Gövdedeki iki cümleyi CV'nin en üstündeki özetten türetebilirsin; bunun için <a href=\"cv-hakkimda-yazisi.html\">CV'deki hakkımda bölümünü nasıl yazacağına</a> bak.</p>"),
+        ("konu", "Konu satırına ne yazılır?",
+         "<p>İşe alımcı gelen kutusunda önce konu satırını görür ve maili çoğu zaman konu satırıyla arar. İlanda bir konu biçimi verilmişse aynen onu kullan; verilmemişse aşağıdaki doğru örnekler işini görür.</p>" + konu),
+        ("hitap", "Hitap ve kapanış nasıl olmalı?", hitap + "<p>“Selam”, “Kolay gelsin” ya da “Hocam” gibi gündelik hitaplar, mail ne kadar iyi yazılmış olursa olsun özensiz görünür.</p>"),
+        ("ornekler", "12 hazır iş başvuru maili örneği",
+         "<p>Her örneği kopyalayıp köşeli parantezli yerleri kendi bilgilerinle değiştir. Örneklerdeki rakamlar yalnızca cümle yapısını göstermek içindir; kendi gerçek sonuçlarını yaz.</p>" + _cps(ornekler)
+         + "<p>İlan ayrıca ön yazı istiyorsa maili kısa tut ve ön yazıyı ayrı PDF olarak ekle; hazır metinler için <a href=\"on-yazi-ornegi.html\">ön yazı örneklerine</a> göz at.</p>"),
+        ("is-isteme", "İş isteme maili ile başvuru maili arasındaki fark ne?",
+         "<p>Başvuru maili belli bir ilana cevap verir; konu satırında ilanın adı ve varsa numarası geçer. İş isteme maili ise açık ilan olmadan, şirkete kendini tanıtmak için gönderilir. İş isteme mailinde neden o şirketi seçtiğini bir cümleyle söyle ve hangi alanda çalışmak istediğini net yaz; “her işe açığım” demek, seni hiçbir pozisyona yerleştirmeyi kolaylaştırmaz. Örnek 4 ve örnek 7 bu tür mailler içindir.</p>"),
+        ("ek", "CV maile nasıl eklenir?",
+         _ul(["CV'yi <b>PDF</b> olarak ekle; Word dosyası karşı tarafta kayabilir. İlan Word istiyorsa ilana uy.", "Dosya adı düzgün olsun: <b>Ad-Soyad-CV.pdf</b>. “cv son son2.pdf” özensiz görünür.", "Ön yazı istenmişse ayrı bir PDF olarak ekle ya da metni gövdeye yaz; ikisini birden yapma.", "Dosya boyutunu 2 MB'ın altında tut; fotoğraflı ve tasarımı ağır dosyalar bazı sistemlere takılır."])
+         + "<p>Eklediğin dosyanın başvuru yazılımlarında düzgün okunup okunmadığını göndermeden önce <a href=\"cv-analiz.html\">ücretsiz CV analizi</a> ile birkaç saniyede görebilirsin.</p>"),
+        ("hatalar", "Hangi hatalar başvuruyu boşa çıkarır?",
+         _ul(["Konu satırını boş bırakmak ya da yalnızca “CV” yazmak.", "Gövdeye hiçbir şey yazmadan yalnızca dosya eklemek.", "Aynı maili onlarca şirkete toplu göndermek; alıcı listesi görünürse başvuru ciddiye alınmaz.", "Şirket ya da pozisyon adını önceki başvurudan kopyalayıp değiştirmeyi unutmak.", "Ciddi olmayan bir e-posta adresi kullanmak; ad ve soyadından oluşan sade bir adres aç.", "Gece yarısı göndermek; hafta içi sabah saatlerinde gönderilen mail daha dikkatli okunur."])),
+        ("takip", "Cevap gelmezse ne yapmalı?", takip
+         + "<p>Görüşmeye çağrıldığında ilk soru neredeyse her zaman “Bize kendinizden bahseder misiniz?” olur; <a href=\"mulakatta-kendini-tanitma.html\">mülakatta kendini tanıtma örneklerine</a> şimdiden göz atmak iyi bir hazırlıktır.</p>"
+         + "<p>Mailini ve CV'ni tek seferde toparlamak istersen <a href=\"cv-hazirlama.html\">CV ve başvuru kitini birlikte hazırlayabiliriz</a>; paketlerin neleri kapsadığını <a href=\"cv-hazirlama-fiyatlari.html\">CV hazırlama fiyatları</a> sayfasında görebilirsin.</p>"),
+    ]
+    faq = [("İş başvuru maili kaç satır olmalı?", "5–8 satır yeterli. Kim olduğunu, hangi pozisyona başvurduğunu ve CV'nin ekte olduğunu söylemesi yeter; ayrıntı CV'de."),
+           ("Mailin gövdesine mi yazmalıyım, ön yazıyı mı eklemeliyim?", "İlan ön yazı istiyorsa ekle ve gövdeye iki üç satırlık kısa bir not yaz. İstemiyorsa gövdedeki kısa metin ön yazı görevini görür."),
+           ("CV PDF mi Word mü gönderilir?", "İlan aksini söylemiyorsa PDF. Düzen her cihazda aynı kalır. İçindeki metnin seçilebilir olduğundan emin ol; taranmış resim PDF'leri yazılımlar okuyamaz."),
+           ("Başvuru mailine ne zaman cevap gelir?", "Şirkete göre değişir; çoğu ilan kapanış tarihinden sonra değerlendirilir. 7–10 gün sonra tek bir takip maili atmak uygundur."),
+           ("İnsan kaynaklarına mail atarken kime hitap etmeliyim?", "Yetkilinin adını şirketin kariyer sayfasında ya da LinkedIn'de bulabiliyorsan isimle hitap et. Bulamıyorsan “Sayın İnsan Kaynakları Ekibi” yeterlidir."),
+           ("WhatsApp'tan CV gönderilir mi?", "İlan özellikle WhatsApp numarası veriyorsa evet. Kısa bir tanıtım mesajı yaz, CV'yi PDF olarak gönder; resim olarak gönderme.")]
+    return cvg_page("is-basvuru-maili-ornegi.html", "İş başvuru maili", "İş başvuru maili|örnekleri",
+        "İş başvurusu maili nasıl yazılır? Konu satırı tablosu, hitap kuralları ve ilana, staja, genel başvuruya, takibe uygun kopyalanabilir 12 hazır mail örneği.", "8 dakika",
+        "İş Başvuru Maili Örneği: 12 Hazır CV Gönderme Maili (2026)",
+        "İş başvuru maili nasıl yazılır? Doğru ve yanlış konu satırları, hitap tablosu ve ilan, staj, genel başvuru, takip için kopyalanabilir 12 mail örneği.",
+        secs, faq, ["on-yazi-ornegi.html", "cv-hakkimda-yazisi.html", "mulakatta-kendini-tanitma.html", "cv-hazirlama.html"], upd="12 Aralık 2026")
 
 def page_cv_linkedin():
-    secs = [("neden","LinkedIn profili neden CV kadar önemli?", "<p>İşe alımcılar adayı çoğu zaman önce LinkedIn'de arar; başvurduğun ilanda CV'ni açan kişi ikinci iş olarak profiline bakar. Profil ile CV birbirini tutmuyorsa ya da profil boşsa güven azalır. Dolu ve tutarlı bir profil ise sen başvurmadan da sana iş teklifi getirebilir.</p>"),
-            ("foto","Profil fotoğrafı ve kapak görseli", _ul(["Yüzün net görünsün; omuzdan yukarı, sade arka plan, gün ışığı.","Selfie, tatil fotoğrafı ya da kesilmiş grup fotoğrafı kullanma.","Kapak görseline mesleğini anlatan sade bir görsel ya da tek satırlık bir cümle koy; boş gri alan bırakma."])),
-            ("baslik","Başlık (headline) nasıl yazılır?", "<p>Başlık, adının hemen altında görünen ve aramalarda çıkan satırdır. Yalnızca “İş arıyorum” ya da yalnızca şirket adı yazmak yerine <b>unvan + uzmanlık + değer</b> yaz.</p>" + _exs([("Satış","B2B Satış Uzmanı · Kurumsal Müşteri Yönetimi · Yeni Müşteri Kazanımı"),("Muhasebe","Muhasebe Uzmanı · Ay Sonu Kapanış · Vergi Beyannameleri · ERP"),("Yeni mezun","İşletme Mezunu · Pazarlama ve Sosyal Medya · Başlangıç Pozisyonu Arıyorum"),("Yazılım","Frontend Geliştirici · React · TypeScript · Erişilebilir Arayüzler")]) + "<p>İşe alımcılar unvanla arama yapar; hedeflediğin pozisyonun adı başlıkta geçmeli.</p>"),
-            ("hakkinda","Hakkında bölümüne ne yazılır?", "<p>Hakkında bölümü 3–5 kısa paragraf olabilir; CV'deki özetten biraz daha uzun ve kişisel yazılır. Sırası: ne iş yaptığın, somut bir iki sonucun, hangi konularda güçlü olduğun ve ne aradığın.</p>" + _ex("Hakkında örneği","7 yıldır B2B satışta çalışıyorum. Kurumsal müşterilerle uzun soluklu ilişki kurmayı ve karmaşık teklifleri sadeleştirmeyi seviyorum.<br><br>Son görevimde 40 kurumsal müşteriden oluşan portföyü yönettim ve yıllık satışı yüzde 18 artırdım. Teklif süresini kısaltan CRM düzenini kurdum, yeni katılan dört temsilcinin eğitimini verdim.<br><br>Güçlü olduğum konular: yeni müşteri kazanımı, müzakere, satış raporlama.<br><br>Bölge satış yöneticiliği sorumluluğu alabileceğim fırsatlara açığım. Bana buradan ya da e-postayla ulaşabilirsiniz.") + '<p>Daha kısa özet örnekleri için <a href="cv-hakkimda-yazisi.html">CV hakkımda yazısı örnekleri</a> sayfasına bak.</p>'),
-            ("deneyim","Deneyim bölümünü görev listesi gibi yazma", _ul(["Her pozisyonun altına 3–4 madde yaz; her madde bir fiille başlasın ve mümkünse rakam içersin.","CV'ndeki tarihler, unvanlar ve şirket adlarıyla birebir aynı olsun.","Terfi ettiysen aynı şirketin altında ayrı pozisyonlar olarak göster.","Projelerini, sertifikalarını ve gönüllü çalışmalarını ilgili bölümlere ekle; yeni mezunlar için bunlar deneyim yerine geçer."])),
-            ("yetenek","Yetenekler ve anahtar kelimeler", "<p>LinkedIn araması yetenekler ve başlıktaki kelimelerle çalışır. Hedeflediğin ilanlarda en sık geçen 10–15 beceriyi yetenekler bölümüne ekle; en önemli üçünü üste sabitle. İlan “Excel” diyorsa profilde de “Excel” yazsın.</p>"),
-            ("ayarlar","Küçük ama etkili ayarlar", _ul(["<b>Profil adresi:</b> linkedin.com/in/adsoyad biçiminde sadeleştir ve CV'ne ekle.","<b>İşe alımcılara açık ol:</b> “Yeni iş fırsatlarına açığım” ayarını yalnızca işe alımcıların göreceği biçimde açabilirsin; mevcut işverenin görmesini istemiyorsan yeşil çerçeveyi kullanma.","<b>Konum ve sektör:</b> doğru şehir ve sektör seçilmezse yerel aramalarda çıkmazsın.","<b>Dil:</b> yurt dışı ya da uluslararası şirket hedefliyorsan ikinci dilde profil ekle.","<b>Tavsiyeler:</b> birlikte çalıştığın iki üç kişiden kısa tavsiye yazısı iste."])),
-            ("kontrol","10 maddelik profil kontrol listesi", _ol(["Net bir profil fotoğrafı var.","Başlıkta hedef unvanım geçiyor.","Hakkında bölümü dolu ve rakam içeriyor.","Her deneyimin altında en az üç madde var.","Tarihler ve unvanlar CV ile aynı.","En az 10 yetenek ekli.","Eğitim ve sertifikalar güncel.","Profil adresim sade.","İletişim bilgilerim (e-posta) görünür.","Son üç ayda en az bir paylaşım ya da yorum yaptım."]))]
-    faq = [("LinkedIn profili CV yerine geçer mi?","Geçmez; çoğu başvuru yine CV ister. İkisi birbirini tamamlar: CV ilana göre uyarlanır, LinkedIn genel vitrinindir."),
-           ("LinkedIn başlığına “iş arıyorum” yazmalı mıyım?","Yalnızca bunu yazma. Önce unvanını ve uzmanlığını yaz; iş aradığını sona ekleyebilir ya da “fırsatlara açığım” ayarını kullanabilirsin."),
-           ("Çalışırken iş aradığım şirketim tarafından görülür mü?","“Yalnızca işe alımcılar” seçeneğini işaretlersen ayar herkese açık görünmez. LinkedIn kendi şirketindeki işe alımcılardan gizlemeye çalışır ama tam garanti vermez."),
-           ("LinkedIn Premium almak gerekir mi?","İş bulmak için şart değil. Dolu bir profil, doğru anahtar kelimeler ve düzenli başvuru ücretsiz hesapla da sonuç verir."),
-           ("Profilimi sizin hazırlamanız mümkün mü?","CV Oluşturma + Başvuru Kiti paketinde CV ile birlikte profil metinleri de hazırlanır. Önce ücretsiz CV analiziyle mevcut durumunu görebilirsin.")]
-    return cvg_page("linkedin-profili.html","LinkedIn profili","LinkedIn profili|nasıl hazırlanır?",
-        "İşe alımcıların seni bulması için LinkedIn profilini adım adım düzenle: fotoğraf, başlık, hakkında yazısı, deneyim, yetenekler ve 10 maddelik kontrol listesi.","7 dakika",
-        "LinkedIn Profili Nasıl Hazırlanır? Başlık ve Hakkında Örneği",
-        "LinkedIn profili nasıl düzenlenir? Başlık ve hakkında yazısı örnekleri, deneyim bölümü, yetenekler, işe alımcılara açık olma ayarı ve kontrol listesi.",
-        secs, faq, ["cv-hazirlama.html","cv-hakkimda-yazisi.html","cv-nasil-hazirlanir.html","is-basvuru-maili-ornegi.html"], upd="17 Kasım 2026")
+    S = "<br><br>"
+    basliklar = _tbl(["#", "Meslek / durum", "Başlık örneği"], [
+        ("1", "B2B satış", "B2B Satış Uzmanı | Kurumsal Müşteri Yönetimi | Yeni Müşteri Kazanımı"),
+        ("2", "Muhasebe", "Muhasebe Uzmanı | Ay Sonu Kapanış · Vergi Beyannameleri · ERP"),
+        ("3", "Ön muhasebe", "Ön Muhasebe Elemanı | Fatura, Cari Hesap ve Banka Mutabakatı | Logo"),
+        ("4", "Frontend geliştirici", "Frontend Geliştirici | React · TypeScript | Hızlı ve Erişilebilir Arayüzler"),
+        ("5", "Veri analisti", "Veri Analisti | SQL · Power BI | İş Birimlerine Anlaşılır Raporlama"),
+        ("6", "Üretim mühendisi", "Üretim Mühendisi | Yalın Üretim · OEE · Kalıp Değişim Süresi"),
+        ("7", "İnsan kaynakları", "İK Uzmanı | İşe Alım ve Oryantasyon | Çalışan Deneyimi"),
+        ("8", "Öğretmen", "İngilizce Öğretmeni | Ortaokul · LGS Hazırlık | İletişim Odaklı Ders Tasarımı"),
+        ("9", "Hemşire", "Yoğun Bakım Hemşiresi | Ventilatör Hasta Bakımı · Hasta Güvenliği"),
+        ("10", "Dijital pazarlama", "Performans Pazarlama Uzmanı | Google Ads · Meta | Dönüşüm Odaklı Kampanyalar"),
+        ("11", "Müşteri hizmetleri", "Müşteri Deneyimi Uzmanı | Canlı Destek · Şikâyet Yönetimi · Kalite"),
+        ("12", "Lojistik", "Lojistik Planlama Uzmanı | Rota ve Sevkiyat Planı | Depo Operasyonu"),
+        ("13", "Grafik tasarımcı", "Grafik Tasarımcı | Marka Kimliği · Ambalaj · Sosyal Medya"),
+        ("14", "Yeni mezun", "İşletme Mezunu | Pazarlama ve Satış Operasyonu | Başlangıç Pozisyonu Arıyorum"),
+        ("15", "Stajyer", "Bilgisayar Mühendisliği 3. Sınıf | Web Geliştirme | 2027 Yaz Stajı Arıyorum"),
+    ])
+    hakkinda = [
+        ("B2B satış uzmanı", f"7 yıldır B2B satışta çalışıyorum. Kurumsal müşterilerle uzun soluklu ilişki kurmayı ve karmaşık teklifleri sadeleştirmeyi seviyorum.{S}Son görevimde 40 kurumsal müşteriden oluşan portföyü yönettim ve yıllık satışı yüzde 18 artırdım. Teklif hazırlama süresini 3 günden 1 güne indiren düzeni ekipçe kurduk.{S}Bölge satış sorumluluğu alabileceğim yeni fırsatlara açığım. Satış süreçleri üzerine konuşmak isterseniz mesaj atabilirsiniz."),
+        ("Muhasebe uzmanı", f"Genel muhasebe ve vergi süreçlerinde 6 yıldır çalışıyorum. İşimin en sevdiğim yanı, karışık görünen kayıtları düzenli bir kapanışa çevirmek.{S}Ay sonu kapanış süresini 8 iş gününden 5 iş gününe indiren ekipte yer aldım, iki bağımsız denetim dönemini sorunsuz tamamladık. ERP geçişinde hesap planının yeni sisteme aktarılmasında görev aldım.{S}Kurumsal bir finans ekibinde kıdemli uzman olarak çalışmayı hedefliyorum."),
+        ("Yeni mezun", f"İşletme bölümünden bu yıl mezun oldum. Okul boyunca en çok organizasyon gerektiren işlerde keyif aldım; kariyer kulübünde 300 kişilik bir kariyer gününün saha düzenini yürüttüm.{S}Son sınıf stajımı bir dağıtım firmasının satış biriminde yaptım. Haftalık satış raporlarını hazırladım ve 120 müşterilik listeyi CRM'e aktardım.{S}Pazarlama ya da satış operasyonu alanında başlangıç pozisyonu arıyorum."),
+        ("Yazılım geliştirici", f"4 yıldır web uygulamaları geliştiriyorum; ağırlıklı olarak React ve Node.js ile çalışıyorum. Kodun yanında ürünün kullanıcıya nasıl göründüğüyle de ilgileniyorum.{S}Son projemde ödeme sayfasının açılış süresini yarıya indiren yeniden yapılandırmayı yürüttüm. Ekibe yeni katılan iki geliştiricinin işbaşı sürecinde mentorluk yaptım.{S}Ürün odaklı bir ekipte kıdemli geliştirici rolüne açığım."),
+        ("Kariyer değiştiren (öğretmenlikten İK'ya)", f"8 yıl İngilizce öğretmenliği yaptım. Ders tasarlamak, kalabalık bir gruba sunum yapmak ve birebir geri bildirim vermek her günkü işimdi.{S}Son iki yılda bu becerilerin kurumlarda da karşılığı olduğunu gördüm ve insan kaynakları sertifika programını tamamladım. Okulumuzun yeni öğretmen oryantasyonunu baştan kurdum.{S}Eğitim ve gelişim alanında uzman yardımcısı olarak çalışmak istiyorum."),
+        ("Hemşire", f"Dahiliye servisinde 4 yıldır hemşire olarak çalışıyorum. Hasta güvenliği, doğru kayıt ve ekip içi iletişim benim için işin temeli.{S}Servisimizde ilaç uygulamasında çift kontrol düzenini başlatan ekipteydim; yeni başlayan hemşirelerin servise uyumuna destek veriyorum.{S}Yoğun bakım alanında kendimi geliştirebileceğim bir pozisyon arıyorum."),
+    ]
+    sinir = _tbl(["Alan", "Sınır", "Öneri"], [
+        ("Başlık (headline)", "220 karakter", "Unvan + uzmanlık + değer; en önemli kelimeyi başa koy."),
+        ("Hakkında", "2.600 karakter", "3 kısa paragraf, 80–150 kelime; ilk iki satır en güçlü cümle."),
+        ("Deneyim açıklaması", "2.000 karakter", "Pozisyon başına 3–4 madde, her biri bir fiille başlar."),
+        ("Yetenekler", "100 yetenek", "10–15 hedef beceri yeter; en önemli üçünü üste al."),
+        ("Profil fotoğrafı", "400 × 400 piksel önerilir", "Yüz karenin yarısından fazlasını kaplasın."),
+        ("Kapak görseli", "1584 × 396 piksel", "Sol alt köşeye yazı koyma; fotoğraf oraya biner."),
+    ])
+    profil = ('<div class="lip" role="img" aria-label="Doldurulmuş örnek LinkedIn profili: başlık, hakkında, deneyim ve yetenekler bölümleri">'
+              '<div class="lip-cv"></div><div class="lip-in"><div class="lip-av"></div>'
+              '<p class="lip-n">[Ad Soyad]</p><p class="lip-h">B2B Satış Uzmanı | Kurumsal Müşteri Yönetimi | Yeni Müşteri Kazanımı</p><p class="lip-l">İstanbul · 500+ bağlantı</p>'
+              '<div class="lip-s"><b>Hakkında</b><p>7 yıldır B2B satışta çalışıyorum. Kurumsal müşterilerle uzun soluklu ilişki kurmayı ve karmaşık teklifleri sadeleştirmeyi seviyorum…</p></div>'
+              '<div class="lip-s"><b>Deneyim</b><p><b>Satış Uzmanı</b> · [Şirket] · 2022 – Halen</p><ul><li>40 kurumsal müşterilik portföyde yıllık satışı yüzde 18 artırdım.</li><li>Teklif süresini 3 günden 1 güne indirdim.</li><li>Yeni katılan 4 temsilcinin işbaşı eğitimini verdim.</li></ul></div>'
+              '<div class="lip-s"><b>Yetenekler</b><div class="lip-ch"><span>B2B Satış</span><span>Müşteri İlişkileri</span><span>CRM</span><span>Teklif Hazırlama</span><span>Müzakere</span></div></div>'
+              '</div></div>')
+    wa = WA_CV.split("?")[0] + "?text=" + _q("LinkedIn profilimi düzenletmek istiyorum.")
+    secs = [
+        ("nasil", "LinkedIn profili nasıl olmalı?",
+         _qa("İyi bir LinkedIn profilinde net bir yüz fotoğrafı, unvanını ve uzmanlığını söyleyen bir başlık, 3 kısa paragraflık bir Hakkında yazısı, her pozisyonun altında rakamlı 3–4 madde ve hedef ilanlarla eşleşen 10–15 yetenek bulunur. Tarihler ve unvanlar CV'nle birebir aynı olmalı.")
+         + "<p>İşe alımcılar adayı çoğu zaman önce LinkedIn'de arar; CV'ni açan kişi ikinci iş olarak profiline bakar. Profil ile CV birbirini tutmuyorsa ya da profil boşsa güven azalır. Dolu ve tutarlı bir profil ise sen başvurmadan da sana teklif getirebilir.</p>"),
+        ("sinirlar", "Hangi alana ne kadar yazılır?", sinir),
+        ("ornek-profil", "Örnek LinkedIn profili nasıl görünür?",
+         "<p>Aşağıda baştan sona doldurulmuş bir profilin ilk ekranı var. Ziyaretçi yalnızca bu kadarını görür; geri kalanına bakıp bakmayacağına burada karar verir.</p>" + profil),
+        ("foto", "Profil fotoğrafı ve kapak görseli nasıl seçilir?",
+         _ul(["Yüzün net görünsün; omuzdan yukarı, sade arka plan, gün ışığı.", "Selfie, tatil fotoğrafı ya da kesilmiş grup fotoğrafı kullanma.", "Kapak görseline mesleğini anlatan sade bir görsel ya da tek satırlık bir cümle koy; boş gri alan bırakma."])),
+        ("baslik", "15 LinkedIn başlık örneği",
+         "<p>Başlık, adının hemen altında ve arama sonuçlarında görünen satırdır. Yalnızca “İş arıyorum” ya da yalnızca şirket adı yazmak yerine <b>unvan + uzmanlık + değer</b> yaz. Aşağıdaki 15 başlığı kendi alanına göre uyarla.</p>" + basliklar),
+        ("hakkinda", "Hakkında bölümüne ne yazılır? 6 hazır örnek",
+         "<p>Hakkında yazısı üç kısa paragraftan oluşur: ne iş yaptığın, bunu kanıtlayan bir iki sonuç ve ne aradığın. CV'deki özetten biraz daha uzun ve kişisel yazılır; <a href=\"cv-hakkimda-yazisi.html\">CV'ndeki profil özetini</a> başlangıç noktası olarak kullanabilirsin. Rakamlar yalnızca örnek içindir.</p>" + _cps(hakkinda)),
+        ("cvden", "CV'den LinkedIn profili nasıl oluşturulur?",
+         _ol(["CV'ndeki unvan ve deneyim yılını başlığa taşı; ilandaki kelimeleri kullan.", "CV özetini üç paragrafa açarak Hakkında bölümüne yaz.", "Her pozisyonu aynı tarih ve unvanla ekle, CV maddelerini birebir ya da biraz genişleterek yapıştır.", "Eğitim, sertifika ve dilleri ilgili bölümlere gir.", "CV'nin altındaki becerileri Yetenekler bölümüne ekle.", "Profil adresini sadeleştir ve CV'nin iletişim satırına ekle."])
+         + "<p>Kaynağın olan CV'nin okunabilir olduğundan emin olmak için önce <a href=\"cv-analiz.html\">CV'ni ücretsiz analiz et</a>.</p>"),
+        ("deneyim", "Deneyim bölümü nasıl yazılır?",
+         _ul(["Her pozisyonun altına 3–4 madde yaz; her madde bir fiille başlasın ve mümkünse rakam içersin.", "CV'ndeki tarihler, unvanlar ve şirket adlarıyla birebir aynı olsun.", "Terfi ettiysen aynı şirketin altında ayrı pozisyonlar olarak göster.", "Projelerini, sertifikalarını ve gönüllü çalışmalarını ilgili bölümlere ekle; yeni mezunlarda bunlar deneyim yerine geçer."])),
+        ("yetenek", "Yetenekler ve anahtar kelimeler nasıl seçilir?",
+         "<p>LinkedIn araması başlıktaki ve yetenekler bölümündeki kelimelerle çalışır. Hedeflediğin ilanlarda en sık geçen 10–15 beceriyi ekle; en önemli üçünü üste al. İlan “Excel” diyorsa profilde de “Excel” yazsın. LinkedIn'de gördüğün bir ilana e-postayla da başvuracaksan <a href=\"is-basvuru-maili-ornegi.html\">başvuru maili örneklerinden</a> birini kullanabilirsin.</p>"),
+        ("ayarlar", "Hangi küçük ayarlar fark yaratır?",
+         _ul(["<b>Profil adresi:</b> linkedin.com/in/adsoyad biçiminde sadeleştir ve CV'ne ekle.", "<b>İşe alımcılara açık ol:</b> “Yeni iş fırsatlarına açığım” ayarını yalnızca işe alımcıların göreceği biçimde açabilirsin; mevcut işverenin görmesini istemiyorsan yeşil çerçeveyi kullanma.", "<b>Konum ve sektör:</b> doğru şehir seçilmezse yerel aramalarda çıkmazsın.", "<b>Dil:</b> uluslararası şirket hedefliyorsan ikinci dilde profil ekle.", "<b>Tavsiyeler:</b> birlikte çalıştığın iki üç kişiden kısa bir tavsiye iste; somut bir işten söz etmelerini rica et."])),
+        ("kontrol", "10 maddelik profil kontrol listesi",
+         _ol(["Net bir profil fotoğrafı var.", "Başlıkta hedef unvanım geçiyor.", "Hakkında bölümü dolu ve rakam içeriyor.", "Her deneyimin altında en az üç madde var.", "Tarihler ve unvanlar CV ile aynı.", "En az 10 yetenek ekli.", "Eğitim ve sertifikalar güncel.", "Profil adresim sade.", "İletişim bilgilerim (e-posta) görünür.", "Son üç ayda en az bir paylaşım ya da yorum yaptım."])),
+        ("birlikte", "Profilini birlikte düzenleyelim",
+         "<p>Başlığını, Hakkında yazını ve deneyim maddelerini hedeflediğin ilanlara göre birlikte yazalım. Mevcut profilinin bağlantısını WhatsApp'tan gönder, nereden başlayacağımızı konuşalım. CV'ni de baştan ele almak istersen <a href=\"cv-hazirlama.html\">CV hazırlama hizmetine</a> göz at; paketlerin içeriğini <a href=\"cv-hazirlama-fiyatlari.html\">fiyat sayfasında</a> görebilirsin.</p>"
+         + f'<p><a class="btn btn-gold" href="{wa}" target="_blank" rel="noopener">WhatsApp\'tan yaz</a></p>'),
+    ]
+    faq = [("LinkedIn profili CV yerine geçer mi?", "Geçmez; çoğu başvuru yine CV ister. İkisi birbirini tamamlar: CV ilana göre uyarlanır, LinkedIn genel vitrinindir."),
+           ("LinkedIn başlığına “iş arıyorum” yazmalı mıyım?", "Yalnızca bunu yazma. Önce unvanını ve uzmanlığını yaz; iş aradığını sona ekleyebilir ya da “fırsatlara açığım” ayarını kullanabilirsin."),
+           ("LinkedIn Hakkında bölümü kaç kelime olmalı?", "Çoğu profil için 80–150 kelimelik üç kısa paragraf yeterli. Üst sınır 2.600 karakterdir ama ziyaretçi önce yalnızca ilk iki satırı görür."),
+           ("Çalışırken iş aradığım şirketim tarafından görülür mü?", "“Yalnızca işe alımcılar” seçeneğini işaretlersen ayar herkese açık görünmez. LinkedIn kendi şirketindeki işe alımcılardan gizlemeye çalışır ama tam garanti vermez."),
+           ("LinkedIn Premium almak gerekir mi?", "İş bulmak için şart değil. Dolu bir profil, doğru anahtar kelimeler ve düzenli başvuru ücretsiz hesapla da sonuç verir.")]
+    return cvg_page("linkedin-profili.html", "LinkedIn profili", "LinkedIn profili|nasıl olmalı?",
+        "Örnek bir LinkedIn profili, alan sınırları tablosu, 15 başlık örneği ve 6 hazır Hakkında yazısı. CV'den profil oluşturma ve 10 maddelik kontrol listesi.", "9 dakika",
+        "LinkedIn Profili Nasıl Olmalı? 15 Başlık, 6 Hakkında Örneği",
+        "LinkedIn profili nasıl olmalı? Örnek profil, alan sınırları, mesleğe göre 15 başlık örneği, kopyalanabilir 6 Hakkında yazısı ve kontrol listesi.",
+        secs, faq, ["cv-hakkimda-yazisi.html", "is-basvuru-maili-ornegi.html", "cv-nasil-hazirlanir.html", "cv-hazirlama.html"], upd="12 Aralık 2026")
 
 def page_cv_how():
     secs = [("once","Başlamadan önce: 15 dakikalık hazırlık", _ul(["Başvurmak istediğin 3–5 ilanı aç; tekrar eden unvan ve becerileri not al.","Çalıştığın yerleri, tarihleri ve her işte elde ettiğin somut sonuçları listele.","Diploma, sertifika ve dil sınavı bilgilerini bir araya getir.","Ad ve soyadından oluşan sade bir e-posta adresin olsun."])),
@@ -540,3 +763,45 @@ PAGES["cv-analiz.html"] = (page_cv_scan, "cv")
 CV_NAMES["cv-analiz.html"] = "CV analizi"
 PAGE_META["cv-analiz.html"] = dict(crumb=[("CV hazırlama","/cv-hazirlama"),("CV analizi","/cv-analiz")])
 PT_NAMES["cv-analiz"] = "CV Analizi"
+
+# ---------- v40: rehber yardımcıları (kısa cevap, tablo, kopyalanabilir örnek) ----------
+_GSTYLE = '''<style>
+.gqa{background:var(--night);color:var(--snow);border-left:3px solid #D9B24C;border-radius:0 18px 18px 0;padding:20px 24px;margin:0 0 22px}
+.gqa b{display:block;font:700 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#D9B24C;margin-bottom:8px}
+.gqa p{margin:0;font-size:17px;line-height:1.6;color:var(--snow)}
+.gcp .gcp-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.gcp .gcp-h b{margin:0}
+.gcp-b{flex:none;display:inline-flex;align-items:center;min-height:32px;min-width:44px;justify-content:flex-end;background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px;font:600 .74rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#9C7A1E;cursor:pointer}
+.gcp-b:hover,.gcp-b:focus-visible{color:var(--night)}
+.gtbl td b{color:inherit}
+.lip{background:var(--night);color:var(--snow);border-radius:20px;overflow:hidden;margin:16px 0 22px}
+.lip-cv{height:74px;background:linear-gradient(120deg,#1C2A21,#2B3A2F 60%,rgba(217,178,76,.2))}
+.lip-in{padding:0 22px 20px}
+.lip-av{width:84px;height:84px;border-radius:50%;margin-top:-42px;border:3px solid var(--night);background:radial-gradient(circle at 50% 38%,#C9C2AE 0 22%,#7E8A7F 23% 100%)}
+.lip-n{font:700 22px var(--display);margin:10px 0 2px}
+.lip-h{color:var(--snow);margin:0 0 4px;font-size:15px}
+.lip-l{color:var(--mist);font-size:14px;margin:0 0 14px}
+.lip-s{border-top:1px solid #2A382E;padding-top:12px;margin-top:12px}
+.lip-s>b{display:block;font:600 .74rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#D9B24C;margin-bottom:6px}
+.lip-s p,.lip-s li{color:#DCD8CC;font-size:15px;margin:0 0 4px}
+.lip-s ul{margin:0;padding-left:18px}
+.lip-ch{display:flex;flex-wrap:wrap;gap:6px}
+.lip-ch span{border:1px solid #3A4A3E;border-radius:999px;padding:4px 10px;font-size:13px;color:#DCD8CC}
+@media (max-width:560px){.gqa{padding:16px 18px}.gqa p{font-size:16px}.lip-in{padding:0 16px 16px}}
+</style><script>
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cp]");if(!b)return;var p=b.closest(".gcp").querySelector("p");if(!p||!navigator.clipboard)return;navigator.clipboard.writeText(p.innerText).then(function(){b.textContent="Kopyalandı";setTimeout(function(){b.textContent="Kopyala"},1600)})});
+</script>'''
+
+def _qa(txt):
+    return _GSTYLE + f'<div class="gqa"><b>Kısa cevap</b><p>{txt}</p></div>'
+
+def _tbl(head, rows):
+    th = "".join(f"<th>{h}</th>" for h in head)
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="gtbl"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+
+def _cp(title, txt):
+    return f'<div class="gex gcp"><div class="gcp-h"><b>{title}</b><button type="button" class="gcp-b" data-cp aria-label="{title} metnini kopyala">Kopyala</button></div><p>{txt}</p></div>'
+
+def _cps(items, start=1):
+    return "".join(_cp(f"{i}. {t}", x) for i, (t, x) in enumerate(items, start))
