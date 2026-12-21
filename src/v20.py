@@ -132,7 +132,7 @@ def page_contact():
 '''
     return ("İletişim ve Ücretsiz Ön Görüşme | Laurus Dijital","Laurus Dijital ile iletişime geç: WhatsApp 0543 430 97 02, merhaba@laurusdijital.com. İlk görüşme ücretsiz, aynı gün dönüş.", body)
 
-CH_IMGS = {"web-tasarim.html":["tasarim-laptop","app/seven-d","app/feronya-d"],"sosyal-medya.html":["telefon-instagram","app/lp-d","cekim"],"reklam-yonetimi.html":["google-arama","kadin-telefon","is-sahibi"],"google-isletme.html":["harita","google-arama","kafe-masa"],"mobil-uygulama.html":["app/ohsame-d","app/sorbi-d","app/feronya-d"],"calismalar.html":["app/seven-d","app/lp-d","app/feronya-d","app/sorbi-d"],"fiyatlar.html":["is-sahibi","butik-sahibi","kafe-masa"],"hakkimizda.html":["planlama","cekim","kadin-telefon"]}
+CH_IMGS = {"web-tasarim.html":["tasarim-laptop","app/seven-d","app/feronya-d"],"sosyal-medya.html":["telefon-instagram","app/lp-d","cekim"],"reklam-yonetimi.html":["google-arama","kadin-telefon","is-sahibi"],"google-isletme.html":["harita","google-arama","kafe-masa"],"mobil-uygulama.html":["app/ohsame-d","app/sorbi-d","app/feronya-d"],"calismalar.html":["app/seven-d","app/lp-d","app/feronya-d","app/sorbi-d"],"fiyatlar.html":["kafe-masa","tasarim-laptop","harita"],"hakkimizda.html":["planlama","cekim","kadin-telefon"]}
 
 def phero_to_cine(body, slug, eyebrow):
     m = re.search(r'<section class="phero"[^>]*>.*?</section>', body, re.S)
@@ -151,11 +151,61 @@ def phero_to_cine(body, slug, eyebrow):
     new = cine_hero(crumb, eyebrow, t, lead.group(1) if lead else "", CH_IMGS.get(slug, ["planlama","cekim"]), act.group(1) if act else "")
     return body.replace(blk, new, 1)
 
+from urllib.parse import quote as _q_v20
+# ---------- Sprint 1 dönüşüm: gerçek kişi kartı, dürüstlük düzeltmeleri, ajans mıknatısı ----------
+BATU_IMG = ""  # fotoğraf gelince tek satır: BATU_IMG = "img/batuhan-selbes.webp"
+BATU_LI = "https://www.linkedin.com/in/batuhanselbes"
+PCARD_CSS = """<style>.pcard{background:var(--ink);color:var(--snow);border:1px solid rgba(217,178,76,.3);border-radius:24px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;max-width:860px}
+.pcard-av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f0d585,#D9B24C 55%,#a8842c);color:#0d1410;font:800 30px var(--display);letter-spacing:.02em;overflow:hidden;box-shadow:0 0 0 4px rgba(217,178,76,.18)}
+.pcard-av img{width:100%;height:100%;object-fit:cover}
+.pcard-n{display:block;font:700 24px/1.2 var(--display)}.pcard-r{display:block;color:#D9B24C;font-size:14px;margin:4px 0 12px}
+.pcard p{margin:0 0 10px;color:var(--mist);font-size:16px;line-height:1.6}.pcard .actions{margin-top:14px}
+@media(max-width:560px){.pcard{grid-template-columns:1fr;padding:24px 20px;gap:14px}.pcard-av{width:68px;height:68px;font-size:24px}}</style>"""
+def batu_card(paras, role):
+    av = f'<img src="{BATU_IMG}" alt="Batuhan Selbes" loading="lazy">' if BATU_IMG else 'BS'
+    ps = "".join(f"<p>{x}</p>" for x in paras)
+    return (PCARD_CSS + f'<div class="pcard" data-rv><span class="pcard-av" aria-hidden="true">{av}</span><div>'
+            f'<span class="pcard-n">Batuhan Selbes</span><span class="pcard-r">{role}</span>{ps}'
+            f'<div class="actions"><a class="btn btn-line" href="{BATU_LI}" target="_blank" rel="noopener">LinkedIn profilini gör</a></div></div></div>')
+
+def about_team():
+    card = batu_card(["8 yıldır B2B satış, pazarlama ve iş geliştirmede çalışıyor. Çalıştığı şirketlerde ekip yönetti; bir dijital ajansta pazarlama ve iş geliştirme koordinatörlüğü yaptı.",
+                      ], "B2B satış ve iş geliştirme")
+    return ('<section class="ksec" aria-labelledby="h-kim"><div class="wrap">'
+            '<div class="khead" data-rv><div><span class="eyebrow">Laurus\'ta kim var</span><h2 id="h-kim">Bu işin arkasındaki isim.</h2></div>'
+            '<p>Şahıs olarak çalışıyoruz; şimdilik fatura kesemiyoruz. Ödemeler bu ad adına açılmış hesaba yapılır.</p></div>'
+            + card + '</div></section>\n')
+
+def magnet_box():
+    msg = _q_v20("Merhaba, sitenizden yazıyorum. Ücretsiz Google profili ve site kontrolü istiyorum. İşletmemin adı: ")
+    return ('<section class="ksec" aria-labelledby="h-kontrol"><div class="wrap">'
+            '<aside class="gnote" data-rv style="max-width:860px;margin:0;border:1px solid rgba(217,178,76,.45)">'
+            '<span class="eyebrow">Ücretsiz kontrol</span><b id="h-kontrol">Ücretsiz Google profili ve site kontrolü</b>'
+            '<p>İşletmenin adını yaz; Google\'da ve haritada nasıl göründüğüne, varsa sitene bakalım. 24 saat içinde 5 maddelik düzeltme listesini WhatsApp\'tan gönderelim. Ücretsiz, bağlayıcı değil.</p>'
+            f'<a class="btn btn-gold js-wa" href="https://wa.me/905434309702?text={msg}">Kontrolümü istiyorum</a></aside></div></section>\n')
+
+def sprint1_post(slug, body):
+    # Dürüstlük: şirket yok, fatura vaadi yok (tüm sayfalardaki koşullar şeridi)
+    body = body.replace("Fatura ayrıntıları ilk görüşmede netleşir", "Ödemenin yarısı taslağı beğendiğinde, kalanı yayında")
+    if slug == "fiyatlar.html":
+        body = body.replace("Ne alacağını ve ne ödeyeceğini burada görürsün; fatura ayrıntıları ilk görüşmede netleşir.",
+                            "Ne alacağını ve ne ödeyeceğini burada görürsün. Önce taslağı görürsün, beğenmezsen ödeme yok. Şahıs olarak çalışıyoruz; şimdilik fatura kesemiyoruz.")
+        body = body.replace('<section class="ksec" aria-labelledby="h-tek">', magnet_box() + '<section class="ksec" aria-labelledby="h-tek">', 1)
+    if slug == "calismalar.html":
+        body = body.replace("<b>Astrolog Defne</b><small>Gerçek müşteri çalışması, astroloji içerik hesabı</small>",
+                            "<b>Astrolog Defne</b><small>Kendi markamız, astroloji içerik hesabı</small>")
+        body = body.replace("Müşterilerimiz için yaptığımız işler (Seven For Life, Feronya, Nil Pet Kuaför, Little Paws Pet Shop, @astrodefnee) ve kendi geliştirdiğimiz uygulamalar",
+                            "Müşterilerimiz için yaptığımız işler (Seven For Life, Feronya, Nil Pet Kuaför, Little Paws Pet Shop), kendi markamız @astrodefnee ve kendi geliştirdiğimiz uygulamalar")
+    if slug == "hakkimizda.html":
+        body = body.replace('<section class="ksec" aria-labelledby="h-deg">', about_team() + '<section class="ksec" aria-labelledby="h-deg">', 1)
+    return body
+
 def v20_post(slug, body):
     if slug in CH_IMGS:
         body = phero_to_cine(body, slug, PT_NAMES.get(slug.replace(".html",""), "Laurus"))
     if slug != "iletisim.html":
         body = re.sub(r'<section id="iletisim" class="contact".*?</section>', lambda m: cta_band(), body, flags=re.S)
         body = body.replace('href="#iletisim"','href="iletisim.html"')
+    body = sprint1_post(slug, body)
     body = body.replace('href="index.html#hizmetler"','href="hizmetler.html"').replace('href="index.html#sss"','href="surec.html#sss"').replace('href="index.html#iletisim"','href="iletisim.html"')
     return body

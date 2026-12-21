@@ -24,3 +24,8 @@ Aynı ders ikinci kez yazılıyorsa satır eklenmez; skill'in "Kalıcı kurallar
 - `.ggrid` kart animasyonu grubundaydı; 2000 px'lik makale döndürülmüş kart sayılınca tarayıcı onu ekranın çok altında sanıp göstermiyordu. Uzun içerik kutuları kart animasyonuna sokulmaz.
 - Tam sayfa görüntüsü yetmez: her şablonda masaüstünde 1000 px aşağı kaydırıp ekran görüntüsü alınır. `getBoundingClientRect` dönüşümden etkilenir; yer kontrolü `offsetTop` ile yapılır.
 - SEO işine başlamadan önce Search Console'daki tüm sorgular sıra sütunuyla okunur; ilk 10 satır yanıltır.
+
+## 12 Aralık 2026 — Sprint 1 dönüşüm
+- WhatsApp'a gelen 3-4 kişi ödeme şeklini (şahıs IBAN'ı, faturasız, önden) öğrenince kayboldu. Ödeme modeli ve alıcı adı sitede açıkça yazılır; CV'de de "önce taslak, beğenirsen öde" uygulanır.
+- build.py'ye dokunmadan ajans sayfalarındaki metin düzeltmeleri v20.py içindeki `sprint1_post` ile yapılır; footer ve meta açıklamaları build.py'de kalır, oraya teknik ekip dokunur.
+- Ekran görüntüsünde `scrollIntoView` işe yaramadı; konum `offsetTop` toplamı ile hesaplanıp `scrollTo` kullanılır.

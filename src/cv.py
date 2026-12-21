@@ -26,31 +26,45 @@ def cv_scanner():
 <ul class="cvr-rows">{rh}</ul><p class="cvr-f">Rapor hangi alanın neden okunmadığını ve nasıl düzeltileceğini satır satır yazar.</p></div>
 </div>'''
 
-def cv_cta(title="CV'n okunuyor mu?|Ücretsiz öğren.", sub="CV'ni WhatsApp'tan gönder, okunabilirlik raporunu aynı gün yollayalım. Ödeme adımı yok."):
+def cv_cta(title="CV'n okunuyor mu?|Ücretsiz öğren.", sub="CV'ni tara ya da WhatsApp'tan gönder; okunabilirlik raporun ücretsiz. CV'ni biz hazırlarsak önce taslağı görürsün, beğenirsen ödersin: 250 ₺'den başlar."):
     return f'''<section class="ctab cvcta" aria-label="Ücretsiz CV taraması"><div class="ctab-bg cvcta-bg" aria-hidden="true"><i class="cvcta-p p1"></i><i class="cvcta-p p2"></i><i class="cvcta-p p3"></i><i class="cvcta-beam"></i></div>
 <div class="wrap ctab-in" data-rv><span class="eyebrow">Ücretsiz CV taraması</span><h2>{_words(title)}</h2><p class="lead">{sub}</p>
 <div class="actions"><a class="btn btn-gold" href="cv-analiz.html">CV'mi ücretsiz tarat</a><a class="btn btn-line" href="cv-hazirlama.html#paketler">Paketleri gör</a></div></div></section>'''
 
 CV_FAQ = [
- ("Gerçekten abonelik yok mu?","Yok. Her paket tek seferlik ödenir; otomatik yenilenen hiçbir ödeme kurmuyoruz ve kart bilgini istemiyoruz."),
+ ("Ödemeyi nasıl yapıyorum?","Taslağı beğendikten sonra, havale/EFT ile. Hesap Batuhan Selbes adına; açıklamaya adını ve soyadını yazman yeterli. Şahıs olarak çalışıyoruz, şimdilik fatura kesemiyoruz. Ödemenin karşılığı, WhatsApp'tan yazılı olarak teslim ettiğimiz dosyalarındır."),
+ ("Beğenmezsem ne olur?","Taslak aşamasında beğenmezsen ödeme yapmazsın; konuşma orada biter, sana hiçbir şey borçlanmazsın. Ödemeden sonra iki düzeltme turu hakkın var: istediğin değişiklikleri yazarsın, dosyaları yeniden göndeririz."),
+ ("Gerçekten abonelik yok mu?","Yok. Her paket tek seferlik ödenir; otomatik yenilenen hiçbir ödeme kurmuyoruz."),
  ("ATS nedir, CV'm neden eleniyor?","ATS, başvuruları insan görmeden önce okuyan yazılımdır. İki kolonlu düzenler, tablolar, ikonlar ve grafikler bu yazılımda parçalanır; adın bile yanlış alana düşebilir. Ücretsiz raporumuz hangi alanın okunmadığını gösterir."),
  ("Benim yerime başvuru yapıyor musunuz?","Hayır. Hesap şifreni istemiyoruz ve senin adına hiçbir siteye giriş yapmıyoruz. Danışmanlıkta profilini birlikte dolduruyor, ön yazını yazıyor ve sürecini takip ediyoruz; göndermek her zaman sende."),
  ("Kısa CV ile detaylı özgeçmiş arasındaki fark ne?","Kısa CV tek sayfadır; iş sitelerine yükleme ve hızlı başvurular içindir. Detaylı özgeçmiş iki sayfadır; e-postayla gönderdiğin kurumsal ve üst düzey başvurularda kullanılır. Pakette ikisi de var."),
- ("Ne kadar sürede hazır olur?","Okunabilirlik raporu aynı gün, hazırlanan dosyalar iki iş günü içinde teslim edilir. Danışmanlık görüşmesi için uygun saati sen seçersin."),
+ ("Ne kadar sürede hazır olur?","Okunabilirlik raporu aynı gün, taslağın 1 iş günü içinde, dosyaların toplam 2 iş günü içinde hazır olur. Danışmanlık görüşmesi için uygun saati sen seçersin."),
  ("Verilerim ne oluyor?","CV'n kişisel veridir ve yalnızca hizmeti vermek için kullanılır. Kimseyle paylaşılmaz; tek mesajla silinir, teslimden 90 gün sonra da kendiliğinden silinir."),
  ("İş bulma garantisi veriyor musunuz?","Hayır, veren kimseye de inanma. Verdiğimiz şey işe yarayan bir CV, doğru doldurulmuş profiller ve birlikte çalışılan zaman."),
 ]
 
+CV_FIT_ROWS = [("Yeni mezunum","250 ₺","Deneyimin azsa stajını, projeni, kulüp çalışmanı CV'ye çeviririz."),
+               ("İngilizce CV lazım","250 ₺","Kısa CV Türkçe ve İngilizce birlikte gelir."),
+               ("Aktif başvurudayım","650 ₺","İlana özel ön yazı, maaş rakamı ve profil metinleri de hazır olsun."),
+               ("Kariyer değiştiriyorum","650 ₺","Eski deneyimini yeni alana çeviren özet ve ön yazılar.")]
+CV_FIT = """<style>.kfit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}.kfit a{display:block;padding:16px 18px;border-radius:16px;background:rgba(13,20,16,.05);border:1px solid rgba(13,20,16,.1);color:inherit;text-decoration:none}
+.kfit b{display:block;font:700 17px var(--display)}.kfit i{font-style:normal;color:#9a7a22;font-weight:700;font-size:14px}.kfit span{display:block;font-size:14px;line-height:1.5;margin-top:6px;opacity:.8}
+.kpay{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;margin:22px 0 0;font-size:15px}.kpay b{font-weight:700}.kpay span::before{content:"·";margin-right:18px;opacity:.5}
+@media(max-width:900px){.kfit{grid-template-columns:1fr 1fr}}@media(max-width:560px){.kfit{grid-template-columns:1fr 1fr;gap:8px}.kfit a{padding:12px 14px}.kfit b{font-size:15px}.kfit span{display:none}.kpay{flex-direction:column;gap:4px}.kpay span::before{display:none}}</style>
+<div class="kfit" data-rv>""" + "".join(f'<a href="https://wa.me/905434309702?text={_q("Merhaba, sitenizin CV bölümünden yazıyorum. " + a + ", " + ("CV Oluşturma (250 ₺)" if p=="250 ₺" else "CV Oluşturma + Başvuru Kiti (650 ₺)") + " paketiyle ilgileniyorum.")}" class="js-wa"><b>{a}</b><i>{p}</i><span>{d}</span></a>' for a,p,d in CV_FIT_ROWS) + "</div>"
+CV_PERSON = batu_card(["8 yıldır B2B satış ve iş geliştirmede çalışıyorum; çalıştığım şirketlerde ekip yönettim.",
+                       "Laurus Kariyer'de CV'ni ben okuyorum, taslağını ben hazırlıyorum, WhatsApp'ta sorularına ben cevap veriyorum."], "Laurus Kariyer")
+
 def page_cv():
     promises = [("x","Abonelik diye bir şey yok","Hizmeti alırsın, dosyalarını indirirsin, biter. Otomatik yenilenen hiçbir ödeme kurmuyoruz."),
-                ("lock","Kart bilgini istemiyoruz","Ödeme tek seferliktir. Kart numaranı bize vermen, bir yere kaydetmemiz söz konusu değil."),
+                ("lock","Taslağı görmeden ödeme yok","Yeni CV'nin ilk sayfasını sana gönderiyoruz. Beğenirsen havale/EFT ile ödersin; beğenmezsen hiçbir şey ödemezsin."),
                 ("trash","İsteyince verin silinir","CV'n kişisel veridir. Tek mesajla tüm kaydını sileriz; teslimden 90 gün sonra kendiliğinden de silinir.")]
     PIC = {"x":'<path d="M18 6 6 18M6 6l12 12"/>',"lock":'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',"trash":'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6M9 6V4h6v2"/>'}
     pr = "".join(f'<div class="cvp" data-rv style="--d:{i*90}ms"><span class="cvp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{PIC[k]}</svg></span><h3>{t}</h3><p>{d}</p></div>' for i,(k,t,d) in enumerate(promises))
-    steps = [("5 dakika","CV'ni gönder","Mevcut CV'ni WhatsApp'tan ya da e-postayla yolla. CV'n yoksa 12 soruluk kısa formu birlikte dolduralım."),
-             ("Aynı gün","Raporunu al","Ücretsiz. Hangi alanın neden okunmadığını satır satır görürsün."),
-             ("2 iş günü","Dosyalarını indir","Kısa CV ve detaylı özgeçmiş; Türkçe ve İngilizce, PDF ve Word."),
-             ("Teslimde","Nereye ne yazılır","İş sitelerindeki profil alanlarına ne gireceğin, kopyala-yapıştır hazır metinlerle.")]
+    steps = [("5 dakika","CV'ni gönder","Mevcut CV'ni WhatsApp'tan yolla. CV'n yoksa 12 kısa soruyu birlikte cevaplayalım."),
+             ("Aynı gün","Ücretsiz raporunu al","Hangi alanın neden okunmadığını satır satır görürsün."),
+             ("1 iş günü","Taslağını gör","Yeni CV'nin ilk sayfasını filigranlı olarak gönderiyoruz. Beğenmezsen hiçbir şey ödemezsin."),
+             ("2. iş günü","Beğenirsen öde, dosyalarını al","Havale/EFT ile ödersin; PDF ve Word dosyaların gelir. İki düzeltme turu dahil.")]
     st = "".join(f'<li data-rv style="--d:{i*120}ms"><span class="n">{i+1}</span><small>{d}</small><h3>{t}</h3><p>{x}</p></li>' for i,(d,t,x) in enumerate(steps))
     where = [("İş ilanı siteleri","Profil formu alanları, pozisyon ve şehir tercihi, yetenek etiketleri"),
              ("Profesyonel ağ","Başlık, hakkında metni, yetenek bölümü ve beceri sıralaması"),
@@ -58,7 +72,7 @@ def page_cv():
              ("Şirket panelleri","Maaş beklentisi, ön yazı kutusu, “neden bu pozisyon” sorusu")]
     wh = "".join(f'<li data-rv style="--d:{i*80}ms"><b>{a}</b><span>{b}</span></li>' for i,(a,b) in enumerate(where))
     plans = [("CV Oluşturma","250 ₺","tek seferlik","Hızlıca okunur bir CV isteyenler",["Kısa CV, Türkçe ve İngilizce","Detaylı özgeçmiş, Türkçe","ATS okunabilirlik raporu","PDF ve Word","2 düzeltme turu"],"","CV paketi"),
-             ("CV Oluşturma + Başvuru Kiti","650 ₺","tek seferlik","Aktif başvuru yapanlar",["CV paketinin tamamı","Detaylı özgeçmiş, İngilizce","5 ilana özel ön yazı","Her ilan için maaş rakamı ve gerekçesi","Profil alanları için hazır metinler"],"hot","CV + Başvuru Kiti"),
+             ("CV Oluşturma + Başvuru Kiti","650 ₺","tek seferlik","Aktif başvuru yapanlar",["CV paketinin tamamı","Detaylı özgeçmiş, İngilizce","5 ilana özel ön yazı","Başvurduğun 5 ilan için maaş rakamı ve gerekçesi","Profil alanları için hazır metinler"],"hot","CV + Başvuru Kiti"),
              ("Birebir Danışmanlık","Görüşmede netleşir","ihtiyacına göre","Süreci biriyle birlikte yürütmek isteyenler",["Başvuru Kiti'nin tamamı","60 dakika birebir görüşme","Şirkete özel İK ön görüşme provası ve mülakat hazırlığı","Profil kurulumu ve alan doldurma desteği","Başvurduğun sitelerde ön yazı yazımı","10 gün WhatsApp desteği ve süreç takibi"],"","Birebir danışmanlık")]
     ph = ""
     for n,p,u,f,l,h,key in plans:
@@ -82,7 +96,7 @@ def page_cv():
     gh = "".join(f'<a class="cvg" href="{h}" data-rv style="--d:{i*70}ms"><b>{t}</b><span>{d}</span><i aria-hidden="true">{I["arrow"]}</i></a>' for i,(h,t,d) in enumerate(guides))
     body = f'''
 {cine_hero("CV hazırlama","CV hazırlama ve kariyer danışmanlığı","CV'n işverene|ulaşmıyor olabilir.","Başvurular artık önce yazılıma düşüyor. Güzel görünen bir CV, yazılım onu okuyamıyorsa hiç gönderilmemiş sayılır. CV'ni okunur hale getiriyor, nereye nasıl yükleyeceğini gösteriyor, istersen telefonda birlikte oturuyoruz.",["planlama","tasarim-laptop","kadin-telefon"],f'<a class="btn btn-gold" href="cv-analiz.html">CV\'mi ücretsiz tarat</a><a class="btn btn-line" href="#paketler">Paketleri gör</a>','',
-  '<ul class="cv-pills"><li>Abonelik yok</li><li>Kart bilgisi istemiyoruz</li><li>Tek seferlik ödeme</li></ul>').replace('<section class="chero ','<section class="chero cvh ',1).replace('<div class="ch-shade"','<div class="cv3d" aria-hidden="true"></div><div class="ch-shade"',1)}
+  '<ul class="cv-pills"><li>Taslağı görmeden ödeme yok</li><li>Abonelik yok</li><li>Tek seferlik ödeme</li></ul>').replace('<section class="chero ','<section class="chero cvh ',1).replace('<div class="ch-shade"','<div class="cv3d" aria-hidden="true"></div><div class="ch-shade"',1)}
 {kbar("cv-hazirlama.html")}
 <section class="cvx" aria-labelledby="h-cvx"><div class="wrap cvx-g">
 <div class="cvx-tx" data-rv><span class="eyebrow">Ücretsiz CV analizi</span><h2 id="h-cvx">{_words("Yazılım senin CV'ni|nasıl okuyor?")}</h2>
@@ -90,19 +104,25 @@ def page_cv():
 <div class="actions"><a class="btn btn-gold" href="cv-analiz.html">CV'mi şimdi tara</a><a class="btn btn-line" href="ats-uyumlu-cv.html" data-pt="ATS uyumlu CV">ATS nedir?</a></div></div>
 <div data-rv>{cv_scanner()}</div></div></section>
 <section class="light ksec" aria-labelledby="h-prom"><div class="wrap">
-<div class="khead" data-rv><div><span class="eyebrow">Önce şunu netleştirelim</span><h2 id="h-prom">Üç yazılı söz.</h2></div><p>CV sitelerinden en çok duyulan şikayet ürünle değil ödemeyle ilgili: “tek seferlik” diye alınan hizmet aylık kesintiye dönüşüyor. Bizde böyle bir şey yok.</p></div>
+<div class="khead" data-rv><div><span class="eyebrow">Önce şunu netleştirelim</span><h2 id="h-prom">Üç yazılı söz.</h2></div><p>CV sitelerinden en çok duyulan şikayet ürünle değil ödemeyle ilgili: “tek seferlik” diye alınan hizmet aylık kesintiye dönüşüyor ya da para önden isteniyor. Bizde ikisi de yok.</p></div>
 <div class="cvps">{pr}</div></div></section>
 <section class="ksec" aria-labelledby="h-steps"><div class="wrap">
-<div class="khead" data-rv><div><span class="eyebrow">Nasıl çalışır</span><h2 id="h-steps">Dört adımda hazır.</h2></div><p>Raporun aynı gün, dosyaların iki iş günü içinde elinde.</p></div>
+<div class="khead" data-rv><div><span class="eyebrow">Nasıl çalışır</span><h2 id="h-steps">Önce gör, sonra öde.</h2></div><p>Raporun aynı gün, taslağın ertesi iş günü, dosyaların iki iş günü içinde elinde.</p></div>
 <ol class="proc3" data-line><span class="pl" aria-hidden="true"><i></i></span>{st}</ol></div></section>
 <section class="cvw" aria-labelledby="h-cvw"><div class="wrap cvw-g">
 <div data-rv><span class="eyebrow">Kimsenin söylemediği kısım</span><h2 id="h-cvw">{_words("Yüklediğin PDF çoğu zaman|işverene gitmiyor.")}</h2>
 <p class="lead">Büyük iş sitelerinde başvurduğunda işverenin gördüğü şey çoğu zaman sitenin kendi profil formudur. O alanlar boşsa en güzel PDF bile fark etmez.</p>
-<p class="lead">CV'ni hazırlarken o alanlara ne yazılacağını da veriyoruz: unvan, yetenek listesi, pozisyon tercihleri, maaş kutusu. Tek tek, kopyala-yapıştır hazır.</p></div>
+<p class="lead">Başvuru Kiti'nde (650 ₺) o alanlara ne yazılacağını da veriyoruz: unvan, yetenek listesi, pozisyon tercihleri, maaş kutusu. Tek tek, kopyala-yapıştır hazır.</p></div>
 <div class="cvw-card" data-rv><b>Nereye ne yazılır</b><ul>{wh}</ul></div></div></section>
+<section class="light ksec" aria-labelledby="h-kim" style="padding-bottom:0"><div class="wrap">
+<div class="khead" data-rv><div><span class="eyebrow">CV'ni kim hazırlıyor</span><h2 id="h-kim">Karşında gerçek biri var.</h2></div><p>Havale/EFT ödemelerinde alıcı adı olarak bu adı görürsün. Şahıs olarak çalışıyoruz; şimdilik fatura kesemiyoruz.</p></div>
+{CV_PERSON}
+</div></section>
 <section id="paketler" class="light ksec" aria-labelledby="h-pk"><div class="wrap">
-<div class="khead" data-rv><div><span class="eyebrow">Paketler</span><h2 id="h-pk">Fiyatlar açık.</h2></div><p>Deneme süresi, sepet ve otomatik yenileme yok. Danışmanlığın kapsamını ihtiyacına göre görüşmede birlikte belirliyoruz.</p></div>
+<div class="khead" data-rv><div><span class="eyebrow">Paketler</span><h2 id="h-pk">Fiyatlar açık.</h2></div><p>Deneme süresi, sepet ve otomatik yenileme yok. Danışmanlığın kapsamını ihtiyacına göre görüşmede birlikte belirliyoruz. Fiyatın neye göre değiştiğini merak ediyorsan: <a href="cv-hazirlama-fiyatlari.html">CV hazırlama fiyatları</a>.</p></div>
+{CV_FIT}
 <div class="kplans">{ph}</div>
+<p class="kpay" data-rv><b>Ödeme taslağı beğendikten sonra</b><span>Havale/EFT</span><span>Beğenmezsen ödeme yok</span></p>
 
 </div></section>
 <section class="ksec" aria-labelledby="h-hum"><div class="wrap cvh-g">
@@ -154,13 +174,32 @@ ROLES = [
   "İş deneyimin azsa staj, gönüllülük, kulüp ve bitirme projesini deneyim gibi yaz; ne yaptığını ve sonucu belirt."),
 ]
 
+GUIDE_BOX = {
+ "is-basvuru-maili-ornegi.html": ("Mail hazır, ya ekteki CV?","Maili açtıran şey ekteki CV'dir. CV'ni ilana göre düzenleyelim, başvuru mailini de birlikte yazalım.","250 ₺","CV'mi ve mailimi hazırlayın","iş başvuru maili sayfasından yazıyorum. CV'mi ve başvuru mailimi hazırlatmak istiyorum."),
+ "cv-hakkimda-yazisi.html": ("Hakkımda yazını senin için yazalım","Deneyimine göre 3 cümlelik özetin, Türkçe ve İngilizce. CV Oluşturma paketine dahil.","250 ₺","Hakkımda yazımı yazın","hakkımda yazısı sayfasından yazıyorum. CV'mi ve hakkımda yazımı hazırlatmak istiyorum."),
+ "linkedin-profili.html": ("Başlık ve hakkında metnin hazır gelsin","LinkedIn başlığın, hakkında yazın ve yetenek sıralaman; CV'nle uyumlu, kopyala-yapıştır hazır. Başvuru Kiti'ne dahil.","650 ₺","LinkedIn metnimi istiyorum","LinkedIn profili sayfasından yazıyorum. CV + Başvuru Kiti (650 ₺) ile ilgileniyorum."),
+ "maas-beklentisi.html": ("Hangi rakamı yazacağını birlikte bulalım","Başvurduğun 5 ilan için maaş rakamı ve gerekçesi, ilana özel ön yazılarla birlikte. Başvuru Kiti'ne dahil.","650 ₺","Maaş rakamımı netleştirelim","maaş beklentisi sayfasından yazıyorum. CV + Başvuru Kiti (650 ₺) ile ilgileniyorum."),
+ "cv-ornekleri.html": ("Örneği kendi CV'ne çevirelim","Mesleğine göre örnek yerine senin deneyiminle yazılmış CV; Türkçe ve İngilizce, PDF ve Word.","250 ₺","CV'mi hazırlayın","CV örnekleri sayfasından yazıyorum. CV hazırlatmak istiyorum."),
+}
+def guide_box(title, text, price, btn, msg):
+    wa = "https://wa.me/905434309702?text=" + _q("Merhaba, sitenizdeki " + msg)
+    return (f'<aside class="gnote cvnote gbox" style="border:1px solid rgba(217,178,76,.45)"><span class="eyebrow">Laurus Kariyer</span><b>{title}</b><p>{text}</p>'
+            f'<p><b style="font-size:26px;color:#D9B24C">{price}</b> <span style="opacity:.75">tek seferlik · önce taslağı görürsün, beğenmezsen ödeme yok</span></p>'
+            f'<div class="actions"><a class="btn btn-gold js-wa" href="{wa}">{btn}</a><a class="btn btn-line" href="cv-hazirlama.html#paketler">Paketleri gör</a></div></aside>')
+
 def cvg_page(slug, kw, h1, lead, read, title, desc, sections, faq, related, upd="10 Kasım 2026"):
     toc = "".join(f'<li><a href="#{sid}">{t}</a></li>' for sid,t,_ in sections)
     secs = "".join(f'<section id="{sid}" class="gsec">' + (f"<h2>{t}</h2>" if t else "") + f'{b}</section>' for sid,t,b in sections)
     names = {"cv-hazirlama.html":"CV hazırlama hizmeti","cv-ornekleri.html":"CV örnekleri","ats-uyumlu-cv.html":"ATS uyumlu CV","ingilizce-cv.html":"İngilizce CV","on-yazi-ornegi.html":"Ön yazı örnekleri","maas-beklentisi.html":"Maaş beklentisi"}
     names.update({"cv-hazirlama-fiyatlari.html":"CV hazırlama fiyatları","cv-hakkimda-yazisi.html":"CV hakkımda yazısı örnekleri","yeni-mezun-cv.html":"Yeni mezun CV örneği","mulakatta-kendini-tanitma.html":"Mülakatta kendini tanıtma","is-basvuru-maili-ornegi.html":"İş başvuru maili örnekleri","linkedin-profili.html":"LinkedIn profili nasıl hazırlanır","cv-nasil-hazirlanir.html":"CV nasıl hazırlanır","cv-analiz.html":"Ücretsiz CV analizi"})
     rel = "".join(f'<a class="grel" href="{r}">{names.get(r,r)}</a>' for r in related)
-    mid = f'<aside class="gnote cvnote"><b>CV\'ni biz hazırlayalım</b><p>ATS uyumlu Türkçe ve İngilizce CV, ilana özel ön yazı ve profil metinleri. Önce ücretsiz okunabilirlik raporunu al, sonra karar ver.</p><a class="btn btn-gold" href="cv-analiz.html">Ücretsiz CV analizi</a></aside>'
+    mid = f'<aside class="gnote cvnote"><b>CV\'ni biz hazırlayalım</b><p>ATS uyumlu Türkçe ve İngilizce CV, ilana özel ön yazı ve profil metinleri. Önce taslağını gör, beğenirsen öde: 250 ₺\'den başlar.</p><a class="btn btn-gold" href="cv-analiz.html">Ücretsiz CV analizi</a></aside>'
+    gb = GUIDE_BOX.get(slug)
+    if gb:
+        mid = ""
+        k = max(1, len(sections)//2)
+        box = guide_box(*gb)
+        secs = "".join(f'<section id="{sid}" class="gsec">' + (f"<h2>{t}</h2>" if t else "") + f'{b}</section>' + (box if i == k-1 else "") for i,(sid,t,b) in enumerate(sections))
     body = f'''
 {cine_hero('<a href="cv-hazirlama.html">CV hazırlama</a> / ' + kw, "CV rehberi", h1, lead, ["planlama"], f'<a class="btn btn-gold" href="cv-analiz.html">CV\'mi ücretsiz tarat</a><a class="btn btn-line" href="cv-hazirlama.html#paketler">Paketler</a>', "sm cvgh", f'<p class="gmeta">Güncelleme: {upd} · Okuma: {read} · Laurus Kariyer</p>')}
 {kbar(slug)}
@@ -294,13 +333,15 @@ def _exs(items): return "".join(_ex(t, x) for t, x in items)
 def page_cv_prices():
     tbl = '<div class="gtbl"><table><thead><tr><th>Paket</th><th>İçerik</th><th>Fiyat</th></tr></thead><tbody><tr><td>CV Oluşturma</td><td>Kısa CV (Türkçe ve İngilizce), detaylı Türkçe özgeçmiş, ATS okunabilirlik raporu, PDF ve Word, 2 düzeltme turu</td><td><b>250 ₺</b></td></tr><tr><td>CV Oluşturma + Başvuru Kiti</td><td>CV paketi, İngilizce detaylı özgeçmiş, 5 ilana özel ön yazı, maaş rakamı ve gerekçesi, profil metinleri</td><td><b>650 ₺</b></td></tr><tr><td>Birebir danışmanlık</td><td>60 dakika görüşme, şirkete özel İK ön görüşme provası ve mülakat hazırlığı, profil kurulumu, başvuru desteği</td><td>Görüşmede netleşir</td></tr></tbody></table></div>'
     secs = [("etkenler","CV hazırlama fiyatını belirleyen 5 etken", _ol(["<b>Deneyim seviyesi:</b> yeni mezun CV'si ile 15 yıllık yönetici özgeçmişi aynı emek değildir.","<b>Dil:</b> yalnızca Türkçe mi, İngilizce de isteniyor mu?","<b>Kapsam:</b> sadece CV mi; ön yazı, profil metni ve maaş araştırması da var mı?","<b>Düzeltme hakkı:</b> kaç tur revizyon dahil?","<b>Teslim süresi:</b> acil işler genelde daha pahalıdır."]) + "<p>Türkiye'de profesyonel CV hazırlama hizmeti, kapsamına göre birkaç yüz liradan birkaç bin liraya kadar değişiyor. Fiyatı karşılaştırırken rakama değil, pakete ne girdiğine bak.</p>"),
-            ("paketler","Laurus Kariyer paketleri ve fiyatları", tbl + '<p>Tüm ödemeler tek seferliktir; abonelik yoktur. Ayrıntılar için <a href="cv-hazirlama.html#paketler">CV hazırlama hizmeti</a> sayfasına bak.</p>'),
+            ("paketler","Laurus Kariyer paketleri ve fiyatları", tbl + '<p>Tüm ödemeler tek seferliktir; abonelik yoktur. Paketlerin ayrıntısı ve kimin hazırladığı için <a href="cv-hazirlama.html#paketler">CV hazırlama hizmeti</a> sayfasına bak.</p>'),
+            ("odeme","Ödeme nasıl yapılır?", _ol(["<b>Önce taslak:</b> CV'ni gönderirsin, yeni CV'nin ilk sayfasını 1 iş günü içinde görürsün.","<b>Beğenmezsen ödeme yok:</b> taslağı beğenmezsen hiçbir şey ödemezsin.","<b>Beğenirsen havale/EFT:</b> hesap Batuhan Selbes adına; açıklamaya adını ve soyadını yazarsın.","<b>Dosyaların gelir:</b> PDF ve Word dosyaların WhatsApp'tan teslim edilir, iki düzeltme turu dahildir."]) + "<p>Şahıs olarak çalışıyoruz; şimdilik fatura kesemiyoruz. Ödemenin karşılığı, yazılı olarak teslim ettiğimiz dosyalarındır.</p>"),
             ("ucretsiz","Ücretsiz araçlar ne zaman yeter?", "<p>Deneyimin azsa, başvurduğun ilan sayısı sınırlıysa ve yazı yazmakta rahatsan ücretsiz bir şablonla iyi bir CV çıkarabilirsin; <a href=\"cv-ornekleri.html\">CV örnekleri</a> ve <a href=\"ats-uyumlu-cv.html\">ATS uyumlu CV</a> rehberlerimiz bunun için var.</p><p>Şu durumlarda profesyonel destek almak mantıklıdır: çok başvurup dönüş alamıyorsan, sektör ya da kariyer değiştiriyorsan, yurt dışına başvuruyorsan ya da deneyimini kâğıda dökmekte zorlanıyorsan.</p>"),
-            ("ucuz","Çok ucuz hizmetlerde nelere dikkat etmeli?", _ul(["Hazır şablona yalnızca bilgilerini yapıştıran işler; içerik aynı kalır.","Tablo ve grafik dolu, yazılımların okuyamadığı tasarımlar.","Düzeltme hakkı olmayan ya da Word dosyası vermeyen teslimler.","Kişisel verinin ne olacağını söylemeyen satıcılar."])),
-            ("sure","Süreç ve teslim süresi", "<p>CV'ni WhatsApp'tan ya da e-postayla gönderirsin; aynı gün ücretsiz okunabilirlik raporunu alırsın. Onay verirsen dosyaların 2 iş günü içinde hazır olur. İki düzeltme turu fiyata dahildir.</p>")]
-    faq = [("CV hazırlatmak ne kadar tutar?","Laurus Kariyer'de CV Oluşturma paketi 250 ₺, CV Oluşturma + Başvuru Kiti 650 ₺'dir. Ödeme tek seferliktir. Piyasada fiyatlar kapsama göre birkaç yüz liradan birkaç bin liraya kadar değişir."),
+            ("ucuz","Çok ucuz hizmetlerde nelere dikkat etmeli?", _ul(["Hazır şablona yalnızca bilgilerini yapıştıran işler; içerik aynı kalır.","Tablo ve grafik dolu, yazılımların okuyamadığı tasarımlar.","Düzeltme hakkı olmayan ya da Word dosyası vermeyen teslimler.","Kişisel verinin ne olacağını söylemeyen satıcılar."]) + "<p>Bizim fiyatımız neden 250 ₺? CV'ni kişiye özel yazıyoruz ama şablonlarımız ve kontrol araçlarımız hazır. Bir de taslağı görmeden ödeme almıyoruz; beğenmezsen hiçbir şey kaybetmezsin.</p>"),
+            ("sure","Süreç ve teslim süresi", "<p>CV'ni WhatsApp'tan gönderirsin; aynı gün ücretsiz okunabilirlik raporunu alırsın. Devam etmek istersen ertesi iş günü yeni CV'nin ilk sayfasını görürsün. Beğenirsen ödersin, dosyaların 2 iş günü içinde hazır olur. İki düzeltme turu fiyata dahildir.</p>")]
+    faq = [("CV hazırlatmak ne kadar tutar?","Laurus Kariyer'de CV Oluşturma paketi 250 ₺, CV Oluşturma + Başvuru Kiti 650 ₺'dir. Ödeme tek seferliktir ve taslağı beğendikten sonra yapılır. Piyasada fiyatlar kapsama göre birkaç yüz liradan birkaç bin liraya kadar değişir."),
            ("CV'yi profesyonele yazdırmak işe yarar mı?","CV tek başına iş buldurmaz; ama okunmayan bir CV hiç değerlendirilmez. Profesyonel destek, deneyimini doğru kelimelerle ve yazılımların okuyabildiği bir düzende sunmanı sağlar."),
-           ("CV kaç günde teslim edilir?","Ücretsiz rapor aynı gün, CV dosyaları onayından sonra 2 iş günü içinde teslim edilir."),
+           ("CV kaç günde teslim edilir?","Ücretsiz rapor aynı gün, taslak 1 iş günü içinde, CV dosyaları toplam 2 iş günü içinde teslim edilir."),
+           ("Ödemeyi ne zaman yapıyorum?","Taslağı gördükten ve beğendikten sonra, havale/EFT ile. Beğenmezsen ödeme yapmazsın."),
            ("İngilizce CV ayrıca ücretli mi?","Kısa İngilizce CV, CV paketine dahildir. Detaylı İngilizce özgeçmiş Başvuru Kiti'nde yer alır.")]
     return cvg_page("cv-hazirlama-fiyatlari.html","CV hazırlama fiyatları","CV hazırlama|fiyatları",
         "Profesyonel CV hazırlama ne kadar tutar, fiyat neye göre değişir? Paket içerikleri, ücretsiz araçların yettiği durumlar ve ucuz hizmetlerde dikkat edilecekler.","4 dakika",
