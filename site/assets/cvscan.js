@@ -267,7 +267,7 @@ function init() {
     const matchHtml = m ? `<div class="cva-match"><div class="cva-mh"><div><span class="eyebrow">İlan uyumu</span><h3>İlandaki anahtar kelimelerin ne kadarı CV'nde geçiyor?</h3></div><b class="${m.pct >= 70 ? 'good' : m.pct >= 45 ? 'mid' : 'low'}">%${m.pct}</b></div>
       ${m.miss.length ? `<p>CV'nde bulunmayan kelimeler. Gerçekten sahip olduğun beceri ve deneyimleri ilandaki kelimeyle yaz:</p><ul class="cva-kw miss">${m.miss.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
       ${m.found.length ? `<p>Bulunanlar:</p><ul class="cva-kw">${m.found.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</div>` : '';
-    const msg = encodeURIComponent(`Merhaba, sitenizde CV analizi yaptım, puanım ${t}/100 çıktı. CV'mi düzeltmek için yardım almak istiyorum.`);
+    const msg = encodeURIComponent(`Merhaba, sitenizde CV analizi yaptım, puanım ${t}/100 çıktı. Ücretsiz raporu ve CV'mi düzeltmek için taslak görmek istiyorum.`);
     out.innerHTML = `
       <div class="cva-top ${lvl[0]}">
         <div class="cva-ring" style="--p:0" data-p="${t}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52"/></svg><b>0</b><i>/ 100</i></div>
@@ -280,7 +280,7 @@ function init() {
         <div><h4>Düzeltilecekler <small>${todo.length}</small></h4><ul class="cva-list">${todo.length ? todo.map(item).join('') : '<li class="ok"><span class="ic">' + ICON.ok + '</span><div><b>Düzeltilecek önemli bir şey bulunamadı</b><p>Otomatik kontrolde sorun çıkmadı.</p></div></li>'}</ul></div>
         <div><h4>İyi olanlar <small>${good.length}</small></h4><ul class="cva-list">${good.map(item).join('')}</ul></div>
       </div>
-      <div class="cva-cta"><div><h3>${t >= 85 ? 'Son rötuşu birlikte yapalım mı?' : 'Bu maddeleri senin yerine biz düzeltelim.'}</h3><p>Raporu WhatsApp'tan gönder; CV'ni yazılımların okuyacağı düzene çevirelim, başarılarını rakamla yazalım. CV Oluşturma 250 ₺, tek seferlik.</p></div>
+      <div class="cva-cta"><div><h3>${t >= 85 ? 'Son rötuşu birlikte yapalım mı?' : 'Bu maddeleri senin yerine biz düzeltelim.'}</h3><p>Raporu WhatsApp'tan gönder; ücretsiz okunabilirlik raporunu yollayalım. CV'ni yazılımların okuyacağı düzene çevirip önce taslağını gösteririz; beğenirsen ödersin. CV Oluşturma 250 ₺'den başlar.</p></div>
         <div class="cva-btns"><a class="btn btn-gold js-wa" href="${WA}${msg}" target="_blank" rel="noopener">Raporumu gönder, destek al</a><a class="btn btn-line" href="cv-hazirlama.html#paketler">Paketleri gör</a><button type="button" class="btn btn-ghost cva-again">Başka bir CV tara</button></div></div>
       <p class="cva-note">Bu rapor otomatik bir ön kontroldür: dosyanın yapısına ve metnine bakar, belirli bir şirketin başvuru sistemini birebir taklit etmez. Dosyan tarayıcında incelendi; hiçbir sunucuya gönderilmedi ve saklanmadı.</p>`;
     out.hidden = false;

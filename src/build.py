@@ -160,17 +160,19 @@ def footer(active=""):
     FSHORT = {"Sosyal medya ve içerik":"Sosyal medya","Google ve Meta reklamları":"Google ve Meta reklamı","Google İşletme ve yerel SEO":"Google profili ve SEO","Mobil uygulama ve yazılım":"Mobil uygulama","CV hazırlama ve kariyer":"CV hazırlama","Güzellik salonu ve nail bar":"Güzellik ve nail bar","Avukat ve danışmanlık":"Avukat ve danışman"}
     svc = "".join(f'<li><a href="{h}">{tr_title(FSHORT.get(t,t))}</a></li>' for h,_,t,_ in SERVICES)
     sec = "".join(f'<li><a href="{x["slug"]}">{tr_title(FSHORT.get(x["short"],x["short"]))}</a></li>' for x in SECTORS)
-    lau = [("hizmetler.html","Hizmetler"),("calismalar.html","Çalışmalar"),("surec.html","Süreç"),("fiyatlar.html","Fiyatlar"),("hakkimizda.html","Hakkımızda"),("iletisim.html","İletişim"),("surec.html#sss","Sık Sorulanlar"),("rehber.html","Rehber"),("web-sitesi-yaptirmak.html","Web Sitesi Yaptırmak"),("sosyal-medya-yonetimi-fiyatlari.html","Sosyal Medya Fiyatları")]
+    lau = [("hizmetler.html","Hizmetler"),("calismalar.html","Çalışmalar"),("surec.html","Süreç"),("fiyatlar.html","Fiyatlar"),("hakkimizda.html","Hakkımızda"),("iletisim.html","İletişim"),("surec.html#sss","Sık Sorulanlar"),("rehber.html","Rehber"),("web-sitesi-yaptirmak.html","Web Sitesi Yaptırmak"),("sosyal-medya-yonetimi-fiyatlari.html","Sosyal Medya Fiyatları"),("seo-hizmeti.html","SEO Hizmeti"),("google-reklam-yonetimi.html","Google Reklam Yönetimi")]
     lau = "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in lau)
     if active == "cv":
-        kar = "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in KBAR + [("maas-beklentisi.html","Maaş Beklentisi"),("cv-hakkimda-yazisi.html","CV Hakkımda Yazısı"),("yeni-mezun-cv.html","Yeni Mezun CV"),("mulakatta-kendini-tanitma.html","Mülakatta Kendini Tanıtma"),("cv-nasil-hazirlanir.html","CV Nasıl Hazırlanır"),("is-basvuru-maili-ornegi.html","İş Başvuru Maili"),("linkedin-profili.html","LinkedIn Profili")])
-        ajs = "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in [("index.html","Laurus Dijital ana sayfa"),("hizmetler.html","Ajans hizmetleri"),("hakkimizda.html","Hakkımızda"),("iletisim.html","İletişim")])
+        # Kariyer footer works as the CV guide hub: every guide in one list
+        CV_GUIDES = [("cv-nasil-hazirlanir.html","CV Nasıl Hazırlanır"),("cv-ornekleri.html","CV Örnekleri"),("ats-uyumlu-cv.html","ATS Uyumlu CV"),("ingilizce-cv.html","İngilizce CV"),("yeni-mezun-cv.html","Yeni Mezun CV"),("cv-hakkimda-yazisi.html","CV Hakkımda Yazısı"),("on-yazi-ornegi.html","Ön Yazı Örnekleri"),("is-basvuru-maili-ornegi.html","İş Başvuru Maili"),("linkedin-profili.html","LinkedIn Profili"),("mulakatta-kendini-tanitma.html","Mülakatta Kendini Tanıtma"),("maas-beklentisi.html","Maaş Beklentisi")]
+        kar = "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in [("cv-hazirlama.html","CV Hazırlama"),("cv-hazirlama-fiyatlari.html","CV Hazırlama Fiyatları"),("cv-analiz.html","Ücretsiz CV Analizi"),("cv-hazirlama.html#paketler","Paketler"),("cv-hazirlama.html#sss","Sık Sorulanlar")])
+        gui = "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in CV_GUIDES)
         lau = f'''<div><h4>Laurus Kariyer</h4><ul>{kar}</ul></div>
-<div><h4>Paketler</h4><ul><li><a href="cv-hazirlama.html#paketler">CV Oluşturma · 250 ₺</a></li><li><a href="cv-hazirlama.html#paketler">CV Oluşturma + Başvuru Kiti · 650 ₺</a></li><li><a href="cv-hazirlama.html#paketler">Birebir Danışmanlık</a></li><li><a href="cv-analiz.html">Ücretsiz CV analizi</a></li><li><a href="cv-hazirlama-fiyatlari.html">CV hazırlama fiyatları</a></li></ul></div>
-<div><h4>Laurus Dijital</h4><ul>{ajs}</ul></div>'''
+<div class="fsec"><h4>CV Rehberleri</h4><ul>{gui}</ul></div>
+<div><h4>Paketler</h4><ul><li><a href="cv-hazirlama.html#paketler">CV Oluşturma · 250 ₺</a></li><li><a href="cv-hazirlama.html#paketler">CV Oluşturma + Başvuru Kiti · 650 ₺</a></li><li><a href="cv-hazirlama.html#paketler">Birebir Danışmanlık</a></li><li><a href="cv-hazirlama-fiyatlari.html">Tüm CV Fiyatları</a></li></ul></div>'''
     up = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
-    FB_AG = '<div class="fbrand"><a class="brand" href="index.html" aria-label="Laurus Dijital"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Laurus</b><small>DİJİTAL AJANS</small></span></a><p class="about">İstanbul merkezli dijital ajans. Web tasarım, mobil uygulama, sosyal medya yönetimi, Google Ads ve SEO; Türkiye geneline online hizmet.</p></div>'
-    FB_CV = '<div class="fbrand"><a class="brand" href="cv-hazirlama.html" aria-label="Laurus Kariyer"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Laurus</b><small>KARİYER</small></span></a><p class="about">ATS uyumlu CV, ön yazı ve kariyer danışmanlığı. Abonelik yok, kart bilgisi istemiyoruz. Laurus Kariyer, Laurus Dijital\'in kariyer markasıdır.</p></div>'
+    FB_AG = '<div class="fbrand"><a class="brand" href="index.html" aria-label="Laurus Dijital"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Laurus</b><small>DİJİTAL AJANS</small></span></a><p class="about">İstanbul merkezli dijital ajans. Web tasarım, mobil uygulama, sosyal medya yönetimi, Google Ads ve SEO; Türkiye geneline online hizmet.</p><p class="fcross"><a href="cv-hazirlama.html">Laurus Kariyer: CV Hazırlama</a></p></div>'
+    FB_CV = '<div class="fbrand"><a class="brand" href="cv-hazirlama.html" aria-label="Laurus Kariyer"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Laurus</b><small>KARİYER</small></span></a><p class="about">ATS uyumlu CV, ön yazı ve kariyer danışmanlığı. Önce taslağı görürsün, beğenirsen ödersin. Laurus Kariyer, Laurus Dijital\'in kariyer markasıdır.</p><p class="fcross"><a href="index.html">Laurus Dijital: Web Sitesi ve Sosyal Medya</a></p></div>'
     FL_AG = f'<div><h4>Hizmetler</h4><ul>{svc}</ul></div><div class="fsec"><h4>Sektörler</h4><ul>{sec}</ul></div><div><h4>Laurus</h4><ul>{lau}</ul></div>'
     return f'''<footer><div class="wrap">
 <div class="fgrid2">
@@ -186,12 +188,17 @@ def footer(active=""):
 import json, re
 def _strip(t): return re.sub(r"<[^>]+>","",t)
 PAGE_META = {}  # slug -> dict(crumb=..., service=(name, price, desc))
+def _offer(name, price, monthly=False, anchor="#fiyat", url=""):
+    o = {"@type":"Offer","name":name,"price":price,"priceCurrency":"TRY","url":url+anchor,"availability":"https://schema.org/InStock"}
+    if monthly:
+        o["priceSpecification"] = {"@type":"UnitPriceSpecification","price":price,"priceCurrency":"TRY","unitCode":"MON","unitText":"ay","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"MON"}}
+    return o
 def schemas(slug, url, title, desc):
     org = {"@type":["ProfessionalService","LocalBusiness"],"@id":BASE+"/#org","name":"Laurus Dijital","url":BASE,"logo":BASE+"/favicon.svg","image":BASE+"/og.png",
            "email":EMAIL,"telephone":PHONE_TEL,"priceRange":"₺₺","address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressRegion":"İstanbul","addressCountry":"TR"},
            "areaServed":[{"@type":"City","name":"İstanbul"},{"@type":"Country","name":"Türkiye"}],
            "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"}],
-           "knowsAbout":["web tasarım","web sitesi yapımı","kurumsal web sitesi","e-ticaret sitesi","sosyal medya yönetimi","Instagram hesap yönetimi","Google Ads","Meta reklamları","SEO","yerel SEO","Google İşletme Profili","mobil uygulama geliştirme","iOS uygulama","web uygulaması","yazılım geliştirme"],"description":"İstanbul merkezli dijital ajans: web tasarım, mobil uygulama, sosyal medya yönetimi, Google Ads ve SEO hizmetleri.","slogan":"İşletmeni internete taşıyoruz.","url":BASE,
+           "knowsAbout":["web tasarım","web sitesi yapımı","kurumsal web sitesi","e-ticaret sitesi","sosyal medya yönetimi","Instagram hesap yönetimi","Google Ads","Meta reklamları","SEO","yerel SEO","Google İşletme Profili","mobil uygulama geliştirme","iOS uygulama","web uygulaması","yazılım geliştirme"],"description":"İstanbul merkezli dijital ajans: web tasarım, mobil uygulama, sosyal medya yönetimi, Google Ads ve SEO hizmetleri.","slogan":"İşletmeni internete taşıyoruz.","url":BASE,"sameAs":["https://www.instagram.com/laurusdijital/"],
            "hasOfferCatalog":{"@type":"OfferCatalog","name":"Hizmetler","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":t,"url":BASE+"/"+h.replace(".html","")}} for h,_,t,_ in SERVICES]}}
     graph=[org,{"@type":"WebSite","@id":BASE+"/#site","url":BASE,"name":"Laurus Dijital","inLanguage":"tr-TR","publisher":{"@id":BASE+"/#org"}},
            {"@type":("AboutPage" if slug=="hakkimizda.html" else "WebPage"),"@id":url+"#page","url":url,"name":title,"description":desc,"inLanguage":"tr-TR","isPartOf":{"@id":BASE+"/#site"}}]
@@ -202,14 +209,17 @@ def schemas(slug, url, title, desc):
         n,price,d = m["service"]
         sv={"@type":"Service","name":n,"description":d,"provider":{"@id":BASE+"/#org"},"areaServed":"TR","url":url}
         if price: sv["offers"]={"@type":"Offer","price":price,"priceCurrency":"TRY","url":url+"#fiyat"}
+        if m.get("plans"): sv["offers"]=[_offer(*o, url=url) for o in m["plans"]]
         if m.get("offers"): sv["offers"]=[{"@type":"Offer","name":on,"price":op,"priceCurrency":"TRY","url":url+"#paketler","availability":"https://schema.org/InStock"} for on,op in m["offers"]]; sv["serviceType"]="CV hazırlama"
         graph.append(sv)
+    for (sn, sd, plans) in m.get("catalog", []):
+        graph.append({"@type":"Service","name":sn,"description":sd,"provider":{"@id":BASE+"/#org"},"areaServed":"TR","url":url,"offers":[_offer(*o, url=url) for o in plans]})
     if slug in globals().get("GMAP", {}):
         g = GMAP[slug]
-        graph.append({"@type":"Article","headline":g["h1"],"description":g["desc"],"inLanguage":"tr-TR","datePublished":GUIDE_DATE,"dateModified":GUIDE_DATE,
+        graph.append({"@type":"Article","headline":g["h1"],"description":g["desc"],"inLanguage":"tr-TR","datePublished":page_published(slug),"dateModified":page_date(slug),
                       "author":{"@id":BASE+"/#org"},"publisher":{"@id":BASE+"/#org"},"mainEntityOfPage":url,"image":BASE+"/img/"+g["photo"]+".webp","about":g["kw"]})
     if m.get("article"):
-        graph.append({"@type":"Article","headline":title.split(" | ")[0],"description":desc,"inLanguage":"tr-TR","datePublished":"2026-11-10","dateModified":"2026-11-10",
+        graph.append({"@type":"Article","headline":title.split(" | ")[0],"description":desc,"inLanguage":"tr-TR","datePublished":page_published(slug),"dateModified":page_date(slug),
                       "author":{"@id":BASE+"/#org"},"publisher":{"@id":BASE+"/#org"},"mainEntityOfPage":url,"image":BASE+"/og.png"})
     if FAQ_SINK:
         graph.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":_strip(q),"acceptedAnswer":{"@type":"Answer","text":_strip(a)}} for q,a in FAQ_SINK]})
@@ -219,7 +229,7 @@ def schemas(slug, url, title, desc):
 META_FIX = {
  "index.html": ("Laurus Dijital | Web Tasarım, Sosyal Medya ve SEO Ajansı","Web sitesi, mobil uygulama, Instagram yönetimi, Google reklamı ve SEO. İstanbul merkezli dijital ajans; açık fiyatlar, ilk site 7 günde yayında."),
  "mobil-uygulama.html": ("Mobil Uygulama Geliştirme · İstanbul | Laurus Dijital","iOS, Android ve web uygulaması geliştirme; üyelik, abonelik ve mağaza yayını dahil. oh same., Sorbi, Sekiz8, Çınar ve Nefes'i kendi ekibimiz geliştiriyor."),
- "calismalar.html": ("Çalışmalarımız: Web, Sosyal Medya, Uygulama | Laurus Dijital","Seven For Life, Feronya, Nil Pet Kuaför, Little Paws ve @astrodefnee işlerimiz; oh same., Sorbi, Sekiz8, Çınar ve Nefes uygulamalarımız."),
+ "calismalar.html": ("Çalışmalarımız: Web, Sosyal Medya, Uygulama | Laurus Dijital","Seven For Life, Feronya, Nil Pet Kuaför ve Little Paws için yaptığımız işler; oh same., Sorbi, Sekiz8, Çınar ve Nefes uygulamalarımız."),
  "rehber.html": ("Rehber: Web Sitesi, Sosyal Medya, Reklam, SEO | Laurus Dijital","Web sitesi yaptırmak, sosyal medya fiyatları, Google reklam bütçesi ve SEO hakkında 2026 rehberleri; açık fiyatlar ve kontrol listeleri."),
  "hakkimizda.html": ("Hakkımızda | Laurus Dijital, İstanbul Dijital Ajans","8 yılı aşkın yazılım ve dijital deneyimle web tasarım, mobil uygulama, sosyal medya, Google Ads ve SEO hizmeti veren İstanbul merkezli ajans."),
  "web-sitesi-yaptirmak.html": ("Web Sitesi Yaptırmak 2026: Fiyatlar ve Süreç | Laurus Dijital","Web sitesi yaptırmak ne kadar tutar, kaç günde biter? Site türlerine göre 2026 fiyat tablosu, gizli maliyetler ve teklif kontrol listesi."),
@@ -244,15 +254,87 @@ TITLE_FIX = {
  "sosyal-medya.html": "Sosyal Medya ve Instagram Hesap Yönetimi | Laurus Dijital",
  "reklam-yonetimi.html": "Google Ads ve Instagram Reklam Yönetimi | Laurus Dijital",
  "pet-kuafor-dijital-pazarlama.html": "Pet Kuaför için Web Sitesi ve Instagram | Laurus",
- "maas-beklentisi.html": "Maaş Beklentisi Ne Yazılmalı? Form ve Mülakat Cevabı | Laurus",
  "cv-ornekleri.html": "CV Örnekleri 2026: Mesleğe Göre Özgeçmiş Örnekleri | Laurus",
  "ingilizce-cv.html": "İngilizce CV Nasıl Yazılır? Örnek ve Başlıklar | Laurus",
  "on-yazi-ornegi.html": "Ön Yazı Örnekleri 2026: İş Başvurusu için Şablon | Laurus",
 }
+
+# ---- Sprint 1: one date source per page (sitemap lastmod, Article dates, visible "Güncelleme") ----
+SPRINT_DATE = "2026-12-12"
+# last real content change (title/description/main text) from git history; first publish date
+PAGE_DATES = {
+ "index.html":"2026-11-10","hizmetler.html":"2026-11-11","surec.html":"2026-11-02","iletisim.html":"2026-11-02",
+ "web-tasarim.html":"2026-11-02","sosyal-medya.html":"2026-11-11","reklam-yonetimi.html":"2026-11-11","google-isletme.html":"2026-11-02",
+ "mobil-uygulama.html":"2026-11-02","calismalar.html":"2026-11-02","fiyatlar.html":"2026-11-17","rehber.html":"2026-11-02","hakkimizda.html":"2026-11-10",
+ "web-sitesi-yaptirmak.html":"2026-11-02","sosyal-medya-yonetimi-fiyatlari.html":"2026-11-17","seo-hizmeti.html":"2026-11-02","google-reklam-yonetimi.html":"2026-11-17",
+ "kuafor-dijital-pazarlama.html":"2026-11-17","guzellik-salonu-dijital-pazarlama.html":"2026-11-02","pet-kuafor-dijital-pazarlama.html":"2026-11-11",
+ "kafe-restoran-dijital-pazarlama.html":"2026-11-02","klinik-dijital-pazarlama.html":"2026-11-02","avukat-dijital-pazarlama.html":"2026-11-02",
+ "emlak-dijital-pazarlama.html":"2026-11-02","butik-e-ticaret-dijital-pazarlama.html":"2026-11-02","otel-turizm-dijital-pazarlama.html":"2026-11-02",
+ "cv-hazirlama.html":"2026-11-17","cv-ornekleri.html":"2026-11-11","ats-uyumlu-cv.html":"2026-11-11","ingilizce-cv.html":"2026-11-11","on-yazi-ornegi.html":"2026-11-11",
+ "maas-beklentisi.html":"2026-11-17","cv-hazirlama-fiyatlari.html":"2026-11-11","cv-hakkimda-yazisi.html":"2026-11-17","yeni-mezun-cv.html":"2026-11-11",
+ "mulakatta-kendini-tanitma.html":"2026-11-11","is-basvuru-maili-ornegi.html":"2026-11-17","linkedin-profili.html":"2026-11-17","cv-nasil-hazirlanir.html":"2026-11-17",
+ "cv-analiz.html":"2026-11-11",
+}
+# changed in Sprint 1 (content team pages + pages whose title/meta/h1/offers changed here)
+for _s in ["cv-hazirlama.html","cv-hazirlama-fiyatlari.html","hakkimizda.html","is-basvuru-maili-ornegi.html","cv-hakkimda-yazisi.html","linkedin-profili.html","maas-beklentisi.html",
+           "ats-uyumlu-cv.html","fiyatlar.html","rehber.html","web-sitesi-yaptirmak.html","hizmetler.html","web-tasarim.html","sosyal-medya.html","reklam-yonetimi.html","google-isletme.html"]:
+    PAGE_DATES[_s] = SPRINT_DATE
+PAGE_PUBLISHED = {"cv-analiz.html":"2026-11-11","cv-nasil-hazirlanir.html":"2026-11-17","is-basvuru-maili-ornegi.html":"2026-11-17","linkedin-profili.html":"2026-11-17"}
+def page_published(slug):
+    if slug in PAGE_PUBLISHED: return PAGE_PUBLISHED[slug]
+    return "2026-11-10" if (slug.startswith(("cv-","ats-","ingilizce-","on-yazi","maas-","yeni-mezun","mulakatta","is-basvuru","linkedin")) ) else "2026-10-23"
+def page_date(slug): return PAGE_DATES.get(slug, "2026-10-23")
+TR_MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
+def tr_date(iso):
+    y,m,d = iso.split("-"); return f"{int(d)} {TR_MONTHS[int(m)-1]} {y}"
+
+# Cloudflare Web Analytics (cookieless). Leave empty to print nothing.
+CF_BEACON_TOKEN = ""
+def cf_beacon():
+    if not CF_BEACON_TOKEN: return ""
+    return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>\n"
+
+# ---- Sprint 1 (teknik): intro only on home + first visit of the session ----
+INTRO_CUTS = [("salon-fon","Web sitesi"),("kafe-latte","Sosyal medya"),("dis-klinik","Google reklamı"),("otel-havuz","Mobil uygulama"),("planlama","CV hazırlama"),("kadin-telefon","Kariyer danışmanlığı")]
+def _head_js(slug):
+    # intro: home page only, once per session (any first page view sets 'noin'); content reveal class 'rvon' only when JS + IO run
+    home = "true" if slug == "index.html" else "false"
+    return ('<script>try{if("scrollRestoration" in history)history.scrollRestoration="manual";var _n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];'
+            'if(_n&&_n.type==="reload"){if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);addEventListener("load",function(){window.scrollTo(0,0)})}}catch(e){}'
+            'document.documentElement.classList.add("js");'
+            'try{var _r=document.documentElement,_rm=matchMedia("(prefers-reduced-motion: reduce)").matches,_lv=sessionStorage.getItem("lnav"),_q=sessionStorage.getItem("noin");sessionStorage.removeItem("lnav");sessionStorage.setItem("noin","1");'
+            'if(!_rm&&"IntersectionObserver" in window)_r.classList.add("rvon");'
+            'var _bf=_n&&_n.type==="back_forward";if(_lv&&!_rm){_r.classList.add("pt-in");window.__pt=_lv}else if(' + home + '&&!_rm&&!_q&&!_bf){_r.classList.add("intro")}}catch(e){}</script>')
+def _intro_html(slug):
+    if slug != "index.html": return ""
+    cuts = "".join(f'<div class="cut" style="--i:{i}"><img data-src="img/{n}.webp" alt="" loading="lazy"><b>{t}</b></div>' for i,(n,t) in enumerate(INTRO_CUTS))
+    return ('<div id="intro"><div class="cur c1" aria-hidden="true"></div><div class="cur c2" aria-hidden="true"></div>\n'
+            '<div class="in-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="in-l" d="M13.8 8v21.2H29"/><path class="in-leaf" d="M20.5 21.5c.2-6.4 3.6-11 9.5-13 .4 6.3-3.1 11.2-9.5 13z"/></svg><span>Laurus</span></div>\n'
+            f'<div class="cuts" aria-hidden="true">{cuts}</div>\n'
+            '<div class="in-end" aria-hidden="true"><span>Ajans ve kariyer, tek çatı.</span><i></i></div>\n'
+            '<button type="button" class="in-skip" id="in-skip">Geç</button></div>\n'
+            # intro images load only when the intro actually plays
+            '<script>if(document.documentElement.classList.contains("intro"))[].forEach.call(document.querySelectorAll("#intro img[data-src]"),function(i){i.src=i.getAttribute("data-src")})</script>')
+
+TITLE_FIX.update({
+ # Sprint 1: every title <= 60 characters
+ "ats-uyumlu-cv.html": "ATS Uyumlu CV Nasıl Hazırlanır? 2026 Kontrol Listesi",
+ "fiyatlar.html": "Dijital Ajans Fiyatları 2026: Web Sitesi ve Sosyal Medya",
+ "rehber.html": "Rehber: Web Sitesi, Sosyal Medya, Reklam ve SEO | Laurus",
+ "web-sitesi-yaptirmak.html": "Web Sitesi Yaptırmak 2026: Fiyatlar ve Süreç | Laurus",
+})
+# Sprint 1: descriptions <= 155 characters (title kept from TITLE_FIX)
+DESC_FIX = {
+ "hizmetler.html": "Web sitesi, sosyal medya yönetimi, Google ve Meta reklamları, Google İşletme Profili, SEO ve mobil uygulama. Her hizmetin fiyatı ve örnek işleri.",
+ "web-tasarim.html": "Web sitesi yaptırmak isteyenlere telefonda hızlı açılan, Google'da bulunan siteler. Tek sayfa site 12.000 ₺, 7 günde yayında, alan adı senin adına.",
+}
 def layout(slug, title, desc, body, active=""):
     title, desc = META_FIX.get(slug, (title, desc))
     title = TITLE_FIX.get(slug, title)
+    desc = DESC_FIX.get(slug, desc)
     url = BASE + ("/" if slug == "index.html" else "/" + slug.replace(".html",""))
+    if slug in PAGE_DATES:
+        body = re.sub(r'(<p class="gmeta">Güncelleme: )[^·<]+?( ·)', lambda m: m.group(1) + tr_date(page_date(slug)) + m.group(2), body)
     sch = schemas(slug, url, title, desc); FAQ_SINK.clear()
     return f'''<!doctype html>
 <html lang="tr">
@@ -279,12 +361,8 @@ def layout(slug, title, desc, body, active=""):
 <script type="application/ld+json">{sch}</script>
 </head>
 <body class="pg-{slug.replace('.html','')}"{' data-wa="cv"' if active=='cv' else ''}>
-<script>try{{if("scrollRestoration" in history)history.scrollRestoration="manual";var _n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(_n&&_n.type==="reload"){{if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);addEventListener("load",function(){{window.scrollTo(0,0)}})}}}}catch(e){{}}document.documentElement.classList.add("js");try{{var _r=document.documentElement,_rm=matchMedia("(prefers-reduced-motion: reduce)").matches,_lv=sessionStorage.getItem("lnav"),_q=sessionStorage.getItem("noin");sessionStorage.removeItem("lnav");var _bf=_n&&_n.type==="back_forward";if(_lv&&!_rm){{_r.classList.add("pt-in");window.__pt=_lv}}else if(!_rm&&!_q&&!_bf){{_r.classList.add("intro")}}}}catch(e){{}}</script>
-<div id="intro"><div class="cur c1" aria-hidden="true"></div><div class="cur c2" aria-hidden="true"></div>
-<div class="in-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="in-l" d="M13.8 8v21.2H29"/><path class="in-leaf" d="M20.5 21.5c.2-6.4 3.6-11 9.5-13 .4 6.3-3.1 11.2-9.5 13z"/></svg><span>Laurus</span></div>
-<div class="cuts" aria-hidden="true"><div class="cut" style="--i:0"><img src="img/salon-fon.webp" alt=""><b>Web sitesi</b></div><div class="cut" style="--i:1"><img src="img/kafe-latte.webp" alt=""><b>Sosyal medya</b></div><div class="cut" style="--i:2"><img src="img/dis-klinik.webp" alt=""><b>Google reklamı</b></div><div class="cut" style="--i:3"><img src="img/otel-havuz.webp" alt=""><b>Mobil uygulama</b></div><div class="cut" style="--i:4"><img src="img/planlama.webp" alt=""><b>CV hazırlama</b></div><div class="cut" style="--i:5"><img src="img/kadin-telefon.webp" alt=""><b>Kariyer danışmanlığı</b></div></div>
-<div class="in-end" aria-hidden="true"><span>Ajans ve kariyer, tek çatı.</span><i></i></div>
-<button type="button" class="in-skip" id="in-skip">Geç</button></div>
+{_head_js(slug)}
+{_intro_html(slug)}
 <div id="pt" aria-hidden="true"><div class="pt-p"></div><div class="pt-c"><svg viewBox="0 0 40 40"><use href="#logo"/></svg><span class="pt-t">Laurus</span><i></i></div></div>
 {SYMBOLS}
 {header(active, slug)}
@@ -293,7 +371,7 @@ def layout(slug, title, desc, body, active=""):
 </main>
 {footer(active)}
 <script src="assets/site.js"></script>
-</body>
+{cf_beacon()}</body>
 </html>
 '''
 
@@ -815,7 +893,7 @@ def page_index():
 </div></section>
 
 <section id="calismalar" class="works3" aria-labelledby="h-works">
-<div class="w3-pin"><div class="wrap w3-head" data-rv><div><span class="eyebrow">Çalışmalarımız</span><h2 id="h-works">Yaptığımız işler.</h2></div><p>Müşterilerimiz için yaptığımız gerçek işler: Seven For Life, Feronya, Nil Pet Kuaför, Little Paws ve @astrodefnee. <a class="link" href="calismalar.html">Hepsini incele</a></p></div>
+<div class="w3-pin"><div class="wrap w3-head" data-rv><div><span class="eyebrow">Çalışmalarımız</span><h2 id="h-works">Yaptığımız işler.</h2></div><p>Müşterilerimiz için yaptığımız gerçek işler: Seven For Life, Feronya, Nil Pet Kuaför ve Little Paws; bir de kendi hesabımız @astrodefnee. <a class="link" href="calismalar.html">Hepsini incele</a></p></div>
 <div class="w3-track snap" data-hscroll>{slides}</div>
 <div class="wrap w3-prog" aria-hidden="true"><i data-hprog></i></div></div>
 </section>
@@ -870,7 +948,7 @@ def service_page(slug, crumb, h1, lead, photo, photo_alt, plain_q, plain_a, does
 
 def page_web():
     visual = f'<div class="bcase-vis bg-feronya">{w_stage(WMAP["feronya"], "in-case")}</div><p class="knote" style="margin-top:12px">Feronya Restaurant: web sitesi, menü ve iletişim sayfaları.</p>'
-    body = service_page("web-tasarim.html","Web tasarım","İşletmen için telefonda hızlı açılan, randevu getiren bir site.",
+    body = service_page("web-tasarim.html","Web tasarım","Web tasarım: telefonda hızlı açılan, randevu getiren bir site.",
       "Müşterilerinin çoğu seni telefondan arıyor. Biz de siteyi önce telefona göre kuruyoruz: açılır açılmaz ne yaptığın, nerede olduğun ve nasıl randevu alınacağı belli.",
       "tasarim-laptop","Masada açık dizüstü bilgisayarda web sitesi tasarımı",
       "Instagram'ım var, siteye neden ihtiyacım olsun?",
@@ -894,7 +972,7 @@ def page_web():
 
 def page_social():
     visual = f'<div class="bcase-vis bg-astro">{w_stage(WMAP["astro"], "in-case")}</div><p class="knote" style="margin-top:12px">@astrodefnee: içerik planı, tasarım ve hesap yönetimi.</p>'
-    body = service_page("sosyal-medya.html","Sosyal medya ve içerik","Instagram'ın düzenli, canlı ve randevu getiren bir vitrin olsun.",
+    body = service_page("sosyal-medya.html","Sosyal medya ve içerik","Sosyal medya yönetimi: Instagram'ın düzenli, canlı ve randevu getiren bir vitrin olsun.",
       "İçerik planını biz hazırlarız, tasarlar, paylaşır ve mesajlara yanıt veririz. Sen işine bakarsın; hesabın hiçbir hafta boş kalmaz.",
       "cekim","Telefonla bir mekânı çeken kişinin elleri",
       "Ben zaten paylaşım yapıyorum, fark ne olacak?",
@@ -918,7 +996,7 @@ def page_social():
 
 def page_ads():
     visual = f'<div class="bcase-vis bg-otel">{w_stage(WMAP["otel"], "in-case")}</div><p class="knote" style="margin-top:12px">Seven For Life Thermal Hotel: Google reklamları ve SEO.</p>'
-    body = service_page("reklam-yonetimi.html","Google ve Meta reklamları","Seni arayan kişinin karşısına, semtindeki doğru insana çık.",
+    body = service_page("reklam-yonetimi.html","Google ve Meta reklamları","Reklam yönetimi: seni arayanın karşısına, semtindeki doğru insana çık.",
       "Google'da hizmetini arayanlara ve Instagram'da çevrendeki kişilere görünen reklamlar kurarız. Bütçe senin kartından gider, her kuruşu görürsün.",
       "google-arama","Telefonda Google arama ekranı",
       "Reklama para harcamak mantıklı mı?",
@@ -942,7 +1020,7 @@ def page_ads():
 
 def page_gbp():
     visual = f'<div class="bcase-vis bg-nil">{w_stage(WMAP["nil"], "in-case")}</div><p class="knote" style="margin-top:12px">Nil Pet Kuaför: web sitesinin tamamı ve Instagram yönetimi.</p>'
-    body = service_page("google-isletme.html","Google İşletme ve yerel SEO","Google Haritalar'da seni arayan ilk bakışta güvensin.",
+    body = service_page("google-isletme.html","Google İşletme ve yerel SEO","Yerel SEO ve Google profili: seni arayan ilk bakışta güvensin.",
       "Google İşletme Profili, müşterinin seni haritada bulduğu kartvizittir. Fotoğrafları, saatleri, hizmetleri ve yorumları düzenler, semtindeki aramalarda öne çıkarırız.",
       "harita","Telefonda Google Haritalar ve yakındaki işletmeler",
       "Google İşletme Profili nedir?",
@@ -969,13 +1047,13 @@ def page_cases():
 <section class="phero" aria-labelledby="h-page" style="padding-bottom:40px"><div class="wrap" style="grid-template-columns:1fr">
 <div><nav class="crumbs" aria-label="Konum"><a href="index.html">Ana sayfa</a> / Çalışmalar</nav>
 <h1 id="h-page">Ne yaptığımızı gör.</h1>
-<p class="lead">Müşterilerimiz için yaptığımız işler (Seven For Life, Feronya, Nil Pet Kuaför, Little Paws Pet Shop, @astrodefnee) ve kendi geliştirdiğimiz uygulamalar (oh same., Sorbi, Sekiz8, Çınar, Nefes).</p>
+<p class="lead">Müşterilerimiz için yaptığımız işler (Seven For Life, Feronya, Nil Pet Kuaför, Little Paws Pet Shop), kendi hesabımız @astrodefnee ve kendi geliştirdiğimiz uygulamalar (oh same., Sorbi, Sekiz8, Çınar, Nefes).</p>
 </div>
 </div></section>
 <section class="ksec" aria-label="Çalışmalar" style="padding-top:24px"><div class="wrap">{T}</div></section>
 {contact()}
 '''
-    return ("Çalışmalarımız: Web Sitesi, Sosyal Medya, Reklam ve Uygulama | Laurus Dijital","Seven For Life Thermal Hotel, Feronya Restaurant, Nil Pet Kuaför, Little Paws Pet Shop ve @astrodefnee için web sitesi, logo, Instagram, reklam ve SEO işleri; oh same., Sorbi, Sekiz8, Çınar ve Nefes uygulamalarımız.", body)
+    return ("Çalışmalarımız: Web Sitesi, Sosyal Medya, Reklam ve Uygulama | Laurus Dijital","Seven For Life Thermal Hotel, Feronya Restaurant, Nil Pet Kuaför ve Little Paws Pet Shop için web sitesi, logo, Instagram, reklam ve SEO işleri; oh same., Sorbi, Sekiz8, Çınar ve Nefes uygulamalarımız.", body)
 
 def page_prices():
     rows = [
@@ -1230,7 +1308,7 @@ def guide_page(g):
 <section class="phero ghero" aria-labelledby="h-page"><div class="wrap">
 <div><nav class="crumbs" aria-label="Konum"><a href="index.html">Ana sayfa</a> / <a href="rehber.html">Rehber</a> / {g["kw"].capitalize().replace("Seo","SEO")}</nav>
 <h1 id="h-page">{g["h1"]}</h1><p class="lead">{g["lead"]}</p>
-<p class="gmeta">Güncelleme: 23 Ekim 2026 · Okuma: {g["read"]} · Laurus Dijital</p></div>
+<p class="gmeta">Güncelleme: {tr_date(page_date(g["slug"]))} · Okuma: {g["read"]} · Laurus Dijital</p></div>
 <div class="ph">{img(g["photo"], g["h1"], eager=True)}</div>
 </div></section>
 <section class="light gbody"><div class="wrap ggrid">
@@ -1321,14 +1399,18 @@ for _g in GUIDES:
 for _sec in SECTORS:
     PAGES[_sec["slug"]] = ((lambda sec=_sec: sector_page(sec)), "")
 
+# price lists shown on the pages (name, price TRY, monthly?, anchor)
+WEB_PLANS = [("Tek sayfa site (Vitrin paketi)","12000",False,"#fiyat"),("Kurumsal site","22000",False,"#fiyat"),("Satış sitesi","35000",False,"#fiyat"),("Site bakımı","1500",True,"#fiyat")]
+SOC_PLANS = [("Başlangıç","12000",True,"#fiyat"),("Büyüme","20000",True,"#fiyat"),("Reklam eklentisi","7500",True,"#fiyat")]
+ADS_PLANS = [("Reklam yönetimi","9000",True,"#fiyat"),("Sosyal medya paketiyle birlikte reklam yönetimi","7500",True,"#fiyat")]
 PAGE_META.update({
-  "web-tasarim.html": dict(crumb=[("Web tasarım","/web-tasarim")], service=("Web tasarım","12000","Telefonda hızlı açılan, WhatsApp'tan randevu getiren web siteleri.")),
-  "sosyal-medya.html": dict(crumb=[("Sosyal medya ve içerik","/sosyal-medya")], service=("Sosyal medya yönetimi","12000","Instagram ve TikTok yönetimi, aylık içerik planı ve Reels.")),
-  "reklam-yonetimi.html": dict(crumb=[("Google ve Meta reklamları","/reklam-yonetimi")], service=("Google Ads ve Meta reklam yönetimi","9000","Google arama, harita ve Instagram reklamları.")),
+  "web-tasarim.html": dict(crumb=[("Web tasarım","/web-tasarim")], service=("Web tasarım","12000","Telefonda hızlı açılan, WhatsApp'tan randevu getiren web siteleri."), plans=WEB_PLANS),
+  "sosyal-medya.html": dict(crumb=[("Sosyal medya ve içerik","/sosyal-medya")], service=("Sosyal medya yönetimi","12000","Instagram ve TikTok yönetimi, aylık içerik planı ve Reels."), plans=SOC_PLANS),
+  "reklam-yonetimi.html": dict(crumb=[("Google ve Meta reklamları","/reklam-yonetimi")], service=("Google Ads ve Meta reklam yönetimi","9000","Google arama, harita ve Instagram reklamları."), plans=ADS_PLANS),
   "google-isletme.html": dict(crumb=[("Google İşletme ve yerel SEO","/google-isletme")], service=("Google İşletme Profili ve yerel SEO",None,"Google Haritalar profil kurulumu, fotoğraflar ve yorum akışı.")),
   "mobil-uygulama.html": dict(crumb=[("Mobil uygulama","/mobil-uygulama")], service=("Mobil uygulama ve web uygulaması geliştirme",None,"iOS, Android ve web uygulaması geliştirme; üyelik, abonelik ve mağaza yayını.")),
   "calismalar.html": dict(crumb=[("Çalışmalar","/calismalar")]),
-  "fiyatlar.html": dict(crumb=[("Fiyatlar","/fiyatlar")]),
+  "fiyatlar.html": dict(crumb=[("Fiyatlar","/fiyatlar")], catalog=[("Web tasarım","Tek sayfa, kurumsal ve satış sitesi; site bakımı.",[(n,p,mo,"#f-web") for n,p,mo,_ in WEB_PLANS]),("Sosyal medya yönetimi","Instagram ve TikTok yönetimi, içerik planı, Reels ve mesaj yönetimi.",[(n,p,mo,"#f-sosyal") for n,p,mo,_ in SOC_PLANS]),("Google Ads ve Meta reklam yönetimi","Google arama, harita ve Instagram reklamları; bütçe müşterinin kartından.",[(n,p,mo,"#f-reklam") for n,p,mo,_ in ADS_PLANS])]),
 })
 PAGE_META["rehber.html"] = dict(crumb=[("Rehber","/rehber")])
 PAGE_META["hizmetler.html"] = dict(crumb=[("Hizmetler","/hizmetler")])
@@ -1355,7 +1437,7 @@ def build():
         title, desc, body = fn()
         body = v20_post(slug, body)
         open(os.path.join(OUT,slug),"w").write(title_case_html(layout(slug,title,desc,body,active)))
-    urls = "".join(f"<url><loc>{BASE}{'/' if s=='index.html' else '/'+s.replace('.html','')}</loc><lastmod>{GUIDE_DATE}</lastmod><changefreq>{'weekly' if s=='index.html' else 'monthly'}</changefreq><priority>{'1.0' if s=='index.html' else ('0.9' if s in GMAP or s in ('web-tasarim.html','sosyal-medya.html','mobil-uygulama.html') else '0.7')}</priority></url>" for s in PAGES)
+    urls = "".join(f"<url><loc>{BASE}{'/' if s=='index.html' else '/'+s.replace('.html','')}</loc><lastmod>{page_date(s)}</lastmod></url>" for s in PAGES)
     open(os.path.join(OUT,"sitemap.xml"),"w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     PREV = os.path.join(os.path.dirname(SRC),"site-preview")
     # 404 page
@@ -1368,6 +1450,8 @@ def build():
     for f in glob.glob(os.path.join(OUT,"*.html")):
         t = open(f).read()
         t = t.replace('href="index.html#','href="/#').replace('href="index.html"','href="/"')
+        # word-split headings: keep a real space at line breaks (mobile hides <br>, words must not merge)
+        t = t.replace('<br><span class="w">', ' <br><span class="w">')
         t = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'href="/{m.group(1)}{m.group(2) or ""}"', t)
         t = t.replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('src="img/','src="/img/').replace('href="favicon.svg"','href="/favicon.svg"').replace('href="fonts/','href="/fonts/')
         open(f,"w").write(t)

@@ -24,3 +24,8 @@ Aynı ders ikinci kez yazılıyorsa satır eklenmez; skill'in "Kalıcı kurallar
 - `.ggrid` kart animasyonu grubundaydı; 2000 px'lik makale döndürülmüş kart sayılınca tarayıcı onu ekranın çok altında sanıp göstermiyordu. Uzun içerik kutuları kart animasyonuna sokulmaz.
 - Tam sayfa görüntüsü yetmez: her şablonda masaüstünde 1000 px aşağı kaydırıp ekran görüntüsü alınır. `getBoundingClientRect` dönüşümden etkilenir; yer kontrolü `offsetTop` ile yapılır.
 - SEO işine başlamadan önce Search Console'daki tüm sorgular sıra sütunuyla okunur; ilk 10 satır yanıltır.
+
+## 12 Aralık 2026 — Sprint 1 teknik SEO
+- Kaydırınca beliren bölümler uzun pencerede (Googlebot) açılmıyordu: 92vh kahraman alanı içeriği görünür alanın dışında tutuyordu. Gizleme artık yalnız `rvon` sınıfıyla, uzun pencerede hepsi açılır; yeni animasyon eklerken JS kapalı ve 12000 px yüksek pencerede test et.
+- Açılış perdesi her sayfada, her girişte oynuyordu ve 6 görseli her sayfaya indiriyordu ("noin" hiç yazılmıyordu). Perde yalnız ana sayfada ve oturumun ilk sayfasında; görseller ancak perde oynarsa yüklenir.
+- Tarihler tek kaynaktan (build.py PAGE_DATES): sitemap, Article ve ekrandaki "Güncelleme" aynı değeri okur; sayfa değişince yalnız bu harita güncellenir.
