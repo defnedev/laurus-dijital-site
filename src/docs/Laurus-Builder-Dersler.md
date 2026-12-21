@@ -29,3 +29,7 @@ Aynı ders ikinci kez yazılıyorsa satır eklenmez; skill'in "Kalıcı kurallar
 - WhatsApp'a gelen 3-4 kişi ödeme şeklini (şahıs IBAN'ı, faturasız, önden) öğrenince kayboldu. Ödeme modeli ve alıcı adı sitede açıkça yazılır; CV'de de "önce taslak, beğenirsen öde" uygulanır.
 - build.py'ye dokunmadan ajans sayfalarındaki metin düzeltmeleri v20.py içindeki `sprint1_post` ile yapılır; footer ve meta açıklamaları build.py'de kalır, oraya teknik ekip dokunur.
 - Ekran görüntüsünde `scrollIntoView` işe yaramadı; konum `offsetTop` toplamı ile hesaplanıp `scrollTo` kullanılır.
+## 12 Aralık 2026 — Sprint 1 teknik SEO
+- Kaydırınca beliren bölümler uzun pencerede (Googlebot) açılmıyordu: 92vh kahraman alanı içeriği görünür alanın dışında tutuyordu. Gizleme artık yalnız `rvon` sınıfıyla, uzun pencerede hepsi açılır; yeni animasyon eklerken JS kapalı ve 12000 px yüksek pencerede test et.
+- Açılış perdesi her sayfada, her girişte oynuyordu ve 6 görseli her sayfaya indiriyordu ("noin" hiç yazılmıyordu). Perde yalnız ana sayfada ve oturumun ilk sayfasında; görseller ancak perde oynarsa yüklenir.
+- Tarihler tek kaynaktan (build.py PAGE_DATES): sitemap, Article ve ekrandaki "Güncelleme" aynı değeri okur; sayfa değişince yalnız bu harita güncellenir.

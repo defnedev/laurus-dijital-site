@@ -1,6 +1,9 @@
 // Laurus Dijital — shared behaviour
 const WA_NUMBER = "905434309702";
-const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+// every WhatsApp message carries the page it was sent from: "... (sayfa: /web-tasarim)"
+const WA_SRC = " (sayfa: " + (location.pathname || "/") + ")";
+const waTag = t => (t || "").indexOf("(sayfa:") >= 0 ? t : (t || "") + WA_SRC;
+const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waTag(t))}`;
 const DEFAULT_MSG = "Merhaba, Laurus Dijital'in sitesinden yazıyorum. İşletmem için bilgi almak istiyorum.";
 
 const CV_MSG = "Merhaba, sitenizin CV bölümünden yazıyorum. CV hazırlatmak istiyorum.";
@@ -10,6 +13,12 @@ document.querySelectorAll(".js-wa").forEach(a => {
   if (!t) { try { t = new URL(a.href).searchParams.get("text"); } catch (e) {} }
   a.href = wa(t || PAGE_MSG); a.target = "_blank"; a.rel = "noopener";
 });
+// wa.me links added later (CV analysis result, etc.): tag them at click time
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (!a) return;
+  try { const u = new URL(a.href), t = u.searchParams.get("text"); if (t && t.indexOf("(sayfa:") >= 0) return;
+    a.href = `https://wa.me${u.pathname}?text=${encodeURIComponent(waTag(t || PAGE_MSG))}`; } catch (_) {}
+}, true);
 
 // mobile menu
 const burger = document.getElementById("burger"), menu = document.getElementById("menu");
@@ -363,3 +372,12 @@ sizeWorks(); onScroll();
 })();
 // v30: CV analyzer (loads only on the page that has it)
 (function(){ if(!document.getElementById('cvscan')) return; import('/assets/cvscan.js?v=__CVSV__').catch(function(){ var e=document.querySelector('.cva-err'); if(e){ e.hidden=false; e.textContent='Analiz aracı yüklenemedi. Sayfayı yenileyip tekrar dene.'; } }); })();
+
+/* sprint1: content never stays hidden for tall viewports (search engine renderers) or if reveal stalls */
+(function(){
+  var R = document.documentElement;
+  function all(){ [].forEach.call(document.querySelectorAll("[data-rv]:not(.in)"), function(e){ e.classList.add("in"); }); }
+  function chk(){ if (innerHeight > 1600) all(); }
+  if (!R.classList.contains("rvon")) { all(); return; }
+  chk(); addEventListener("resize", chk);
+})();
