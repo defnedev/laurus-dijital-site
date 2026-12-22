@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /cdn-cgi/
-Sitemap: https://laurusdijital.com/sitemap.xml
+Disallow: /
