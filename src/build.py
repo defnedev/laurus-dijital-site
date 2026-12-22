@@ -1454,6 +1454,8 @@ def build():
         t = t.replace('<br><span class="w">', ' <br><span class="w">')
         t = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'href="/{m.group(1)}{m.group(2) or ""}"', t)
         t = t.replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('src="img/','src="/img/').replace('href="favicon.svg"','href="/favicon.svg"').replace('href="fonts/','href="/fonts/')
+        # "₺" lira okunur: "₺'den" yerine "₺ ile başlar"
+        t = re.sub(r"₺(?:'|&#x27;)den (başla\w*)", r"₺ ile \1", t); t = re.sub(r"₺(?:'|&#x27;)den\b", "₺ ile başlar", t)
         # TDK: "dâhil", "hâle getirmek"
         t = re.sub(r"\b([Dd])ahil", r"\1âhil", t); t = re.sub(r"\bhale (?=gel|get)", "hâle ", t); t = t.replace("DAHİL", "DÂHİL").replace('"#dâhil"','"#dahil"').replace('id="dâhil"','id="dahil"')
         open(f,"w").write(t)

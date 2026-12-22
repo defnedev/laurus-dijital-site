@@ -144,7 +144,7 @@ def page_cv():
 {cv_cta()}
 '''
     return ("CV Hazırlama Hizmeti: ATS Uyumlu Profesyonel CV | Laurus",
-            "Profesyonel CV hazırlama hizmeti: ATS uyumlu Türkçe ve İngilizce özgeçmiş, ön yazı ve kariyer danışmanlığı. 250 ₺'den, ücretsiz CV taraması, abonelik yok.", body)
+            "Profesyonel CV hazırlama hizmeti: ATS uyumlu Türkçe ve İngilizce özgeçmiş, ön yazı ve kariyer danışmanlığı. 250 ₺ ile başlar, CV taraması ücretsiz.", body)
 
 # ---------- SEO rehberleri ----------
 def _ul(items): return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
