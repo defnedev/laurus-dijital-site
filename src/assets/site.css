@@ -1519,7 +1519,7 @@ footer{padding:80px 0 28px}
 .fgrid2 .flinks{grid-template-columns:1fr 1.6fr 1.1fr;gap:40px;padding:0;border:0}
 .fgrid2 .fsec ul{grid-template-columns:1fr 1fr;column-gap:28px}
 .fgrid2 .flinks a{white-space:nowrap}
-@media (max-width:1100px){.fgrid2{grid-template-columns:1fr;gap:40px}}
+@media (max-width:1180px){.fgrid2{grid-template-columns:1fr;gap:40px}}
 @media (max-width:760px){
   .fgrid2 .flinks{grid-template-columns:1fr 1fr;gap:32px 18px}
   .fgrid2 .fsec{grid-column:1/-1;order:3}
@@ -2138,7 +2138,7 @@ select{appearance:none;-webkit-appearance:none;min-height:50px;padding-right:44p
 @media (min-width:901px) and (max-width:1000px){header.nav .brand svg.lgk2{height:44px}.scrolled header.nav .brand svg.lgk2{height:40px}}
 @media (max-width:400px){header.nav .brand svg.lgk,.scrolled header.nav .brand svg.lgk{display:none}header.nav .brand svg.lgk2,.scrolled header.nav .brand svg.lgk2,header.nav:has(.menu.open) .brand svg.lgk2{display:block;width:auto;height:46px}.burger{flex:none}}
 @media (min-width:1241px){.nav-k .menu > a:not(.btn){padding-left:11px;padding-right:11px}}
-.fgrid2 .fbrand .brand svg.lg{height:42px}.fgrid2 .fbrand .brand svg.lgk{height:36px}
+.fgrid2 .fbrand .brand svg.lg{height:42px}.fgrid2 .fbrand .brand svg.lgk{height:34px}
 #pt .pt-c svg.ls{width:auto;height:58px;color:#F4EFD9}
 #pt .pt-c svg.ll{display:none;width:min(560px,68vw);height:auto;color:#F4EFD9}#pt.ptl .pt-c svg.ll{display:block}#pt.ptl .pt-c svg.ls,#pt.ptl .pt-t{display:none}
 #pt.ptl .pt-c i{display:none}
