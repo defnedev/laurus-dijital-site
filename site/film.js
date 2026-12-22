@@ -54,7 +54,7 @@ function sektorYaz(){
   $$('[data-sek]').forEach(i=>{i.decoding='sync';i.src=`img/${s.g[i.dataset.sek]}.webp`});
   $$('[data-sekmetin]').forEach(e=>e.textContent=s[e.dataset.sekmetin]);
   const v=$('#sitevid'); v.classList.remove('var'); v.oncanplay=()=>v.classList.add('var');
-  if(s.v&&!AZ){v.src=`clips/${s.v}${DIK.matches?'-m':''}.mp4`;if(v._g)v.play().catch(()=>{})}else if(v.src){v.oncanplay=null;v.pause();v.removeAttribute('src');v.load()}
+  if(s.v&&!AZ){v.src=`clips/${s.v}${DIK.matches?'-m':''}.mp4`;if(oynayan===v)v.play().catch(()=>{})}else if(v.src){v.oncanplay=null;v.pause();v.removeAttribute('src');v.load()}
   $('#izgara').innerHTML=[0,'y0',1,2,0,'y1'].map((x,i)=>typeof x==='number'?`<div style="--i:${i}"><img src="img/${s.g[x]}.webp" alt="" style="object-position:${i===4?'80% 85%':'50% 50%'}"></div>`:`<div class="y" style="--i:${i}">${s.y[+x[1]]}</div>`).join('');
 }
 let yazT;
@@ -174,14 +174,16 @@ function kare(an){
     const Z=[[-1,-.9,.27,.31],[.42,.47,.6,.64],[.75,.8,2,3]];
     ucF.forEach((f,i)=>{yz(f,'transform',`translate3d(${c[i].toFixed(3)}%,0,0)`);yz(ucV[i],'transform',`translate3d(${(-c[i]).toFixed(3)}%,0,0)`);
       const[g1,g2,c1,c2]=Z[i],o=Math.min(ara(U,g1,g2),1-ara(U,c1,c2)),b=f.lastElementChild;yz(b,'opacity',o.toFixed(3));yz(b,'transform',`translate3d(0,${((1-ara(U,g1,g2))*26).toFixed(1)}px,0)`);
-      const ac=c[i]<100&&(i===2||c[i+1]>0)&&y+VH>O.uclu.t&&y<O.uclu.t+O.uclu.h; oynat(ucV[i],ac)});
-  } else ucV.forEach(v=>oynat(v,false));
+    }); ucAcik=c[2]<50?2:c[1]<50?1:0;
+  }
   if(VW>860){if(gorunur(O.gos,y)){G=yak(G,oran(O.gos,y));yz(serit,'transform',`translate3d(${(-G*O.serit).toFixed(2)}px,0,0)`)}}else yz(serit,'transform','none');
   if(gorunur(O.jen,y)){
     J=yak(J,oran(O.jen,y)); yz(akan,'transform',`translate3d(0,${(-ara(J,0,.74)*(VH+O.akan)).toFixed(2)}px,0)`);
     const f=yum(ara(J,.74,.88)); yz(fin,'opacity',ara(J,.8,.89).toFixed(3)); yz(fin,'visibility',J>.79?'visible':'hidden'); yz(jKo,'opacity',(.88*(1-f)).toFixed(3));
     yz(jU,'transform',`translate3d(0,${(-100+8*f).toFixed(3)}%,0)`); yz(jA,'transform',`translate3d(0,${(100-(VW<860?32:27)*f).toFixed(3)}%,0)`); yz(sonKat,'transform',`scale(${(1.14-.14*yum(ara(J,.3,1))).toFixed(5)})`);
   }
+  // aynı anda yalnız TEK video oynar: ekranın ortasındaki bölümünki
+  { const m=y+VH*.5, ic=o=>m>=o.t&&m<o.t+o.h, id=otoP?'':(bolumler.find(ic)||{}).id; tekOynat(id==='sabah'&&ic(O.uclu)?ucV[ucAcik]:id==='sahneler'&&acikAdim===0?$siteV:id==='gosterim'&&(VW<=860||G>.62)?$cinar:id==='kariyer'?$kariyer:null) }
   // üst çubuk
   if(Math.abs(y-sonY)>6){ust.classList.toggle('gizli',y>sonY&&y>VH*.5&&!otoP);sonY=y}
   ust.classList.toggle('sinema',!!(otoP||kartT));
@@ -190,7 +192,8 @@ function kare(an){
   sesAyar(dt); requestAnimationFrame(kare);
 }
 function klipYukle(v){if(v._y)return;v._y=1;v.poster=`clips/${v.dataset.klip}.webp`;v.src=`clips/${v.dataset.klip+(DIK.matches&&!('tek' in v.dataset)?'-m':'')}.mp4`;v.load()}
-function oynat(v,ac){if(ac===!!v._o)return;v._o=ac;if(ac&&!AZ){klipYukle(v);v.play().catch(()=>{})}else v.pause()}
+const $siteV=$('#sitevid'),$cinar=$('[data-klip=cinar]'),$kariyer=$('[data-klip=kariyer]'); let ucAcik=0,oynayan=null;
+function tekOynat(v){if(v===oynayan)return;if(oynayan)oynayan.pause();oynayan=v;if(v&&!AZ){if(v!==$siteV)klipYukle(v);if(v.src)v.play().catch(()=>{})}}
 const adimlar=$$('#adimlar li'),katlar=$$('#ekran .kat'); let acikAdim=-1;
 function adimAc(i){if(i===acikAdim)return;acikAdim=i;adimlar.forEach((l,n)=>{l.classList.toggle('acik',n===i);l.classList.toggle('gecti',n<i)});katlar.forEach((l,n)=>l.classList.toggle('acik',n===i));if(i===1)yazmaBasla()}
 adimAc(0);
@@ -200,9 +203,7 @@ serit.addEventListener('focusin',e=>{if(innerWidth<=860)return;const a=e.target.
 
 /* klipler: iki ekran önceden indir, yalnız ekrandayken oynat */
 const yk=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){klipYukle(e.target);yk.unobserve(e.target)}}),{rootMargin:'200% 0px'});
-const oy=new IntersectionObserver(l=>l.forEach(e=>oynat(e.target,e.isIntersecting)));
-ONCE.forEach(v=>{yk.observe(v); if(!v.closest('.uclu'))oy.observe(v)});
-{const v=$('#sitevid');new IntersectionObserver(([e])=>{v._g=e.isIntersecting;if(v.src&&!AZ)v._g?v.play().catch(()=>{}):v.pause()}).observe($('#ekran'))}
+ONCE.forEach(v=>yk.observe(v));
 
 /* film inince, boş anlarda aşağıdaki her şeyi sırayla ısıt: görsel çözülür, video kod çözücüsü açılır; kaydırırken iş kalmaz */
 let isindi=false;
@@ -211,7 +212,7 @@ async function isit(){
   for(const u of new Set(Object.values(SEK).flatMap(k=>k.g))){await bos();const i=new Image();i.src=`img/${u}.webp`;(isit.k||(isit.k=[])).push(i);await i.decode().catch(()=>{})}
   for(const i of $$('main img')){i.loading='eager';await bos();await i.decode().catch(()=>{})}
   if(AZ)return;
-  for(const v of ONCE){ await bos(); klipYukle(v); if(masa&&!v._o){ await new Promise(r=>{v.readyState>2?r():(v.addEventListener('canplay',r,{once:true}),setTimeout(r,4000))}); if(!v._o){await v.play().catch(()=>{}); await new Promise(r=>setTimeout(r,120)); if(!v._o)v.pause()} } }
+  for(const v of ONCE){ await bos(); klipYukle(v); if(masa&&v!==oynayan){ await new Promise(r=>{v.readyState>2?r():(v.addEventListener('canplay',r,{once:true}),setTimeout(r,4000))}); if(v!==oynayan){await v.play().catch(()=>{}); await new Promise(r=>setTimeout(r,120)); if(v!==oynayan)v.pause()} } }
 }
 /* ---------- filmi başlat ---------- */
 let otoP=null,kartT=0,oncekiP=0;
