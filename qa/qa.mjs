@@ -11,7 +11,7 @@ for (const [vw,vh,tag,mob] of [[390,844,'m',true],[1440,900,'d',false]]){
   p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')errs.push('console:'+m.text().slice(0,120))});
   p.on('response',r=>{if(r.status()>=400)fails.push(r.status()+' '+r.url())}); p.on('requestfailed',r=>{const ft=(r.failure()||{}).errorText||''; if(/ABORTED/.test(ft)&&/\.(webm|mp4)(\?|$)/.test(r.url())) return; fails.push('fail '+r.url()+' '+ft)});
   await p.addInitScript(()=>{try{sessionStorage.setItem('li','1');sessionStorage.setItem('noin','1')}catch(e){}});
-  const res=await p.goto(u,{waitUntil:'networkidle',timeout:45000});
+  const res=await p.goto(u,{waitUntil:u.replace(BASE,'').length<2?'load':'networkidle',timeout:45000}); if(u.replace(BASE,'').length<2)await p.waitForTimeout(2500);
   // scroll through to trigger lazy/reveal
   const H=await p.evaluate(()=>document.body.scrollHeight);
   await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto'});

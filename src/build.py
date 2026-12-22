@@ -1480,7 +1480,9 @@ def build():
         t = open(f).read().replace('href="/assets/site.css"', f'href="/assets/site.css?v={ver}"').replace('src="/assets/site.js"', f'src="/assets/site.js?v={ver}"')
         t = re.sub(r'((?:src|href|poster)=")(/img/[^"?#]+\.(?:webp|png|jpg|jpeg|svg|mp4|webm))(")', _imgv, t)
         open(f,"w").write(t)
-    open(os.path.join(OUT,"_headers"),"w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+    open(os.path.join(OUT,"_headers"),"w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/film/*\n  Cache-Control: public, max-age=2592000\n")
+    from film_home import build_film_home
+    build_film_home(OUT, SRC)
     open("/tmp/claude-0/tc_log.txt","w").write("\n".join(f"{a}  ->  {b}" for a,b in sorted(TC_LOG)))
     print("built", len(PAGES), "pages ->", OUT)
 

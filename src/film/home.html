@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+<head>
+{{HEAD}}
+<meta name="theme-color" content="#0C1A17">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-turkce-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/film/film.css{{V}}">
+{{SCHEMA}}
+</head>
+<body>
+<script>try{sessionStorage.removeItem('lnav');sessionStorage.setItem('noin','1')}catch(e){}</script>
+<a class="atla" href="#main">İçeriğe geç</a>
+<header class="ust" id="ust">
+  <a class="marka" href="/" aria-label="Laurus Dijital ana sayfa"><img src="/favicon.svg" width="36" height="36" alt=""><span>Laurus Dijital</span></a>
+  <nav class="genis" aria-label="Ana menü">
+    <a href="/hizmetler">Hizmetler</a>
+    <a href="/calismalar">Çalışmalar</a>
+    <a href="/fiyatlar">Fiyatlar</a>
+    <a href="/hakkimizda">Hakkımızda</a>
+    <span class="markalar" role="group" aria-label="Laurus markaları"><b aria-current="true">Ajans</b><a href="/cv-hazirlama">Kariyer</a></span>
+  </nav>
+  <button class="ses" id="ses" type="button" aria-pressed="false" aria-label="Sesi aç"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sesi aç</span></button>
+  <button class="menuac" id="menuac" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menü</span></button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Telefon menüsü">
+    <a href="/hizmetler">Hizmetler</a>
+    <a href="/calismalar">Çalışmalar</a>
+    <a href="/mobil-uygulama">Uygulamalar</a>
+    <a href="/surec">Süreç</a>
+    <a href="/fiyatlar">Fiyatlar</a>
+    <a href="/hakkimizda">Hakkımızda</a>
+    <a href="/cv-hazirlama">CV hazırlama</a>
+    <a class="dug-altin" href="/iletisim">Teklif al</a>
+  </nav>
+</div>
+
+<main id="main">
+<!-- 1. GECE: kaydırdıkça oynayan film -->
+<section class="film" id="film" aria-label="Açılış filmi">
+  <div class="perde">
+    <canvas id="tuval" aria-hidden="true"></canvas>
+
+    <div class="acilis" id="acilis">
+      <h1><span>Başrolde</span> <span>senin işletmen.</span></h1>
+      <form id="form" autocomplete="off">
+        <label for="ad">İşletmenin adını yaz, film onunla oynasın.</label>
+        <div class="satir">
+          <input id="ad" name="isletme" type="text" maxlength="40" placeholder="Örneğin Mavi Fincan" enterkeyhint="go">
+          <button type="submit">Filmi başlat</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="altyazi" id="altyazi">
+      <p data-k="a">Bu sokakta herkesin ışığı yanıyor.</p>
+      <p data-k="b">Seninki hariç.</p>
+      <p data-k="c"><span><strong data-ad>Senin İşletmen</strong> artık açık.</span><small>Siten yayında. Telefonda hızlı açılıyor, tek dokunuşla aranıyorsun.</small></p>
+      <p data-k="d">Adın aranınca sen çıkıyorsun.<small>Google'da, haritada, Instagram'da. Hepsi aynı elden.</small></p>
+      <p data-k="e">Buyur, içerisi sıcak.</p>
+    </div>
+    <div class="jenerik-kart" id="kart" aria-hidden="true"><div class="sig"><b data-ad data-buyuk>Senin İşletmen</b></div><span>bir Laurus Dijital filmi</span><i></i></div>
+    <div class="gun" id="gun" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 2. SABAH -->
+<section class="sabah" id="sabah">
+  <h2 class="gunaydin"><span class="k">Günaydın,</span> <span class="sig"><b data-ad data-yedek="patron">patron</b></span></h2>
+  <div class="uclu" id="uclu"><div class="uclu-pin">
+    <figure><video data-klip="sabah" muted loop playsinline preload="none"></video><figcaption>Sen dükkânını açarsın.</figcaption></figure>
+    <figure><video data-klip="cekim" muted loop playsinline preload="none"></video><figcaption>Biz işini anlatırız.</figcaption></figure>
+    <figure><video data-klip="telefon" muted loop playsinline preload="none"></video><figcaption>Müşterin seni bulur.</figcaption></figure>
+  </div></div>
+  <div class="sabah-metin">
+    <p class="iri">Laurus Dijital, işletmeleri internette açan bir dijital ajans. Siteni, Google'daki yerini, Instagram'ını ve reklamını tek ekip kuruyor, tek ekip yürütüyor.</p>
+    <p>Önce ücretsiz bir taslak hazırlıyoruz. Beğenirsen başlıyoruz, beğenmezsen ödeme yok. Alan adı ve hesapların hepsi senin adına açılıyor.</p>
+  </div>
+</section>
+
+<!-- 3. SAHNELER: canlı örnek -->
+<section class="sahneler" id="sahneler"><span id="hizmetler" class="capa"></span>
+  <div class="sahne-ust">
+    <h2>Senin filmin böyle görünürdü.</h2>
+    <fieldset class="sektor" id="sektor"><legend>Ne iş yapıyorsun?</legend></fieldset>
+  </div>
+  <div class="sahne-iki">
+    <div class="ekran" id="ekran" data-s="0">
+      <div class="kat site" data-n="0">
+        <img data-sek="0" alt=""><video id="sitevid" muted loop playsinline preload="none"></video>
+        <div class="site-ust"><b data-ad>Senin İşletmen</b><span>Hizmetler</span><span>Galeri</span><span>İletişim</span></div>
+        <div class="site-govde"><h3 data-sekmetin="slogan"></h3><p data-sekmetin="alt"></p><div class="dug"><i data-sekmetin="eylem"></i><i>Yol tarifi</i></div></div>
+      </div>
+      <div class="kat arama" data-n="1">
+        <div class="kutu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span id="yaz"></span><em></em></div>
+        <div class="harita" aria-hidden="true"><svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice"><path class="su" d="M0 200Q160 150 300 190T620 170T800 215V260H0Z"/><path class="yol" d="M-10 60 240 90 420 40 810 80M120-10 170 270M330-10 300 270M520-10 560 270M690-10 660 270M-10 140 810 128"/></svg><div class="igne"><b data-ad>Senin İşletmen</b></div></div>
+        <div class="sonuc bir"><img data-sek="1" alt=""><div><b data-ad>Senin İşletmen</b><p data-sekmetin="sonuc"></p><span>Ara</span><span>Yol tarifi</span><span>Web sitesi</span></div></div>
+        <div class="sonuc iki"><u></u><u></u></div>
+        <div class="sonuc iki"><u></u><u></u></div>
+      </div>
+      <div class="kat akis" data-n="2">
+        <div class="akis-ust"><i data-bas></i><div><b data-ad>Senin İşletmen</b><p data-sekmetin="bio"></p></div></div>
+        <div class="izgara" id="izgara"></div>
+      </div>
+    </div>
+    <ol class="adimlar" id="adimlar">
+      <li><h3><a href="/web-tasarim">Web siten</a></h3><p>Telefonda hızlı açılan, ziyaretçiyi WhatsApp'a, aramaya ve yol tarifine götüren site. 7 günde yayında.</p><p class="fiyat">12.000 ₺ ile başlar</p></li>
+      <li><h3><a href="/google-isletme">Google ve harita</a></h3><p>İşletme profilini açar, haritadaki yerini düzenleriz. İstersen <a href="/reklam-yonetimi">Google ve Meta reklamını</a> da kurar, yönetiriz; bütçesi senin kartından.</p><p class="fiyat">Reklam yönetimi ayda 9.000 ₺</p></li>
+      <li><h3><a href="/sosyal-medya">Sosyal medya</a></h3><p>Aylık plan, tasarım, gönderi ve hikâyeler. Ay sonunda ne işe yaradığını okursun. Reels ile yorum ve mesaj yönetimi Büyüme paketinde.</p><p class="fiyat">Ayda 12.000 ₺ ile başlar</p></li>
+    </ol>
+  </div>
+  <p class="not">Ekrandakiler senin adınla kurulmuş örnek görünümlerdir.</p>
+</section>
+
+<!-- 4. GÖSTERİMDEKİLER -->
+<section class="gosterim" id="gosterim">
+  <div class="gosterim-pin">
+    <div class="bas-satir"><h2>Şu an gösterimde</h2><a class="hepsi" href="/calismalar">Bütün çalışmalar</a></div>
+    <div class="serit" id="serit" aria-label="İşlerimizin afişleri" role="group" tabindex="0">
+<a href="https://sevenforlife.com" target="_blank" rel="noopener" class="afis" style="--r:#0E3B3F;--t:#EAF3EE;--p:0% 50%;--w:74%"><span class="gor"><img src="/film/img/af-seven.webp" alt="Seven For Life Thermal Hotel tanıtım görseli" loading="lazy"></span><div class="yz"><h3 class="sig"><b>SEVEN FOR LIFE</b></h3><p>Kuşadası'nda termal otel. Rezervasyonu komisyonlu sitelerden kendi sitesine çekmek için.</p><p>Web sitesi, Google reklamı, SEO, Instagram</p></div></a>
+<a href="https://feronyarestaurant.com" target="_blank" rel="noopener" class="afis" style="--r:#3A2114;--t:#F6E7CF;--p:50% 50%;--w:62%"><span class="gor"><img src="/film/img/af-feronya.webp" alt="Feronya Restaurant tanıtım görseli" loading="lazy"></span><div class="yz"><h3 class="sig"><b>FERONYA</b></h3><p>Kuşadası'nda deniz ürünleri ve Ege mutfağı.</p><p>Web sitesi, menü, Google reklamı, SEO, Instagram</p></div></a>
+<a href="https://nilpetkuafor.com" target="_blank" rel="noopener" class="afis" style="--r:#CFE3F2;--t:#10263A;--p:60% 50%;--w:96%"><span class="gor"><img src="/film/img/af-nil.webp" alt="Nil Pet Kuaför tanıtım görseli" loading="lazy"></span><div class="yz"><h3 class="sig"><b>NİL PET</b></h3><p>Kadıköy'de pet kuaför. Sitesinin tamamı ve Instagram'ı bizden.</p><p>Web sitesi, Instagram yönetimi</p></div></a>
+<a href="https://www.instagram.com/corlulittlepawspetshop/" target="_blank" rel="noopener" class="afis" style="--r:#F0EDE6;--t:#17130F;--p:50% 0%;--w:66%"><span class="gor"><img src="/film/img/af-lp.webp" alt="Little Paws Pet Shop Instagram paylaşımları" loading="lazy"></span><div class="yz"><h3 class="sig"><b>LITTLE PAWS</b></h3><p>Çorlu'da pet shop. Hesap 19 bini aşkın takipçiye ulaştı.</p><p>Logo, Instagram yönetimi, görseller, reklam</p></div></a>
+<p class="ara">Kendi yapımlarımız. Tasarımı da kodu da bizden.</p>
+<a href="https://ohsame.app" target="_blank" rel="noopener" class="afis kucuk" style="--r:#1A1033;--t:#F3ECFF;--p:50% 12%;--w:112%"><span class="gor"><img src="/film/img/os-world.webp" alt="oh same. uygulamasında dünya küresi ekranı" loading="lazy"></span><div class="yz"><h3 class="sig"><b>OH SAME.</b></h3><p>Seninle aynı anda aynı şeyi hissedenleri dünya küresinde gör.</p><p>Web'de yayında</p></div></a>
+<a href="https://sorbiapp.com" target="_blank" rel="noopener" class="afis kucuk" style="--r:#110F18;--t:#F0DDB0;--p:50% 50%;--w:80%"><span class="gor tam"><img src="/film/img/af-sorbi.webp" alt="Sorbi doğum haritası ekranı" loading="lazy"></span><div class="yz"><h3 class="sig"><b>SORBİ</b></h3><p>Doğduğun an kaç kişide bir?</p><p>sorbiapp.com'da yayında</p></div></a>
+<a href="https://apps.apple.com/tr/app/sekiz8/id6758377312" target="_blank" rel="noopener" class="afis kucuk" style="--r:#17181B;--t:#E6E7EC;--p:50% 62%;--w:74%"><span class="gor"><img src="/film/img/sekiz-m.webp" alt="Sekiz8 uygulama ekranı" loading="lazy"></span><div class="yz"><h3 class="sig"><b>SEKİZ8</b></h3><p>Karar veremediğinde salla.</p><p>App Store'da yayında</p></div></a>
+<div class="afis kucuk" style="--r:#2E5B3E;--t:#F2F5E6;--p:50% 50%;--w:78%"><span class="gor"><video data-klip="cinar" data-tek muted loop playsinline preload="none"></video></span><div class="yz"><h3 class="sig"><b>ÇINAR</b></h3><p>Ailenin hikâyesi, kuşaktan kuşağa.</p><p>TestFlight'ta test ediliyor</p></div></div>
+<div class="afis kucuk" style="--r:#0F3226;--t:#EED9A2;--p:50% 4%;--w:74%"><span class="gor"><img src="/film/img/nf-main.webp" alt="Nefes uygulama ekranı" loading="lazy"></span><div class="yz"><h3 class="sig"><b>NEFES</b></h3><p>Sevdiğin sesten, her gün bir dua.</p><p>TestFlight'ta test ediliyor</p></div></div>
+</div>
+  </div>
+</section>
+
+<!-- 5. KARİYER -->
+<section class="kariyer" id="kariyer">
+  <video data-klip="kariyer" muted loop playsinline preload="none"></video>
+  <div class="kariyer-ic">
+    <h2>Bir film de senin için: CV'n.</h2>
+    <p><a href="/cv-hazirlama">Laurus Kariyer</a>, CV'ni hem insanın hem başvuru yazılımının okuyacağı hale getirir. Önce ücretsiz raporunu, sonra taslağın ilk sayfasını görürsün. Beğenirsen ödersin.</p>
+    <dl><div><dt>CV hazırlama</dt><dd>250 ₺</dd></div><div><dt>CV ve başvuru kiti</dt><dd>650 ₺</dd></div><div><dt>Teslim</dt><dd>2 iş günü</dd></div></dl>
+    <div class="dugler"><a class="dug-altin" href="/cv-analiz">CV'mi ücretsiz tarat</a><a class="dug-cizgi" href="https://wa.me/905434309702" data-wa="Merhaba, CV hazırlama hakkında bilgi almak istiyorum." target="_blank" rel="noopener">WhatsApp'tan sor</a></div>
+  </div>
+</section>
+
+<!-- 6. GİŞE -->
+<section class="gise" id="gise">
+  <div class="gise-ust"><h2>Gişe</h2><p>Fiyatlar açık. Ödemenin yarısı taslağı beğendiğinde, kalanı yayında. Her işe iki düzeltme turu dahil. Şahıs olarak çalışıyoruz; şimdilik fatura kesemiyoruz.</p></div>
+  <div class="biletler" id="biletler">
+<a class="bilet" data-paket="Vitrin" data-fiyat="12.000 ₺" target="_blank" rel="noopener" href="https://wa.me/905434309702"><h3>Vitrin</h3><p class="ic"><span class="kim"></span>Tek sayfa site, Google profili kurulumu, WhatsApp düğmesi ve ilk 8 Instagram paylaşımı. 7 günde yayında.</p><span class="kop"><b>12.000 ₺</b><span>tek sefer</span></span></a>
+<a class="bilet" data-paket="Büyüme" data-fiyat="20.000 ₺" target="_blank" rel="noopener" href="https://wa.me/905434309702"><h3>Büyüme</h3><p class="ic"><span class="kim"></span>Ayda 12 paylaşım ve 4 Reels, yorum ve mesaj yönetimi, aylık rapor. İlk 3 ay sabit, sonra istediğin ay bırakırsın.</p><span class="kop"><b>20.000 ₺</b><span>her ay</span></span></a>
+<a class="bilet" data-paket="Reklam" data-fiyat="9.000 ₺" target="_blank" rel="noopener" href="https://wa.me/905434309702"><h3>Reklam</h3><p class="ic"><span class="kim"></span>Google ve Meta reklamı. Kurulum, hedefleme ve görseller dahil. Reklam bütçesi senin kartından.</p><span class="kop"><b>9.000 ₺</b><span>her ay</span></span></a>
+</div>
+  <p class="gise-alt"><a class="hepsi" href="/fiyatlar">Bütün fiyatlar</a></p>
+</section>
+
+<!-- 7. JENERİK -->
+<section class="jenerik" id="jenerik">
+  <div class="jenerik-pin">
+    <div class="son-sahne" id="sonsahne" aria-hidden="true"><canvas id="sontuval"></canvas></div><div class="karart" id="karart" aria-hidden="true"></div>
+    <div class="bant ust-bant" aria-hidden="true"></div><div class="bant alt-bant" aria-hidden="true"></div>
+    <div class="akan" id="akan">
+      <dl>
+        <div class="bas"><dt>Başrolde</dt><dd data-ad>Senin İşletmen</dd></div>
+        <div><dt>Web sitesi</dt><dd>Laurus Dijital</dd></div>
+        <div><dt>Google ve harita</dt><dd>Laurus Dijital</dd></div>
+        <div><dt>Sosyal medya ve reklam</dt><dd>Laurus Dijital</dd></div>
+        <div><dt>Müşteri ilişkileri</dt><dd>Batuhan Selbes</dd></div>
+        <div><dt>Daha önce oynayanlar</dt><dd>Seven For Life Thermal Hotel<br>Feronya Restaurant<br>Nil Pet Kuaför<br>Little Paws Pet Shop</dd></div>
+        <div><dt>Kendi yapımlarımız</dt><dd>oh same.<br>Sorbi<br>Sekiz8<br>Çınar<br>Nefes</dd></div>
+        <div><dt>Çekim yeri</dt><dd>İstanbul ve senin sokağın</dd></div>
+      </dl>
+    </div>
+    <div class="final" id="final">
+      <p>Yakında vizyonda.</p>
+      <a class="dug-altin iri-dug" href="https://wa.me/905434309702" data-wa-ad target="_blank" rel="noopener">Filmimi başlatalım</a>
+      <small>İlk görüşme ve taslak ücretsiz. WhatsApp: <span class="tel">0543 430 97 02</span></small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="son">
+  <div class="son-marka"><b>Laurus Dijital</b><p>İstanbul merkezli dijital ajans. Web tasarım, mobil uygulama, sosyal medya yönetimi, Google Ads ve SEO; Türkiye geneline online hizmet.</p><p><a href="https://www.instagram.com/laurusdijital/" target="_blank" rel="noopener">Instagram</a></p></div>
+  <nav class="son-liste" aria-label="Alt menü">{{FOOT}}</nav>
+  <p class="son-alt"><span>© 2026 Laurus Dijital. Bu site çerez kullanmaz.</span><span>Gündüz çekimleri ve müzik: Mixkit</span></p>
+</footer>
+<a class="yuzen" id="yuzen" href="https://wa.me/905434309702" data-wa="Merhaba, Laurus Dijital'in sitesinden yazıyorum. İşletmem için bilgi almak istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>WhatsApp</span></a>
+
+<audio id="muzik" src="/film/clips/muzik.mp3" loop preload="none"></audio>
+<audio id="yagmur" src="/film/clips/yagmur.mp3" loop preload="none"></audio>
+<script src="/film/sahne.js{{V}}"></script>
+<script src="/film/film.js{{V}}"></script>
+{{CF}}</body>
+</html>
