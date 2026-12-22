@@ -89,7 +89,7 @@ form label{display:block;margin-bottom:12px;font-size:18px;font-weight:600;text-
 .sektor input:checked+span{background:var(--murekkep);color:var(--gun)}
 .sektor input:focus-visible+span{outline:3px solid #8a6a14;outline-offset:3px}
 .sahne-iki{display:grid;grid-template-columns:1.72fr 1fr;gap:clamp(28px,5vw,90px)}
-.ekran{position:sticky;top:12svh;height:76svh;background:#fff;color:#14231b;overflow:hidden;border-radius:6px;box-shadow:0 40px 90px -30px rgba(18,41,31,.45)}
+.ekran{position:sticky;top:12svh;height:76svh;background:#fff;color:#14231b;overflow:hidden;border-radius:6px;box-shadow:0 24px 40px -20px rgba(18,41,31,.4);will-change:transform}
 .kat{position:absolute;inset:0;opacity:0;clip-path:inset(100% 0 0 0);transition:clip-path .9s var(--ease),opacity .01s .9s}
 .kat.acik{opacity:1;clip-path:inset(0);transition:clip-path .9s var(--ease),opacity .01s;z-index:2}
 .site>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -129,8 +129,8 @@ form label{display:block;margin-bottom:12px;font-size:18px;font-weight:600;text-
 .gosterim{background:var(--defne)}
 .gosterim-pin{padding:11svh 0 8svh}
 .gosterim h2{padding:0 var(--pad);margin-bottom:5svh}
-.serit{display:flex;gap:clamp(16px,2vw,34px);padding:0 var(--pad);width:max-content}
-.afis{position:relative;display:flex;flex-direction:column;flex:none;height:min(66svh,720px);aspect-ratio:2/3;background:var(--r);color:var(--t);text-decoration:none;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.serit{will-change:transform;display:flex;gap:clamp(16px,2vw,34px);padding:0 var(--pad);width:max-content}
+.afis{position:relative;display:flex;flex-direction:column;flex:none;height:min(66svh,720px);aspect-ratio:2/3;background:var(--r);color:var(--t);text-decoration:none;overflow:hidden;box-shadow:0 18px 30px -14px rgba(0,0,0,.45)}
 .afis .gor{flex:1;overflow:hidden;position:relative}
 .afis img,.afis video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 0);transition:transform 1.2s var(--ease)}
 .afis:hover img,.afis:hover video{transform:scale(1.045)}

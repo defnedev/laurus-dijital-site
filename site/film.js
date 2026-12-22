@@ -51,7 +51,7 @@ $('#sektor').insertAdjacentHTML('beforeend',Object.keys(SEK).map((k,i)=>`<label>
 $('#sektor').addEventListener('change',e=>{sek=e.target.value;sektorYaz();yazmaBasla()});
 function sektorYaz(){
   const s=SEK[sek];
-  $$('[data-sek]').forEach(i=>i.src=`img/${s.g[i.dataset.sek]}.webp`);
+  $$('[data-sek]').forEach(i=>{i.decoding='sync';i.src=`img/${s.g[i.dataset.sek]}.webp`});
   $$('[data-sekmetin]').forEach(e=>e.textContent=s[e.dataset.sekmetin]);
   const v=$('#sitevid'); v.classList.remove('var'); v.oncanplay=()=>v.classList.add('var');
   if(s.v&&!AZ){v.src=`clips/${s.v}${DIK.matches?'-m':''}.mp4`;if(v._g)v.play().catch(()=>{})}else if(v.src){v.oncanplay=null;v.pause();v.removeAttribute('src');v.load()}
@@ -103,7 +103,7 @@ async function filmAl(){
   const c=await fetch(`film/${dik?'m':'d'}.mp4`), top=+c.headers.get('content-length')||Q[dik?'mb':'db']||12e6, o=c.body.getReader(), pr=[];
   for(;;){const{done,value}=await o.read(); if(done)break; pr.push(value); yuklenen=kis((yuklenen*top+value.length)/top,0,.99)}
   if(no!==istekNo)return; vid.src=URL.createObjectURL(new Blob(pr,{type:'video/mp4'}));
-  await new Promise(r=>{vid.onloadeddata=r;vid.load()}); yuklenen=1; hazir=true; t=0; hedefeGit(pdenT(P),true); if(bekleyen){const b=bekleyen;bekleyen=null;b()}
+  await new Promise(r=>{vid.onloadeddata=r;vid.load()}); yuklenen=1; hazir=true; t=0; hedefeGit(pdenT(P),true); if(bekleyen){const b=bekleyen;bekleyen=null;b()} isit()
 }
 let bekleyen=null;
 /* her yeni video karesinde: doku + o karenin tabela köşeleri birlikte çizilir */
@@ -204,6 +204,15 @@ const oy=new IntersectionObserver(l=>l.forEach(e=>oynat(e.target,e.isIntersectin
 ONCE.forEach(v=>{yk.observe(v); if(!v.closest('.uclu'))oy.observe(v)});
 {const v=$('#sitevid');new IntersectionObserver(([e])=>{v._g=e.isIntersecting;if(v.src&&!AZ)v._g?v.play().catch(()=>{}):v.pause()}).observe($('#ekran'))}
 
+/* film inince, boş anlarda aşağıdaki her şeyi sırayla ısıt: görsel çözülür, video kod çözücüsü açılır; kaydırırken iş kalmaz */
+let isindi=false;
+async function isit(){
+  if(isindi)return; isindi=true; const bos=()=>new Promise(r=>(window.requestIdleCallback||(f=>setTimeout(f,60)))(r,{timeout:900})), masa=innerWidth>=900;
+  for(const u of new Set(Object.values(SEK).flatMap(k=>k.g))){await bos();const i=new Image();i.src=`img/${u}.webp`;(isit.k||(isit.k=[])).push(i);await i.decode().catch(()=>{})}
+  for(const i of $$('main img')){i.loading='eager';await bos();await i.decode().catch(()=>{})}
+  if(AZ)return;
+  for(const v of ONCE){ await bos(); klipYukle(v); if(masa&&!v._o){ await new Promise(r=>{v.readyState>2?r():(v.addEventListener('canplay',r,{once:true}),setTimeout(r,4000))}); if(!v._o){await v.play().catch(()=>{}); await new Promise(r=>setTimeout(r,120)); if(!v._o)v.pause()} } }
+}
 /* ---------- filmi başlat ---------- */
 let otoP=null,kartT=0,oncekiP=0;
 function durdur(){ if(!otoP)return; otoP=null; if(!vid.paused)vid.pause(); vid.playbackRate=1; const p=tdenP(vid.currentTime); P=p; scrollTo({top:O.film.t+p*(O.film.h-VH),behavior:'instant'}); perde.classList.remove('tam') }
