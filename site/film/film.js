@@ -245,7 +245,7 @@ function oto(dokundu){
   if(vid.currentTime<=.05)bas(); else { let b=0; const o=()=>{if(!b){b=1;bas()}}; vid.addEventListener('seeked',o,{once:true}); setTimeout(o,700) }
 }
 let kayT=0;
-const birak=()=>{ if(yaziyor){yazBitir();$('#ad').blur()} kayT=0; durdur(); if(kartT){clearTimeout(kartT);kartT=0;bekleyen=null;$('#kart').classList.remove('oyna');$('#gec').hidden=true} $('#kart').classList.remove('bekle') };
+const birak=()=>{ if(yaziyor){const v=$('#ad').value.trim();yazBitir();$('#ad').blur();if(v&&v!==ad)adYaz(v)} kayT=0; durdur(); if(kartT){clearTimeout(kartT);kartT=0;bekleyen=null;$('#kart').classList.remove('oyna');$('#gec').hidden=true} $('#kart').classList.remove('bekle') };
 addEventListener('wheel',birak,{passive:true});
 let dokY=0; addEventListener('touchstart',e=>{dokY=e.touches[0].clientY},{passive:true}); addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientY-dokY)>12)birak()},{passive:true});
 addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Escape'].includes(e.key)&&!(e.key!=='Escape'&&e.target.closest&&e.target.closest('a,button,input')))birak()});

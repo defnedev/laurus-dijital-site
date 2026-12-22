@@ -33,3 +33,8 @@ Aynı ders ikinci kez yazılıyorsa satır eklenmez; skill'in "Kalıcı kurallar
 - Kaydırınca beliren bölümler uzun pencerede (Googlebot) açılmıyordu: 92vh kahraman alanı içeriği görünür alanın dışında tutuyordu. Gizleme artık yalnız `rvon` sınıfıyla, uzun pencerede hepsi açılır; yeni animasyon eklerken JS kapalı ve 12000 px yüksek pencerede test et.
 - Açılış perdesi her sayfada, her girişte oynuyordu ve 6 görseli her sayfaya indiriyordu ("noin" hiç yazılmıyordu). Perde yalnız ana sayfada ve oturumun ilk sayfasında; görseller ancak perde oynarsa yüklenir.
 - Tarihler tek kaynaktan (build.py PAGE_DATES): sitemap, Article ve ekrandaki "Güncelleme" aynı değeri okur; sayfa değişince yalnız bu harita güncellenir.
+
+## 22 Aralık 2026 — "Başrolde sen" ana sayfası
+- Telefon hatalarının en kötüleri (kutuya dokununca açılışın kaybolması, düğme dokunuşunun boşa gitmesi) masaüstü taklidinde çıkmadı; yalnız iPhone simülatöründe (gerçek Safari + Maestro) görüldü. Telefon işi simülatörde yazıp kaydırmadan teslim edilmez.
+- Doğrulanmamış özellik "çalışır" diye anlatıldı (?ad= bağlantısı), denetçi hiç çalışmadığını buldu. Denenmeyen şey Defne'ye çalışıyor denmez.
+- pages.dev adresleri bazı Türk internet bağlantılarında Safari'de açılmıyor; müşteriye yalnız laurusdijital.com adresi gönderilir.
