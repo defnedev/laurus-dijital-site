@@ -114,6 +114,11 @@ async function filmAl(){
   if(no!==istekNo)return; yuklenen=1; hazir=true; t=0; hedefeGit(pdenT(P),true); if(bekleyen){const b=bekleyen;bekleyen=null;b()} isit()
 }
 let bekleyen=null;
+/* telefonda klavye açılınca sayfa kayar; yazarken açılış yerinde kalsın, kutu klavyenin üstünde dursun */
+let yaziyor=false;
+if(matchMedia('(pointer:coarse)').matches){ const g=$('#ad'), yukari=()=>{if(yaziyor)scrollTo({top:0,behavior:'instant'})};
+  g.addEventListener('focus',()=>{ yaziyor=true; document.body.classList.add('yaziyor'); yukari(); setTimeout(yukari,60); setTimeout(yukari,350) });
+  g.addEventListener('blur',()=>{ yukari(); yaziyor=false; document.body.classList.remove('yaziyor') }) }
 /* her yeni video karesinde: doku + o karenin tabela köşeleri birlikte çizilir */
 function kareGeldi(zaman){ if(vid.readyState<2)return; sahne.kaynak(vid,vid.videoWidth,vid.videoHeight); t=zaman; kareNo=kis(Math.round(zaman*Q.fps),0,Q.n-1); cizGerek=true }
 if(vid.requestVideoFrameCallback){const d=(_,m)=>{kareGeldi(m.mediaTime);vid.requestVideoFrameCallback(d)};vid.requestVideoFrameCallback(d)}
@@ -163,7 +168,7 @@ const yz=(e,k,v)=>{const s=e._s||(e._s={});if(s[k]!==v){s[k]=v;e.style[k]=v}};  
 let ac0=.5,perdeT=null,P=0,U=0,G=0,J=0,sonY=scrollY,sonAn=performance.now();
 const ONCE=$$('[data-klip]');
 function kare(an){
-  const dt=Math.min(.05,(an-sonAn)/1000); sonAn=an; const y=scrollY, k=AZ?1:1-Math.exp(-dt*9), yak=(a,b)=>Math.abs(b-a)<.00003?b:a+(b-a)*k;
+  const dt=Math.min(.05,(an-sonAn)/1000); sonAn=an; const y=yaziyor?0:scrollY, k=AZ?1:1-Math.exp(-dt*9), yak=(a,b)=>Math.abs(b-a)<.00003?b:a+(b-a)*k;
   if(otoP||y<O.film.t+O.film.h){
     if(otoP&&hazir)P=tdenP(vid.currentTime); else {P=yak(P,oran(O.film,y)); hedefeGit(pdenT(P))}
     const T=hazir?pdenT(P):0, a=otoP?0:1-ara(P,.012,.05), ab=otoP?1:yum(ara(P,.02,.075)), kp=1-yum(ara(P,.87,.945)), alb=VW<860?24:18;
