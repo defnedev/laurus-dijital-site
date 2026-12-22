@@ -221,3 +221,36 @@ transition:background .25s}
 @media(max-width:860px){.adimlar li.gecti{opacity:0}.uclu video[data-klip=telefon]{object-position:85% 50%}}
 @media(min-width:861px) and (max-width:1439px){.acilis{grid-template-columns:minmax(0,1fr) 340px;gap:28px}h1{font-size:clamp(50px,calc((92vw - 380px)/7.9),104px)}}
 @media(max-width:860px){.final{height:32svh}}
+.kaynak{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.01;pointer-events:none}
+/* adres çubuğu gizlenince altta şerit kalmasın */
+@media(max-width:860px){.uclu-pin{height:100lvh}.uclu figcaption{bottom:calc(100lvh - 100svh + 8svh)}}
+@media(max-width:860px){
+ .sabah{position:relative;z-index:1;margin-top:-18svh}
+ .son a{padding:12px 0;margin:-12px 0}
+ .kariyer video{object-position:78% 50%}
+}
+@media(max-width:860px){.site::after{background:linear-gradient(0deg,rgba(9,20,15,.94),rgba(9,20,15,.72) 45%,transparent 82%),linear-gradient(180deg,rgba(9,20,15,.6),transparent 24%)}}
+@media(max-width:860px){.site-govde h3{font-size:clamp(27px,7.6vw,44px)}}
+/* telefon yan çevrildiğinde */
+@media(max-height:500px) and (orientation:landscape){
+ h1{font-size:min(15.5svh,7.4vw)}.acilis{grid-template-columns:1fr;gap:10px}
+ .gunaydin .k{font-size:34px}
+ .sahne-iki{display:grid;grid-template-columns:1.25fr 1fr;gap:32px}
+ .ekran{top:62px;height:calc(100svh - 80px);aspect-ratio:auto}
+ .adimlar li{min-height:74svh;padding-top:62px}
+ .site-govde h3{font-size:26px}.site-govde p{display:none}.site-govde h3{margin-bottom:14px}.dug i{padding:9px 16px;font-size:15px}
+ .arama{padding:12px}.kutu{min-height:42px;padding:0 16px;font-size:15px}.harita{min-height:0}.igne{padding:6px 13px;font-size:14px}
+ .sonuc.bir img{width:64px;height:60px}.sonuc.bir span{padding:4px 11px;font-size:13px}.sonuc.iki{display:none}
+ .uclu figcaption{font-size:30px}
+ .serit>*,.afis,.afis.kucuk{width:210px;flex:none}
+ .kariyer-ic{padding-top:22svh}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .final{height:50svh;background:linear-gradient(0deg,var(--gece) 72%,transparent)}
+ .iri-dug{height:46px;font-size:17px}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:861px){
+ .serit>*,.afis,.afis.kucuk{width:auto;height:72svh;aspect-ratio:3/4}
+ .gosterim h2{font-size:26px;margin-bottom:2svh}
+}
+.jenerik-kart.bekle{opacity:1;visibility:visible;cursor:pointer;pointer-events:auto}.jenerik-kart.bekle i{padding:14px 26px;height:auto;border-radius:99px;background:var(--altin);color:var(--murekkep);font-weight:640;font-size:17px}

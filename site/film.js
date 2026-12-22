@@ -34,7 +34,7 @@ function adYaz(yeni){
   const kendi=ad!==VARSAYILAN;
   $$('[data-wa]').forEach(a=>a.href=WA+encodeURIComponent(a.dataset.wa));
   $$('[data-wa-ad]').forEach(a=>a.href=WA+encodeURIComponent(kendi?`Merhaba, işletmemin adı ${ad}. Ücretsiz taslak için konuşmak istiyorum.`:'Merhaba, işletmem için ücretsiz taslak konuşmak istiyorum.'));
-  if(!$('#izgara').firstChild)sektorYaz(); biletYaz(); hepsiniSigdir();
+  if(!$('#izgara').firstChild)sektorYaz(); sekTahmin(); biletYaz(); hepsiniSigdir();
 }
 
 /* ---------- sektörler ---------- */
@@ -47,6 +47,9 @@ const SEK={
  'Klinik':{g:['dis-klinik','dis-hekim','dis-klinik'],slogan:'Randevun saatinde başlar.',alt:'Muayene, tedavi ve fiyat bilgisi açık. Sorunu yaz, aynı gün dönelim.',eylem:'Randevu al',ara:'yakınımdaki diş hekimi',sonuc:'Diş kliniği, randevuyla',bio:'Muayene, tedavi, kontrol',y:['İlk muayenede ne olur?','Kontrol zamanı geldi mi?']}
 };
 let sek='Kafe';
+// yazılan addan sektörü tahmin et ("Yıldız Kuaför" yazana kafe örneği gösterme)
+const IPUCU=[['Pet',/(^|\s)(pet|pati|veteriner|vet)/],['Otel',/(^|\s)(otel|hotel|pansiyon|apart|resort|termal|butik otel)/],['Klinik',/klini|(^|\s)(diş|dental|hekim|doktor|dr\.?(\s|$)|muayene)/],['Kuaför',/kuaf|berber|(^|\s)(salon|saç|güzellik|hair|beauty)/],['Butik',/(^|\s)(butik|boutique|moda|giyim|tekstil)/],['Kafe',/kafe|cafe|kahve|coffee|fincan|pastane|fırın/]];
+function sekTahmin(){ const a=ad.toLocaleLowerCase('tr-TR'), b=IPUCU.find(x=>x[1].test(a)); if(!b||b[0]===sek)return; sek=b[0]; const r=$('#sektor').querySelector(`[value="${sek}"]`); if(r)r.checked=true; sektorYaz(); }
 $('#sektor').insertAdjacentHTML('beforeend',Object.keys(SEK).map((k,i)=>`<label><input type="radio" name="sek" id="sek-${i}" value="${k}" ${i?'':'checked'}><span>${k}</span></label>`).join(''));
 $('#sektor').addEventListener('change',e=>{sek=e.target.value;sektorYaz();yazmaBasla()});
 function sektorYaz(){
@@ -92,7 +95,8 @@ function biletYaz(){
 
 /* ---------- film: gerçek video, ad aynı karenin içinde (sahne.js) ---------- */
 const tuval=$('#tuval'), sahne=new Sahne(tuval,{gren:.045}), sonSahne=new Sahne(document.createElement('canvas'),{gren:.03});
-const vid=document.createElement('video'); vid.muted=true; vid.playsInline=true; vid.preload='auto'; vid.setAttribute('muted',''); vid.setAttribute('playsinline','');
+const vid=document.createElement('video'); vid.muted=true; vid.playsInline=true; vid.preload='auto'; vid.setAttribute('muted',''); vid.setAttribute('playsinline',''); vid.setAttribute('aria-hidden','true'); vid.className='kaynak'; tuval.before(vid);   // iPhone için video sayfanın içinde, tuvalin arkasında durur
+const kilitAc=()=>{if(vid.src&&vid.paused)vid.play().then(()=>{if(!otoP&&!kartT)vid.pause()}).catch(()=>{})};
 let dik=DIK.matches, Q=null, sure=18, cizGerek=true, t=0, hazir=false, yuklenen=0, W=0,H=0, kareNo=-1, istekNo=0;
 const ZB=.03, ZS=.965;                                   // filmin kaydırma içindeki başı ve sonu
 const pdenT=p=>ara(p,ZB,ZS)*sure, tdenP=x=>ZB+(ZS-ZB)*x/sure;
@@ -105,7 +109,9 @@ async function filmAl(){
     for(;;){const{done,value}=await o.read(); if(done)break; if(no!==istekNo){o.cancel();return} pr.push(value); al+=value.length; yuklenen=kis(al/top,0,.99)}
     vid.src=URL.createObjectURL(new Blob(pr,{type:'video/mp4'})) }
   catch(e){ if(no!==istekNo)return; vid.src=ad_ }
-  await new Promise(r=>{vid.onloadeddata=r;vid.load()}); yuklenen=1; hazir=true; t=0; hedefeGit(pdenT(P),true); if(bekleyen){const b=bekleyen;bekleyen=null;b()} isit()
+  await new Promise(r=>{ let b=0; const ok=()=>{if(!b){b=1;r()}}; vid.onloadeddata=ok; vid.onloadedmetadata=()=>setTimeout(ok,700); setTimeout(ok,10000);
+    vid.onerror=()=>{if(vid.src.startsWith('blob:')){vid.src=ad_}}; for(const z of [3000,6000])setTimeout(()=>{if(!b&&no===istekNo&&!vid.readyState)vid.load()},z); vid.play().then(()=>{if(!otoP)vid.pause();ok()}).catch(()=>{}) });
+  if(no!==istekNo)return; yuklenen=1; hazir=true; t=0; hedefeGit(pdenT(P),true); if(bekleyen){const b=bekleyen;bekleyen=null;b()} isit()
 }
 let bekleyen=null;
 /* her yeni video karesinde: doku + o karenin tabela köşeleri birlikte çizilir */
@@ -122,7 +128,7 @@ function hedefeGit(T,zorla){
 function boyut(){
   const D=Math.min(devicePixelRatio||1,innerWidth<900?2:1.5); W=tuval.clientWidth;H=tuval.clientHeight;
   const w=Math.round(W*D),h=Math.round(H*D); if(tuval.width!==w||tuval.height!==h){tuval.width=w;tuval.height=h}
-  cizGerek=true; if(DIK.matches!==dik){dik=DIK.matches;filmAl()}
+  cizGerek=true; if(DIK.matches!==dik&&!otoP&&!kartT){dik=DIK.matches;filmAl().catch(()=>{})}   // film oynarken telefon dönerse aynı filmle bitir
 }
 /* kare tuvalde nereye oturur */
 function yerles(){
@@ -150,7 +156,7 @@ const gos=$('#gosterim'),serit=$('#serit'),jen=$('#jenerik'),akan=$('#akan'),fin
 const jU=$('.jenerik .ust-bant'),jA=$('.jenerik .alt-bant'),jKo=$('#karart'),sonKat=$('#sonsahne');
 /* ölçüler bir kez alınır; döngü sırasında sayfa düzeni hiç okunmaz */
 let O={},VH=innerHeight,VW=innerWidth,bolumler=[];
-function olc(){ VH=innerHeight;VW=innerWidth; const k=e=>{const r=e.getBoundingClientRect();return{t:r.top+scrollY,h:r.height}};
+function olc(){ VH=$('.perde').clientHeight||innerHeight;VW=innerWidth; const k=e=>{const r=e.getBoundingClientRect();return{t:r.top+scrollY,h:r.height}};
   O={film:k(film),uclu:k(uclu),gos:k(gos),jen:k(jen),serit:serit.scrollWidth-VW,akan:akan.offsetHeight}; bolumler=$$('main>section').map(s=>({id:s.id,...k(s)})) }
 const oran=(o,y)=>kis((y-o.t)/Math.max(1,o.h-VH)), gorunur=(o,y)=>y+VH>o.t-VH*.3&&y<o.t+o.h+VH*.1;
 const yz=(e,k,v)=>{const s=e._s||(e._s={});if(s[k]!==v){s[k]=v;e.style[k]=v}};     // değişmeyeni yazma
@@ -204,7 +210,7 @@ adimlar.forEach(l=>go.observe(l));
 serit.addEventListener('focusin',e=>{if(innerWidth<=860)return;const a=e.target.closest('.afis');if(!a)return;const m=serit.scrollWidth-innerWidth,x=kis(a.offsetLeft-innerWidth*.3,0,m);scrollTo(0,O.gos.t+(O.gos.h-VH)*x/m)});
 
 /* klipler: iki ekran önceden indir, yalnız ekrandayken oynat */
-const yk=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){klipYukle(e.target);yk.unobserve(e.target)}}),{rootMargin:'200% 0px'});
+const yk=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){klipYukle(e.target);yk.unobserve(e.target)}}),{rootMargin:innerWidth<900?'90% 0px':'200% 0px'});
 ONCE.forEach(v=>yk.observe(v));
 
 /* film inince, boş anlarda aşağıdaki her şeyi sırayla ısıt: görsel çözülür, video kod çözücüsü açılır; kaydırırken iş kalmaz */
@@ -213,35 +219,49 @@ async function isit(){
   if(isindi)return; isindi=true; const bos=()=>new Promise(r=>(window.requestIdleCallback||(f=>setTimeout(f,60)))(r,{timeout:900})), masa=innerWidth>=900;
   for(const u of new Set(Object.values(SEK).flatMap(k=>k.g))){await bos();const i=new Image();i.src=`img/${u}.webp`;(isit.k||(isit.k=[])).push(i);await i.decode().catch(()=>{})}
   for(const i of $$('main img')){i.loading='eager';await bos();await i.decode().catch(()=>{})}
-  if(AZ)return;
+  if(AZ||!masa)return;
   for(const v of [$siteV,...ONCE]){ await bos(); if(v!==$siteV)klipYukle(v);else{v.preload='auto';v.load()} if(masa&&v!==oynayan){ await new Promise(r=>{v.readyState>2?r():(v.addEventListener('canplay',r,{once:true}),setTimeout(r,4000))}); if(v!==oynayan){await v.play().catch(()=>{}); await new Promise(r=>setTimeout(r,120)); if(v!==oynayan)v.pause()} } }
 }
 /* ---------- filmi başlat ---------- */
 let otoP=null,kartT=0,oncekiP=0;
 function durdur(){ if(!otoP)return; otoP=null; if(!vid.paused)vid.pause(); vid.playbackRate=1; const p=tdenP(vid.currentTime); P=p; scrollTo({top:O.film.t+p*(O.film.h-VH),behavior:'instant'}); perde.classList.remove('tam') }
-function oto(){
-  otoP=1; perde.classList.add('tam'); vid.pause(); vid.playbackRate=1; vid.currentTime=0;
-  const bas=()=>{ vid.play().catch(durdur); (function izle(){ if(!otoP)return;
-      if(vid.ended||vid.currentTime>=sure-.03){ otoP=null; vid.pause(); P=1; scrollTo({top:O.film.t+O.film.h-VH,behavior:'instant'}); perde.classList.remove('tam'); const y0=O.film.t+O.film.h-VH,y1=O.film.t+O.film.h,t0=performance.now(); kayT=1; (function kay(n){if(!kayT)return;const u=kis((n-t0)/1500),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;scrollTo(0,y0+(y1-y0)*e);if(u<1)requestAnimationFrame(kay);else kayT=0})(t0); return }
+function bitir(){ otoP=null; vid.pause(); P=1; scrollTo({top:O.film.t+O.film.h-VH,behavior:'instant'}); perde.classList.remove('tam'); const y0=O.film.t+O.film.h-VH,y1=$('#sabah').getBoundingClientRect().top+scrollY,t0=performance.now(); kayT=1; (function kay(n){if(!kayT)return;const u=kis((n-t0)/1500),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;scrollTo(0,y0+(y1-y0)*e);if(u<1)requestAnimationFrame(kay);else{kayT=0;yenile()}})(t0) }
+/* telefon (düşük güç modu gibi) kendiliğinden oynatmaya izin vermezse tek dokunuş iste */
+function dokunIste(){ if(!otoP)return; otoP=null; perde.classList.remove('tam'); const k=$('#kart'); k.classList.remove('cik','oyna'); k.classList.add('bekle'); $('#kart i').textContent='Dokun, film başlasın.';
+  const ac=e=>{ e.preventDefault(); k.removeEventListener('touchend',ac); k.removeEventListener('click',ac); $('#kart i').textContent=''; k.classList.remove('bekle'); k.classList.add('cik'); scrollTo(0,O.film.t); P=ZB; oto(1) };
+  k.addEventListener('touchend',ac); k.addEventListener('click',ac) }
+function oto(dokundu){
+  otoP=1; perde.classList.add('tam'); vid.pause(); vid.playbackRate=1; if(vid.currentTime>.05)vid.currentTime=0;
+  let sonT=-1,sonZ=performance.now(),durt=0;
+  const bas=()=>{ vid.play().catch(e=>{ if(e.name==='NotAllowedError'&&!dokundu)dokunIste(); else if(e.name!=='AbortError'&&otoP)bitir() }); (function izle(){ if(!otoP)return;
+      const n=performance.now(); if(vid.currentTime!==sonT||document.hidden){sonT=vid.currentTime;sonZ=n;if(durt&&sonT>durt+.3)durt=0} else if(n-sonZ>1100&&!durt&&vid.readyState>1){durt=sonT+.04;vid.pause();vid.currentTime=durt;vid.play().catch(()=>{});sonT=durt;sonZ=n} else if(n-sonZ>(vid.readyState>1?5000:9000)){bitir();return}
+      if(vid.ended||vid.currentTime>=sure-.03){bitir();return}
       requestAnimationFrame(izle) })() };
-  vid.addEventListener('seeked',bas,{once:true}); if(vid.currentTime===0)vid.dispatchEvent(new Event('seeked'));
+  if(vid.currentTime<=.05)bas(); else { let b=0; const o=()=>{if(!b){b=1;bas()}}; vid.addEventListener('seeked',o,{once:true}); setTimeout(o,700) }
 }
 let kayT=0;
-['wheel','touchstart','keydown','pointerdown'].forEach(o=>addEventListener(o,e=>{ if(e.target.closest&&e.target.closest('#ses'))return; kayT=0; durdur(); if(kartT){clearTimeout(kartT);kartT=0;bekleyen=null;$('#kart').classList.remove('oyna','bekle')} },{passive:true}));
+const birak=()=>{ kayT=0; durdur(); if(kartT){clearTimeout(kartT);kartT=0;bekleyen=null;$('#kart').classList.remove('oyna')} $('#kart').classList.remove('bekle') };
+addEventListener('wheel',birak,{passive:true});
+let dokY=0; addEventListener('touchstart',e=>{dokY=e.touches[0].clientY},{passive:true}); addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientY-dokY)>12)birak()},{passive:true});
+addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Escape'].includes(e.key)&&e.target!==$('#ad'))birak()});
 $('#form').addEventListener('submit',e=>{
   e.preventDefault(); const g=$('#ad'); g.blur(); adYaz(g.value);
   if(AZ){scrollTo(0,O.film.t+(O.film.h-VH)*tdenP(9.5));return}
-  const k=$('#kart'),bek=$('#kart i'); k.classList.remove('oyna','cik'); void k.offsetWidth; k.classList.add('oyna'); sesBaslat(true);
+  const k=$('#kart'),bek=$('#kart i'); k.classList.remove('oyna','cik','bekle'); void k.offsetWidth; k.classList.add('oyna'); sesBaslat(true); kilitAc();
   kartT=setTimeout(()=>{ const git=()=>{kartT=0;bek.textContent='';scrollTo(0,O.film.t);P=ZB;oto();k.classList.add('cik');k.classList.remove('oyna')};
     if(hazir)git(); else {bekleyen=git;(function yz(){if(!bekleyen)return;bek.textContent=`Film yükleniyor, %${Math.round(yuklenen*100)}`;setTimeout(yz,200)})()} },2100);
 });
 
 /* ---------- ses ---------- */
 const mu=$('#muzik'),ya=$('#yagmur'),sesD=$('#ses'); let sesAcik=false;
-function sesBaslat(ac){sesAcik=ac;sesD.setAttribute('aria-pressed',ac);$('span',sesD).textContent=ac?'Sesi kapat':'Sesi aç';
-  if(ac){mu.volume=ya.volume=0;Promise.all([mu.play(),ya.play()]).catch(()=>{sesAcik=false;sesD.setAttribute('aria-pressed',false);$('span',sesD).textContent='Sesi aç'})}else{mu.pause();ya.pause()}}
+let ac_=null,gM,gY,hedefM=0,hedefY=0;
+function sesBaslat(ac){sesAcik=ac;sesD.setAttribute('aria-pressed',ac);sesD.setAttribute('aria-label',ac?'Sesi kapat':'Sesi aç');$('span',sesD).textContent=ac?'Sesi kapat':'Sesi aç';
+  if(!ac){mu.pause();ya.pause();return}
+  try{ if(!ac_){const A=window.AudioContext||window.webkitAudioContext;ac_=new A();gM=ac_.createGain();gY=ac_.createGain();gM.gain.value=gY.gain.value=0;ac_.createMediaElementSource(mu).connect(gM).connect(ac_.destination);ac_.createMediaElementSource(ya).connect(gY).connect(ac_.destination)} ac_.resume() }catch(e){}
+  Promise.all([mu.play(),ya.play()]).catch(()=>{if(mu.paused)sesBaslat(false)})}
+addEventListener('visibilitychange',()=>{if(document.hidden){mu.pause();ya.pause();if(otoP)vid.pause()}else{if(sesAcik){mu.play().catch(()=>{});ya.play().catch(()=>{})}if(otoP)vid.play().catch(durdur)}});
 sesD.addEventListener('click',()=>sesBaslat(!sesAcik));
-function sesAyar(){if(!sesAcik)return;const g=ara(P,.35,.97),hy=.5*(1-g),hm=.18+.42*g;ya.volume=kis(ya.volume+(hy-ya.volume)*.03);mu.volume=kis(mu.volume+(hm-mu.volume)*.03)}
+function sesAyar(){if(!sesAcik)return;const g=ara(P,.35,.97),hy=.5*(1-g),hm=.18+.42*g; if(gM){gY.gain.value+=(hy-gY.gain.value)*.03;gM.gain.value+=(hm-gM.gain.value)*.03}else{ya.volume=kis(ya.volume+(hy-ya.volume)*.03);mu.volume=kis(mu.volume+(hm-mu.volume)*.03)}}
 
 /* ---------- başlat ---------- */
 function yukseklik(){ gos.style.height=innerWidth>860?`calc(${serit.scrollWidth-innerWidth}px + 100svh)`:'' }
