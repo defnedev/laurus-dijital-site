@@ -201,7 +201,7 @@ function kare(an){
   if(Math.abs(y-sonY)>6){ust.classList.toggle('gizli',y>sonY&&y>VH*.5&&!otoP);sonY=y}
   ust.classList.toggle('sinema',!!(otoP||kartT));
   { const b=bolumler.find(s=>y+30>=s.t&&y+30<s.t+s.h)||bolumler[0], us=y+30>=O.uclu.t&&y+30<O.uclu.t+O.uclu.h, id=us?'uclu':b.id;
-    ust.classList.toggle('koyu',['sabah','sahneler','gise'].includes(id)||(id==='film'&&P>.985)); const ub={uclu:'linear-gradient(rgba(8,18,16,.72),transparent)',kariyer:'linear-gradient(rgba(8,18,16,.72),transparent)',film:'transparent',jenerik:'transparent',gise:'var(--altin)',gosterim:'var(--defne)'}[id]||'var(--gun)'; if(ust._ub!==ub){ust._ub=ub;ust.style.setProperty('--ub',ub)} }
+    ust.classList.toggle('koyu',['sabah','sahneler','gise'].includes(id)||(id==='film'&&P>.985)); const ub={uclu:'linear-gradient(rgba(8,18,16,.72),transparent)',kariyer:'linear-gradient(rgba(8,18,16,.72),transparent)',film:'transparent',jenerik:J>.7?'linear-gradient(rgba(8,18,16,.88),rgba(8,18,16,.6) 60%,transparent)':'transparent',gise:'var(--altin)',gosterim:'var(--defne)'}[id]||'var(--gun)'; if(ust._ub!==ub){ust._ub=ub;ust.style.setProperty('--ub',ub)} }
   sesAyar(dt); requestAnimationFrame(kare);
 }
 function klipYukle(v){if(v._y)return;v._y=1;v.poster=`clips/${v.dataset.klip}.webp`;v.src=`clips/${v.dataset.klip+(DIK.matches&&!('tek' in v.dataset)?'-m':'')}.mp4`;v.load()}
