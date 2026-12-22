@@ -12,8 +12,10 @@ def build_film_home(OUT, SRC):
     head = old[old.index('<meta charset'):old.index('</head>')]
     schema = re.search(r'<script type="application/ld\+json">.*?</script>', head, re.S).group(0)
     head = head.replace(schema, "")
+    schema = schema.replace("/og.png", "/og-ana.jpg").replace('"isPartOf": {"@id": "https://laurusdijital.com/#site"}}]}', '"isPartOf": {"@id": "https://laurusdijital.com/#site"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://laurusdijital.com/og-ana.jpg", "width": 1200, "height": 630}}]}')
+    assert "primaryImageOfPage" in schema
     head = re.sub(r'<link rel="(?:stylesheet|preload)"[^>]*>\n?|<meta name="theme-color"[^>]*>\n?', "", head)
-    head = head.replace("/og.png", "/og-ana.jpg").strip()
+    head = head.replace("/og.png\">", "/og-ana.jpg\">\n<meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\"><meta property=\"og:image:alt\" content=\"Tabelasında Senin İşletmen yazan, ışığı yanan bir dükkân\">").strip()
     cols = re.findall(r'<div[^>]*><h4>(.*?)</h4><ul>(.*?)</ul></div>', old[old.index('<nav class="flinks"'):], re.S)
     foot = "".join(f"<div><h2>{t}</h2><ul>{u}</ul></div>" for t, u in cols)
     cf = "".join(re.findall(r'<script defer src="https://static\.cloudflareinsights[^>]*></script>\n?', old))

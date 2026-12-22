@@ -194,7 +194,7 @@ def _offer(name, price, monthly=False, anchor="#fiyat", url=""):
         o["priceSpecification"] = {"@type":"UnitPriceSpecification","price":price,"priceCurrency":"TRY","unitCode":"MON","unitText":"ay","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"MON"}}
     return o
 def schemas(slug, url, title, desc):
-    org = {"@type":["ProfessionalService","LocalBusiness"],"@id":BASE+"/#org","name":"Laurus Dijital","url":BASE,"logo":BASE+"/favicon.svg","image":BASE+"/og.png",
+    org = {"@type":["ProfessionalService","LocalBusiness"],"@id":BASE+"/#org","name":"Laurus Dijital","url":BASE,"logo":BASE+"/logo.png","image":BASE+"/og.png",
            "email":EMAIL,"telephone":PHONE_TEL,"priceRange":"₺₺","address":{"@type":"PostalAddress","addressLocality":"İstanbul","addressRegion":"İstanbul","addressCountry":"TR"},
            "areaServed":[{"@type":"City","name":"İstanbul"},{"@type":"Country","name":"Türkiye"}],
            "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"}],
@@ -263,9 +263,9 @@ TITLE_FIX = {
 SPRINT_DATE = "2026-12-12"
 # last real content change (title/description/main text) from git history; first publish date
 PAGE_DATES = {
- "index.html":"2026-11-10","hizmetler.html":"2026-11-11","surec.html":"2026-11-02","iletisim.html":"2026-11-02",
+ "index.html":"2026-12-22","hizmetler.html":"2026-11-11","surec.html":"2026-11-02","iletisim.html":"2026-11-02",
  "web-tasarim.html":"2026-11-02","sosyal-medya.html":"2026-11-11","reklam-yonetimi.html":"2026-11-11","google-isletme.html":"2026-11-02",
- "mobil-uygulama.html":"2026-11-02","calismalar.html":"2026-11-02","fiyatlar.html":"2026-11-17","rehber.html":"2026-11-02","hakkimizda.html":"2026-11-10",
+ "mobil-uygulama.html":"2026-11-02","calismalar.html":"2026-12-22","fiyatlar.html":"2026-11-17","rehber.html":"2026-11-02","hakkimizda.html":"2026-11-10",
  "web-sitesi-yaptirmak.html":"2026-11-02","sosyal-medya-yonetimi-fiyatlari.html":"2026-11-17","seo-hizmeti.html":"2026-11-02","google-reklam-yonetimi.html":"2026-11-17",
  "kuafor-dijital-pazarlama.html":"2026-11-17","guzellik-salonu-dijital-pazarlama.html":"2026-11-02","pet-kuafor-dijital-pazarlama.html":"2026-11-11",
  "kafe-restoran-dijital-pazarlama.html":"2026-11-02","klinik-dijital-pazarlama.html":"2026-11-02","avukat-dijital-pazarlama.html":"2026-11-02",
@@ -1425,7 +1425,7 @@ for _sec in SECTORS:
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cv.py")).read())
 
 def build():
-    keep = {"fonts","og.png","favicon.svg","_headers","robots.txt"}
+    keep = {"fonts","og.png","logo.png","favicon.svg","_headers","robots.txt"}
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
         if f in keep: continue
@@ -1454,6 +1454,8 @@ def build():
         t = t.replace('<br><span class="w">', ' <br><span class="w">')
         t = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'href="/{m.group(1)}{m.group(2) or ""}"', t)
         t = t.replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('src="img/','src="/img/').replace('href="favicon.svg"','href="/favicon.svg"').replace('href="fonts/','href="/fonts/')
+        # TDK: "dâhil", "hâle getirmek"
+        t = re.sub(r"\b([Dd])ahil", r"\1âhil", t); t = re.sub(r"\bhale (?=gel|get)", "hâle ", t); t = t.replace("DAHİL", "DÂHİL").replace('"#dâhil"','"#dahil"').replace('id="dâhil"','id="dahil"')
         open(f,"w").write(t)
     p404 = os.path.join(OUT,"404.html"); t = open(p404).read()
     t = re.sub(r'(<a\b[^>]*?)href="#', r'\1href="/#', t)
