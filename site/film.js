@@ -115,10 +115,12 @@ async function filmAl(){
 }
 let bekleyen=null;
 /* telefonda klavye açılınca sayfa kayar; yazarken açılış yerinde kalsın, kutu klavyenin üstünde dursun */
-let yaziyor=false;
+let yaziyor=false; const yazBitir=()=>{ yaziyor=false; document.body.classList.remove('yaziyor') };
 if(matchMedia('(pointer:coarse)').matches){ const g=$('#ad'), yukari=()=>{if(yaziyor)scrollTo({top:0,behavior:'instant'})};
   g.addEventListener('focus',()=>{ yaziyor=true; document.body.classList.add('yaziyor'); yukari(); setTimeout(yukari,60); setTimeout(yukari,350) });
-  g.addEventListener('blur',()=>{ yukari(); yaziyor=false; document.body.classList.remove('yaziyor') }) }
+  // kutu, dokunuş tamamlanmadan yerinden oynamasın: yoksa "Filmi başlat" dokunuşu boşa gider
+  g.addEventListener('blur',()=>{ yukari(); setTimeout(()=>{ if(document.activeElement!==g)yazBitir() },350) });
+  $('#form button').addEventListener('touchend',e=>{ if(!yaziyor)return; e.preventDefault(); $('#form').requestSubmit() }) }
 /* her yeni video karesinde: doku + o karenin tabela köşeleri birlikte çizilir */
 function kareGeldi(zaman){ if(vid.readyState<2)return; sahne.kaynak(vid,vid.videoWidth,vid.videoHeight); t=zaman; kareNo=kis(Math.round(zaman*Q.fps),0,Q.n-1); cizGerek=true }
 if(vid.requestVideoFrameCallback){const d=(_,m)=>{kareGeldi(m.mediaTime);vid.requestVideoFrameCallback(d)};vid.requestVideoFrameCallback(d)}
@@ -250,7 +252,7 @@ addEventListener('wheel',birak,{passive:true});
 let dokY=0; addEventListener('touchstart',e=>{dokY=e.touches[0].clientY},{passive:true}); addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientY-dokY)>12)birak()},{passive:true});
 addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Escape'].includes(e.key)&&e.target!==$('#ad'))birak()});
 $('#form').addEventListener('submit',e=>{
-  e.preventDefault(); const g=$('#ad'); g.blur(); adYaz(g.value);
+  e.preventDefault(); const g=$('#ad'); g.blur(); yazBitir(); scrollTo({top:0,behavior:'instant'}); adYaz(g.value);
   if(AZ){scrollTo(0,O.film.t+(O.film.h-VH)*tdenP(9.5));return}
   const k=$('#kart'),bek=$('#kart i'); k.classList.remove('oyna','cik','bekle'); void k.offsetWidth; k.classList.add('oyna'); sesBaslat(true); kilitAc();
   kartT=setTimeout(()=>{ const git=()=>{kartT=0;bek.textContent='';scrollTo(0,O.film.t);P=ZB;oto();k.classList.add('cik');k.classList.remove('oyna')};
