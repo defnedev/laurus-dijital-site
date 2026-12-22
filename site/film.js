@@ -275,3 +275,5 @@ const perdeAc=()=>setTimeout(()=>{if(!document.body.classList.contains('acilmami
 Promise.all([document.fonts.load('700 100px Archivo'),document.fonts.ready]).then(()=>{sonW=0;yenile();perdeAc()}); setTimeout(perdeAc,2500);
 requestAnimationFrame(kare);
 }
+/* ?ad=Mavi Fincan ile gelen bağlantı: film o adla kendiliğinden başlar (müşteriye kendi filmini göndermek için) */
+{ const q=new URLSearchParams(location.search).get('ad'); if(q&&q.trim()){ $('#ad').value=q.trim().slice(0,40); adYaz(q); if(!location.hash)setTimeout(()=>{if(scrollY<40&&!otoP&&!kartT)$('#form').requestSubmit()},1500) } }
