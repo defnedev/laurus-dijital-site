@@ -100,9 +100,11 @@ async function filmAl(){
   const no=++istekNo; hazir=false; yuklenen=0;
   const ilk=new Image(); ilk.onload=()=>{if(!hazir&&no===istekNo){sahne.kaynak(ilk,ilk.naturalWidth,ilk.naturalHeight);kareNo=0;yerles();cizGerek=true}}; ilk.src=`film/${dik?'m':'d'}.webp`;
   if(!Q)Q=await fetch('film/quad.json').then(r=>r.json()); sure=Q.n/Q.fps; sonKur();
-  const c=await fetch(`film/${dik?'m':'d'}.mp4`), top=+c.headers.get('content-length')||Q[dik?'mb':'db']||12e6, o=c.body.getReader(), pr=[];
-  for(;;){const{done,value}=await o.read(); if(done)break; pr.push(value); yuklenen=kis((yuklenen*top+value.length)/top,0,.99)}
-  if(no!==istekNo)return; vid.src=URL.createObjectURL(new Blob(pr,{type:'video/mp4'}));
+  const ad_=`film/${dik?'m':'d'}.mp4`;
+  try{ const c=await fetch(ad_); if(!c.ok||!c.body)throw 0; const top=Q[dik?'mb':'db']||+c.headers.get('content-length')||12e6, o=c.body.getReader(), pr=[]; let al=0;
+    for(;;){const{done,value}=await o.read(); if(done)break; if(no!==istekNo){o.cancel();return} pr.push(value); al+=value.length; yuklenen=kis(al/top,0,.99)}
+    vid.src=URL.createObjectURL(new Blob(pr,{type:'video/mp4'})) }
+  catch(e){ if(no!==istekNo)return; vid.src=ad_ }
   await new Promise(r=>{vid.onloadeddata=r;vid.load()}); yuklenen=1; hazir=true; t=0; hedefeGit(pdenT(P),true); if(bekleyen){const b=bekleyen;bekleyen=null;b()} isit()
 }
 let bekleyen=null;
