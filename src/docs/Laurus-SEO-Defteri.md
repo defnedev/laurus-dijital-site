@@ -36,6 +36,7 @@ Ajans sayfalarının haritası henüz çıkarılmadı (web tasarım, sosyal medy
 
 ## Yapılanlar
 
+- 22 Aralık 2026: "Başrolde sen" ana sayfası ve Sprint 1 SEO çalışması canlıya alındı (c8f49f7; geri dönüş etiketi canli-oncesi-22-aralik). Site haritası yeniden gönderildi; ana sayfa ve /is-basvuru-maili-ornegi için dizin istendi. Günlük kota doldu: /linkedin-profili, /cv-hakkimda-yazisi, /maas-beklentisi için istek bekliyor.
 - 17 Kasım 2026: Search Console'daki 31 gerçek sorguya göre çalışma. Bulgular: sosyal medya fiyat kümesi en çok gösterim alan (130+) ama sıra ~80; CV uzun kuyruk aramaları çok daha iyi sırada (cv hakkımda kısmı 14–32, cv yazma örnekleri 6). Yapılan: 3 yeni rehber (CV nasıl hazırlanır, iş başvuru maili, LinkedIn profili); sosyal medya fiyat rehberine ajans fiyatları, danışmanlık ücretleri, işletme türüne göre paket bölümleri ve 2 SSS; başlıklar gerçek sorgulara göre düzenlendi (fiyatlar, google reklam, kuaför, hakkımda, maaş). Masaüstünde rehber gövdesini geç gösteren animasyon hatası (.ggrid kart grubu) giderildi.
 
 - 11 Kasım 2026: Search Console'da sitemap yeniden gönderildi (36 sayfa). Haftalık SEO kontrolü zamanlandı (pazartesi 10:42).
