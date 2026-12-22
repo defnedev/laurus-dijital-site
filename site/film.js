@@ -212,7 +212,7 @@ async function isit(){
   for(const u of new Set(Object.values(SEK).flatMap(k=>k.g))){await bos();const i=new Image();i.src=`img/${u}.webp`;(isit.k||(isit.k=[])).push(i);await i.decode().catch(()=>{})}
   for(const i of $$('main img')){i.loading='eager';await bos();await i.decode().catch(()=>{})}
   if(AZ)return;
-  for(const v of ONCE){ await bos(); klipYukle(v); if(masa&&v!==oynayan){ await new Promise(r=>{v.readyState>2?r():(v.addEventListener('canplay',r,{once:true}),setTimeout(r,4000))}); if(v!==oynayan){await v.play().catch(()=>{}); await new Promise(r=>setTimeout(r,120)); if(v!==oynayan)v.pause()} } }
+  for(const v of [$siteV,...ONCE]){ await bos(); if(v!==$siteV)klipYukle(v);else{v.preload='auto';v.load()} if(masa&&v!==oynayan){ await new Promise(r=>{v.readyState>2?r():(v.addEventListener('canplay',r,{once:true}),setTimeout(r,4000))}); if(v!==oynayan){await v.play().catch(()=>{}); await new Promise(r=>setTimeout(r,120)); if(v!==oynayan)v.pause()} } }
 }
 /* ---------- filmi başlat ---------- */
 let otoP=null,kartT=0,oncekiP=0;
