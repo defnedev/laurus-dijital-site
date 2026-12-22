@@ -186,7 +186,7 @@ def magnet_box():
 
 def sprint1_post(slug, body):
     # Dürüstlük: şirket yok, fatura vaadi yok (tüm sayfalardaki koşullar şeridi)
-    body = body.replace("Fatura ayrıntıları ilk görüşmede netleşir", "Ödemenin yarısı taslağı beğendiğinde, kalanı yayında")
+    body = body.replace("Fatura ayrıntıları ilk görüşmede netleşir", "Tek seferlik işlerde ödemenin yarısı taslağı beğendiğinde, kalanı yayında")
     if slug == "fiyatlar.html":
         body = body.replace("Ne alacağını ve ne ödeyeceğini burada görürsün; fatura ayrıntıları ilk görüşmede netleşir.",
                             "Ne alacağını ve ne ödeyeceğini burada görürsün. Önce taslağı görürsün, beğenmezsen ödeme yok. Şahıs olarak çalışıyoruz; şimdilik fatura kesemiyoruz.")
