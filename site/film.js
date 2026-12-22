@@ -140,7 +140,7 @@ function sonKur(){
   const s=Math.max(w0/kw,h0*(dik?.76:1)/kh),w=kw*s,h=kh*s; sonSahne.kaynak(sonResim,kw,kh); sonSahne.yer=[(w0-w)/2/w0,(dik?-Math.max(0,h-.8*h0)*.5:(h0-h)/2)/h0,w/w0,h/h0]; sonSahne.q=Q.son[dik?'m':'d']; sonSahne.ciz(); c.getContext('2d').drawImage(sonSahne.t,0,0);
 }
 /* altyazılar film saniyesine bağlı */
-const ALT={a:[1.3,3.2],b:[3.5,5.6],c:[8.3,10.9],d:[11.3,14.1],e:[14.5,16.4]};
+const ALT={a:[1.3,3.4],b:[3.8,6.3],c:[8.4,10.9],d:[11.3,13.8],e:[14.2,16.1]};
 
 /* ---------- tek döngü ---------- */
 const film=$('#film'),perde=$('.perde'),acilis=$('#acilis'),gun=$('#gun'),ust=$('#ust'),alt=$$('#altyazi p');
