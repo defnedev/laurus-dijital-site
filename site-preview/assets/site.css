@@ -2133,3 +2133,18 @@ select{appearance:none;-webkit-appearance:none;min-height:50px;padding-right:44p
 .chero.dim .ch-h{text-shadow:0 2px 24px rgba(0,0,0,.55)}
 /* sprint1: CV guides on phones start right under the header (no empty band above the title) */
 @media (max-width:700px){.chero.cvgh{min-height:0;padding-top:0;padding-bottom:0}.chero.cvgh .ch-in{padding-top:104px;padding-bottom:44px}}
+
+/* v27: Kapı logosu (geniş ekranda Kariyer iki satır, dar ekranda ve alt bilgide tek satır) */
+.brand{color:#F4EFD9;--lv:#D9B24C}
+.brand svg.lg,.brand svg.lgk,.brand svg.lgk2,.fgrid2 .fbrand .brand svg.lg,.fgrid2 .fbrand .brand svg.lgk{width:auto;filter:none;display:block;overflow:visible;transition:height .35s ease}
+.brand svg.lg{height:35px}
+.scrolled header.nav .brand svg.lg,header.nav:has(.menu.open) .brand svg.lg{width:auto;height:31px}
+.brand svg.lgk{height:36px}.scrolled header.nav .brand svg.lgk,header.nav:has(.menu.open) .brand svg.lgk{width:auto;height:34px}
+.brand svg.lgk2,.scrolled header.nav .brand svg.lgk2{display:none;width:auto;height:54px}.scrolled header.nav .brand svg.lgk2{height:46px}
+@media (min-width:901px){header.nav .brand svg.lgk{display:none}header.nav .brand svg.lgk2,.scrolled header.nav .brand svg.lgk2{display:block}}
+@media (min-width:901px) and (max-width:1000px){header.nav .brand svg.lgk2{height:44px}}
+@media (max-width:350px){.brand svg.lgk,.scrolled header.nav .brand svg.lgk{height:30px}}
+.fgrid2 .fbrand .brand svg.lg{height:42px}.fgrid2 .fbrand .brand svg.lgk{height:36px}
+#pt .pt-c svg.ls{width:auto;height:58px;color:#F4EFD9}
+#pt .pt-c svg.ll{display:none;width:min(560px,68vw);height:auto;color:#F4EFD9}#pt.ptl .pt-c svg.ll{display:block}#pt.ptl .pt-c svg.ls,#pt.ptl .pt-t{display:none}
+#pt.ptl .pt-c i{display:none}

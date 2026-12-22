@@ -314,11 +314,12 @@ sizeWorks(); onScroll();
   var R = document.documentElement, pt = document.getElementById("pt"); if (!pt) return;
   var T = pt.querySelector(".pt-t");
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var NAMES = {"":"Laurus","index":"Laurus","hizmetler":"Hizmetler","calismalar":"Çalışmalar","mobil-uygulama":"Uygulamalar","surec":"Süreç","fiyatlar":"Fiyatlar","hakkimizda":"Hakkımızda","iletisim":"İletişim","rehber":"Rehber","web-tasarim":"Web Tasarım","sosyal-medya":"Sosyal Medya","reklam-yonetimi":"Reklam","google-isletme":"Google ve SEO"};
+  var NAMES = {"":"Laurus","index":"Laurus","hizmetler":"Hizmetler","calismalar":"Çalışmalar","mobil-uygulama":"Uygulamalar","surec":"Süreç","fiyatlar":"Fiyatlar","hakkimizda":"Hakkımızda","iletisim":"İletişim","rehber":"Rehber","web-tasarim":"Web Tasarım","sosyal-medya":"Sosyal Medya","reklam-yonetimi":"Reklam","google-isletme":"Google ve SEO","cv-hazirlama":"CV Hazırlama"};
+  function yaz(n){ T.textContent = n; pt.classList.toggle("ptl", n === "Laurus"); } // ana sayfaya dönerken ad yerine logonun kendisi
   function key(p){ return p.replace(/^\//,"").replace(/\.html$/,"").replace(/\/$/,""); }
   // arriving
   if (R.classList.contains("pt-in")) {
-    T.textContent = window.__pt || "Laurus";
+    yaz(window.__pt || "Laurus");
     var go = function(){ R.classList.add("pt-go"); setTimeout(function(){ R.classList.add("pt-done"); R.classList.remove("pt-in","pt-go"); }, 1500); };
     if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 400); })]).then(function(){ setTimeout(go, 120); }); else setTimeout(go, 200);
   }
@@ -333,7 +334,7 @@ sizeWorks(); onScroll();
     if (RM) return;
     e.preventDefault();
     var name = a.dataset.pt || NAMES[key(u.pathname)] || (a.textContent || "").trim().slice(0, 28) || "Laurus";
-    T.textContent = name;
+    yaz(name);
     R.classList.remove("pt-done","pt-in","pt-go"); R.classList.add("pt-out");
     try { sessionStorage.setItem("lnav", name); } catch(_) {}
     setTimeout(function(){ location.href = u.href; }, 720);

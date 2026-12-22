@@ -7,7 +7,7 @@ def kbar(slug):
     return ""
 def _kbar_unused(slug):
     it = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==slug else ""}>{t}</a>' for h,t in KBAR)
-    return f'''<nav class="kbar" aria-label="Laurus Kariyer"><div class="wrap kbar-in"><span class="kbar-id"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span>Laurus <b>Kariyer</b></span></span><div class="kbar-l">{it}</div></div></nav>'''
+    return f'''<nav class="kbar" aria-label="Laurus Kariyer"><div class="wrap kbar-in"><span class="kbar-id">''' + MR.kullan("kariyer","laurus-k","lgk") + f'''</span><div class="kbar-l">{it}</div></div></nav>'''
 from urllib.parse import quote as _q
 CV_MSG = "Merhaba, sitenizin CV bölümünden yazıyorum. CV hazırlatmak istiyorum."
 WA_CV = "https://wa.me/905434309702?text=" + _q(CV_MSG)

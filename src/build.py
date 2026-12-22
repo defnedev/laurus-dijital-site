@@ -52,8 +52,9 @@ SERVICES = [
 ]
 
 # ---------- layout ----------
+import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "marka")); import marka as MR
 SYMBOLS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#D9B24C"/><path fill="#0D1611" d="M11 8h5.6v18.4H29V32H11z"/><path fill="#0D1611" d="M20.5 21.5c.2-6.4 3.6-11 9.5-13 .4 6.3-3.1 11.2-9.5 13z"/><path fill="#D9B24C" d="M21.6 20.4c1.6-3.4 3.8-6.2 6.9-8.6-.2.4-3.6 4.8-6.9 8.6z"/></symbol>
+''' + MR.symbol('simge','logo') + MR.symbol('logo','laurus') + MR.symbol('kariyer','laurus-k') + MR.symbol('kariyer2','laurus-k2') + '''
 <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol>
 </svg>'''
 
@@ -69,11 +70,10 @@ def header(active, slug=''):
 <a href="hakkimizda.html"{cur("hakkimizda")}>Hakkımızda</a>
 '''
     NAVCV = '<span class="bsw" role="group" aria-label="Laurus markaları"><b aria-current="true">Ajans</b><a href="cv-hazirlama.html" title="CV Hazırlama ve Kariyer">Kariyer</a></span>'
-    sub = "KARİYER" if cv else "DİJİTAL AJANS"
     cta = f'<a class="btn btn-gold js-wa" href="{WA_CV}">CV\'mi gönder</a>' if cv else '<a class="btn btn-gold" href="iletisim.html">Teklif al</a>'
     return f'''<a class="skip" href="#main">İçeriğe geç</a>
 <header class="nav{' nav-k' if cv else ''}"><div class="wrap">
-<a class="brand" href="{'cv-hazirlama.html' if cv else 'index.html'}" aria-label="{'Laurus Kariyer' if cv else 'Laurus Dijital ana sayfa'}"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Laurus</b><small>{sub}</small></span></a>
+<a class="brand" href="{'cv-hazirlama.html' if cv else 'index.html'}" aria-label="{'Laurus Kariyer' if cv else 'Laurus Dijital ana sayfa'}">{MR.kullan('kariyer2','laurus-k2','lgk2') + MR.kullan('kariyer','laurus-k','lgk') if cv else MR.kullan('logo','laurus','lg')}</a>
 <nav class="menu" id="menu" aria-label="Ana menü">
 {KMENU(slug) if cv else AMENU}
 <span class="nav-sep" aria-hidden="true"></span>
@@ -171,8 +171,8 @@ def footer(active=""):
 <div class="fsec"><h4>CV Rehberleri</h4><ul>{gui}</ul></div>
 <div><h4>Paketler</h4><ul><li><a href="cv-hazirlama.html#paketler">CV Oluşturma · 250 ₺</a></li><li><a href="cv-hazirlama.html#paketler">CV Oluşturma + Başvuru Kiti · 650 ₺</a></li><li><a href="cv-hazirlama.html#paketler">Birebir Danışmanlık</a></li><li><a href="cv-hazirlama-fiyatlari.html">Tüm CV Fiyatları</a></li></ul></div>'''
     up = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
-    FB_AG = '<div class="fbrand"><a class="brand" href="index.html" aria-label="Laurus Dijital"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Laurus</b><small>DİJİTAL AJANS</small></span></a><p class="about">İstanbul merkezli dijital ajans. Web tasarım, mobil uygulama, sosyal medya yönetimi, Google Ads ve SEO; Türkiye geneline online hizmet.</p><p class="fcross"><a href="cv-hazirlama.html">Laurus Kariyer: CV Hazırlama</a></p></div>'
-    FB_CV = '<div class="fbrand"><a class="brand" href="cv-hazirlama.html" aria-label="Laurus Kariyer"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span><b>Laurus</b><small>KARİYER</small></span></a><p class="about">ATS uyumlu CV, ön yazı ve kariyer danışmanlığı. Önce taslağı görürsün, beğenirsen ödersin. Laurus Kariyer, Laurus Dijital\'in kariyer markasıdır.</p><p class="fcross"><a href="index.html">Laurus Dijital: Web Sitesi ve Sosyal Medya</a></p></div>'
+    FB_AG = '<div class="fbrand"><a class="brand" href="index.html" aria-label="Laurus Dijital">' + MR.kullan('logo','laurus','lg') + '</a><p class="about">İstanbul merkezli dijital ajans. Web tasarım, mobil uygulama, sosyal medya yönetimi, Google Ads ve SEO; Türkiye geneline online hizmet.</p><p class="fcross"><a href="cv-hazirlama.html">Laurus Kariyer: CV Hazırlama</a></p></div>'
+    FB_CV = '<div class="fbrand"><a class="brand" href="cv-hazirlama.html" aria-label="Laurus Kariyer">' + MR.kullan('kariyer','laurus-k','lgk') + '</a><p class="about">ATS uyumlu CV, ön yazı ve kariyer danışmanlığı. Önce taslağı görürsün, beğenirsen ödersin. Laurus Kariyer, Laurus Dijital\'in kariyer markasıdır.</p><p class="fcross"><a href="index.html">Laurus Dijital: Web Sitesi ve Sosyal Medya</a></p></div>'
     FL_AG = f'<div><h4>Hizmetler</h4><ul>{svc}</ul></div><div class="fsec"><h4>Sektörler</h4><ul>{sec}</ul></div><div><h4>Laurus</h4><ul>{lau}</ul></div>'
     return f'''<footer><div class="wrap">
 <div class="fgrid2">
@@ -347,10 +347,11 @@ def layout(slug, title, desc, body, active=""):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/og.png">
+<meta property="og:image" content="{BASE}/og.png?v=2">
 <meta name="theme-color" content="#0D1611">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:locale" content="tr_TR">
@@ -363,7 +364,7 @@ def layout(slug, title, desc, body, active=""):
 <body class="pg-{slug.replace('.html','')}"{' data-wa="cv"' if active=='cv' else ''}>
 {_head_js(slug)}
 {_intro_html(slug)}
-<div id="pt" aria-hidden="true"><div class="pt-p"></div><div class="pt-c"><svg viewBox="0 0 40 40"><use href="#logo"/></svg><span class="pt-t">Laurus</span><i></i></div></div>
+<div id="pt" class="ptl" aria-hidden="true"><div class="pt-p"></div><div class="pt-c">{MR.kullan("simge","logo","ls")}{MR.kullan("logo","laurus","ll")}<span class="pt-t">Laurus</span><i></i></div></div>
 {SYMBOLS}
 {header(active, slug)}
 <main id="main">
@@ -1425,7 +1426,7 @@ for _sec in SECTORS:
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"cv.py")).read())
 
 def build():
-    keep = {"fonts","og.png","logo.png","favicon.svg","_headers","robots.txt"}
+    keep = {"fonts","og.png","logo.png","apple-touch-icon.png","favicon.svg","_headers","robots.txt"}
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
         if f in keep: continue

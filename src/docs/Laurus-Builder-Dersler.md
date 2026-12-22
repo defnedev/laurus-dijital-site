@@ -38,3 +38,8 @@ Aynı ders ikinci kez yazılıyorsa satır eklenmez; skill'in "Kalıcı kurallar
 - Telefon hatalarının en kötüleri (kutuya dokununca açılışın kaybolması, düğme dokunuşunun boşa gitmesi) masaüstü taklidinde çıkmadı; yalnız iPhone simülatöründe (gerçek Safari + Maestro) görüldü. Telefon işi simülatörde yazıp kaydırmadan teslim edilmez.
 - Doğrulanmamış özellik "çalışır" diye anlatıldı (?ad= bağlantısı), denetçi hiç çalışmadığını buldu. Denenmeyen şey Defne'ye çalışıyor denmez.
 - pages.dev adresleri bazı Türk internet bağlantılarında Safari'de açılmıyor; müşteriye yalnız laurusdijital.com adresi gönderilir.
+
+## 22 Aralık 2026: Kapı logosu
+- Logo tek kaynaktan gelir: `src/marka/marka.json` + `marka.py`; favicon, logo.png, apple-touch-icon ve og görselleri `python3 src/marka/gorseller.py` ile üretilir. Elle SVG yapıştırma.
+- `<symbol>` kendi viewBox'ını taşıyorsa dıştaki svg'nin viewBox'ı 0 0'dan başlar; aynı eksi değer iki kez verilince logo aşağı kayar.
+- Logo genişliği değişince önce Kariyer üst çubuğunu ölç: menü uzun, düğme dışarı taşar. Orada iki satırlı kilit kullanılır.
