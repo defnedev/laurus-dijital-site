@@ -309,7 +309,6 @@ def _intro_html(slug):
     if slug != "index.html": return ""
     cuts = "".join(f'<div class="cut" style="--i:{i}"><img data-src="img/{n}.webp" alt="" loading="lazy"><b>{t}</b></div>' for i,(n,t) in enumerate(INTRO_CUTS))
     return ('<div id="intro"><div class="cur c1" aria-hidden="true"></div><div class="cur c2" aria-hidden="true"></div>\n'
-            '<div class="in-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="in-l" d="M13.8 8v21.2H29"/><path class="in-leaf" d="M20.5 21.5c.2-6.4 3.6-11 9.5-13 .4 6.3-3.1 11.2-9.5 13z"/></svg><span>Laurus</span></div>\n'
             f'<div class="cuts" aria-hidden="true">{cuts}</div>\n'
             '<div class="in-end" aria-hidden="true"><span>Ajans ve kariyer, tek çatı.</span><i></i></div>\n'
             '<button type="button" class="in-skip" id="in-skip">Geç</button></div>\n'
@@ -350,8 +349,8 @@ def layout(slug, title, desc, body, active=""):
 <meta property="og:image" content="{BASE}/og.png?v=2">
 <meta name="theme-color" content="#0D1611">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="assets/site.css">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:locale" content="tr_TR">
@@ -1472,7 +1471,7 @@ def build():
     live = open(os.path.join(LV,"d3g.min.js")).read() + "\nwindow.LAUR_LAND=" + open(os.path.join(LV,"land.json")).read() + ";\n" + open(os.path.join(LV,"live-src.js")).read()
     open(os.path.join(OUT,"assets","live.js"),"w").write(live)
     lver = hashlib.md5(live.encode()).hexdigest()[:10]
-    sj = os.path.join(OUT,"assets","site.js"); h3v = hashlib.md5(open(os.path.join(OUT,"assets","hero3d.js"),"rb").read()).hexdigest()[:8]; sjt = open(sj).read().replace("__LIVEV__", lver).replace("__H3DV__", h3v).replace("__CVSV__", hashlib.md5(open(os.path.join(OUT,"assets","cvscan.js"),"rb").read()).hexdigest()[:8]).replace("__CV3DV__", hashlib.md5(open(os.path.join(OUT,"assets","cv3d.js"),"rb").read()).hexdigest()[:8]); open(sj,"w").write(sjt)
+    sj = os.path.join(OUT,"assets","site.js"); sjt = open(sj).read().replace("__LIVEV__", lver).replace("__CVSV__", hashlib.md5(open(os.path.join(OUT,"assets","cvscan.js"),"rb").read()).hexdigest()[:8]).replace("__CV3DV__", hashlib.md5(open(os.path.join(OUT,"assets","cv3d.js"),"rb").read()).hexdigest()[:8]); open(sj,"w").write(sjt)
     ver = hashlib.md5((c + open(os.path.join(OUT,"assets","site.js")).read()).encode()).hexdigest()[:10]
     _ih = {}
     def _imgv(m):

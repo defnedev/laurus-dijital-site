@@ -198,10 +198,11 @@ function kare(an){
   if(Math.abs(y-sonY)>6){ust.classList.toggle('gizli',y>sonY&&y>VH*.5&&!otoP);sonY=y}
   ust.classList.toggle('sinema',!!(otoP||kartT));
   { const b=bolumler.find(s=>y+30>=s.t&&y+30<s.t+s.h)||(y>VH?{id:'alt'}:bolumler[0]), us=y+30>=O.uclu.t&&y+30<O.uclu.t+O.uclu.h, id=us?'uclu':b.id;
-    ust.classList.toggle('koyu',['sabah','sahneler'].includes(id)||(id==='film'&&P>.895)); const ub={uclu:'linear-gradient(rgba(8,18,16,.9),rgba(8,18,16,.66) 62%,transparent)',kariyer:'linear-gradient(rgba(8,18,16,.88),rgba(8,18,16,.6) 62%,transparent)',film:'transparent',alt:'var(--gece)',jenerik:J>.72&&y<O.jen.t+O.jen.h-VH+8?'linear-gradient(rgba(8,18,16,.88),rgba(8,18,16,.6) 60%,transparent)':'var(--gece)',gise:'var(--gece)',gosterim:'var(--defne)'}[id]||'var(--gun)'; if(ust._ub!==ub){ust._ub=ub;ust.style.setProperty('--ub',ub)} }
+    ust.classList.toggle('koyu',['sabah','sahneler'].includes(id)||(id==='film'&&P>.895)); const ub={uclu:'linear-gradient(rgba(8,18,16,.9),rgba(8,18,16,.66) 62%,transparent)',kariyer:'var(--gece)',film:sabahUst(y)?'var(--gun)':'transparent',alt:'var(--gece)',jenerik:J>.72&&y<O.jen.t+O.jen.h-VH+8?'linear-gradient(rgba(8,18,16,.88),rgba(8,18,16,.6) 60%,transparent)':'var(--gece)',gise:'var(--gece)',gosterim:'var(--defne)'}[id]||'var(--gun)'; if(ust._ub!==ub){ust._ub=ub;ust.style.setProperty('--ub',ub)} }
   { const o=bolumler.find(b=>y+VH*.8>=b.t&&y+VH*.8<b.t+b.h), id=o?o.id:'alt'; yuzen.classList.toggle('var',!otoP&&!kartT&&['sabah','sahneler','gosterim','alt'].includes(id)) }
   sesAyar(dt); requestAnimationFrame(kare);
 }
+const sabahUst=y=>{const s=bolumler.find(b=>b.id==='sabah');return s&&y+150>=s.t};   // başlık logonun altına girmeden çubuk dolsun
 function klipYukle(v){if(v._y)return;v._y=1;v.poster=`${K}clips/${v.dataset.klip}.webp`;v.src=`${K}clips/${v.dataset.klip+(DIK.matches&&!('tek' in v.dataset)?'-m':'')}.mp4`;v.load()}
 const $siteV=$('#sitevid'),$cinar=$('[data-klip=cinar]'),$kariyer=$('[data-klip=kariyer]'); let ucAcik=0,oynayan=null;
 function tekOynat(v){if(v===oynayan)return;if(oynayan)oynayan.pause();oynayan=v;if(v&&!AZ){if(v!==$siteV)klipYukle(v);if(v.src)v.play().catch(()=>{})}}

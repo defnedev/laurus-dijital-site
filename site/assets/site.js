@@ -342,16 +342,7 @@ sizeWorks(); onScroll();
   addEventListener("pageshow", function(ev){ if (ev.persisted) { R.classList.remove("pt-out","pt-in","pt-go"); } });
 })();
 
-// v21: 3D showcase on the home hero + 3D tilt portals
-(function(){
-  var host=document.querySelector('.h3d'); if(!host) return;
-  var ok=false; try{var c=document.createElement('canvas'); ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
-  var sd=navigator.connection&&navigator.connection.saveData;
-  var h3=host.closest('.hero3'); function off(){ h3&&h3.classList.add('h3d-off'); }
-  if(!ok||sd){ off(); return; }
-  var wait=document.documentElement.classList.contains('intro')?3400:150;
-  setTimeout(function(){ import('/assets/hero3d.js?v=a1f3c2f0').catch(off); }, wait);
-})();
+// v21: 3D tilt portals
 (function(){
   if(matchMedia('(hover: none)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('[data-tilt]').forEach(function(el){

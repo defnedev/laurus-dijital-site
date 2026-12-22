@@ -3,7 +3,7 @@ import os, sys, base64
 K = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, K); import marka as M
 R = os.path.join(K, "..", ".."); S = os.path.join(R, "site")
 KOYU = {"m": "#F4EFD9", "v": "#D9B24C", "k": "#D9B24C"}
-s = M._M["fav"]; x, y, w, h = s["vb"]; W = max(w, h)
+s = M._M["simge"]; x, y, w, h = s["vb"]; W = max(w, h)
 fav = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x-(W-w)/2:g} {y:g} {W:g} {W:g}"><style>.m{{fill:#12291F}}.v{{fill:#B98A1E}}@media(prefers-color-scheme:dark){{.m{{fill:#F4EFD9}}.v{{fill:#D9B24C}}}}</style>' + "".join(f'<path class="{r}" d="{d}"/>' for d, r in s["p"]) + "</svg>"
 open(os.path.join(S, "favicon.svg"), "w").write(fav)
 from playwright.sync_api import sync_playwright
